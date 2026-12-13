@@ -383,6 +383,29 @@ function foggyPolaroid(){
   });
   st.bg='#e9e4de';sel=null;closeSheet();draw();ui();toast('Foggy polaroid layout added');
 }
+function newYearLayout(){
+  const olds=st.layers.filter(l=>l.type==='photo');
+  st.layers=st.layers.filter(l=>l.music);
+  const ph=(x,y,w,h,rot,at,o)=>Object.assign({id:uid++,type:'photo',x,y,rot,w,h,r:0,src:null,editable:true,anim:'pop',at},o);
+  const P=[
+    ph(540,780,640,640,0,.6,{r:320,ring:true}),
+    ph(310,1370,340,380,-.06,1.4,{frame:true}),
+    ph(770,1390,340,380,.06,1.9,{frame:true})
+  ];
+  P.forEach((l,i)=>{const o=olds[i];if(o){l.src=o.src;if(imgs[o.id])imgs[l.id]=imgs[o.id]}});
+  const tx=(text,y,size,color,at,anim)=>({id:uid++,type:'text',x:540,y,rot:0,text,size,color,font:'Georgia, serif',align:'center',hl:false,editable:true,anim,at});
+  const gold='#f4c542';
+  const spark=(x,y,size,at)=>({id:uid++,type:'sticker',doodle:'spark',emoji:'',x,y,size,rot:0,editable:false,anim:'fade',at});
+  const emo=(e,x,y,size,rot,at)=>({id:uid++,type:'sticker',emoji:e,x,y,size,rot,editable:false,anim:'pop',at});
+  st.layers=P.concat([
+    tx('HAPPY',160,110,gold,0,'slide'),
+    tx('NEW YEAR',300,150,'#ffffff',.3,'slide'),
+    tx('2027',1790,200,gold,2.4,'zoom'),
+    spark(110,520,150,2.8),spark(960,1130,130,3),spark(120,1130,110,3.2),
+    emo('\u{1F386}',130,640,140,-.2,2.8),emo('\u{1F389}',950,560,140,.2,3),emo('\u{1F942}',940,1010,120,.15,3.2)
+  ],st.layers);
+  st.bg='#0b0a2a';sel=null;closeSheet();draw();ui();toast('Happy New Year layout added');
+}
 function newPhoto(){return{id:uid++,type:'photo',x:W/2,y:H/2,rot:0,w:700,h:933,r:40,src:null,editable:true}}
 function addPhotoSlot(){const l=newPhoto();st.layers.push(l);sel=l.id;closeSheet();draw();ui()}
 function setGrid(c,r,gap,m){
@@ -469,7 +492,7 @@ function openLayout(){
   const P=[[1,1,0,60,'1 photo'],[1,2,14,14,'2 photos'],[2,2,12,12,'4 photos'],[2,3,12,12,'6 photos'],[3,3,10,10,'9 photos']];
   openSheet('<h3>Photo layout</h3><p class="muted">Pick a grid. Photos you already added stay in their slots.</p><div class="lays">'+
     P.map(a=>`<button class="lay" onclick="setGrid(${a[0]},${a[1]},${a[2]},${a[3]})"><i style="grid-template-columns:repeat(${a[0]},1fr);grid-template-rows:repeat(${a[1]},1fr)">${'<s></s>'.repeat(a[0]*a[1])}</i>${a[4]}</button>`).join('')+
-    '</div><button class="wide dark" onclick="trio()">3-photo story with glow</button><button class="wide dark" onclick="polaroid()">Polaroid collage</button><button class="wide dark" onclick="circleBox()">Circles &amp; boxes (7 photos)</button><button class="wide dark" onclick="collagePolaroid()">Collage + polaroid (5 photos)</button><button class="wide dark" onclick="foggyPolaroid()">Split + polaroid (1 photo)</button><button class="wide" onclick="addPhotoSlot()">+ Add one free photo slot</button>');
+    '</div><button class="wide dark" onclick="trio()">3-photo story with glow</button><button class="wide dark" onclick="polaroid()">Polaroid collage</button><button class="wide dark" onclick="circleBox()">Circles &amp; boxes (7 photos)</button><button class="wide dark" onclick="collagePolaroid()">Collage + polaroid (5 photos)</button><button class="wide dark" onclick="foggyPolaroid()">Split + polaroid (1 photo)</button><button class="wide dark" onclick="newYearLayout()">Happy New Year (3 photos)</button><button class="wide" onclick="addPhotoSlot()">+ Add one free photo slot</button>');
 }
 function openStickers(){
   openSheet('<h3>Stickers</h3><div class="emo"><button onclick="addWBF()" style="font-size:12px;font-weight:700;color:#fff">Pink butterfly</button>'+EMOJI.map((e,i)=>`<button onclick="addSticker(${i})">${e}</button>`).join('')+'</div>');
