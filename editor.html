@@ -1772,10 +1772,11 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
       const lic=[{license:'cc0,pdm'},{license_type:'commercial'}],tries=[];
       lic.forEach(l=>tries.push(Object.assign({length:'short'},l)));
       lic.forEach(l=>tries.push(l));
+      lic.forEach(l=>tries.push(Object.assign({nc:1},l)));
       let r,d;
       for(let i=(page===1?0:(window.__lvl||0));i<tries.length;i++){
         const p=new URLSearchParams(Object.assign({q:q,page_size:'20',page:String(page)},tries[i]));
-        if(cat)p.set('category',cat);
+        if(cat&&!tries[i].nc)p.set('category',cat);p.delete('nc');
         r=await fetch('https://api.openverse.org/v1/audio/?'+p);
         if(r.status===429){st.textContent='Too many searches. Wait a minute and try again.';busy=false;return}
         if(!r.ok)continue;
@@ -1784,7 +1785,7 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
       }
       if(!d)throw new Error('none');
       st.remove();
-      (d.results||[]).forEach(t=>{
+      (d.results||[]).filter(t=>t.category!=='music').forEach(t=>{
         items[t.id]=t;
         const img=t.thumbnail?'<img src="'+esc(t.thumbnail)+'" alt="" loading="lazy" onerror="this.remove()">':'';
         list.insertAdjacentHTML('beforeend','<div class="lr">'+wave(t.id)+'<button type="button" class="lp" data-p="'+esc(t.id)+'" aria-label="Play">'+img+'<span class="pi">\u25B6</span></button><div class="li"><b>'+esc(t.title||'Untitled')+'</b><small>'+mmss(t.duration)+' \u00B7 '+esc((t.license||'').toUpperCase())+'</small></div><button type="button" class="la" data-a="'+esc(t.id)+'">+ Add</button></div>');
