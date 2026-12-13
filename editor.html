@@ -1703,7 +1703,7 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
 (function(){
   if(!new URLSearchParams(location.search).get('t'))return;
   const aud=$('aud'), song=$('song'), pv=new Audio();
-  const CH=[['Nature','nature','sound_effect'],['Rain','rain','sound_effect'],['Ocean','ocean waves','sound_effect'],['Birds','birds forest','sound_effect'],['Wind','wind','sound_effect'],['Thunder','thunder storm','sound_effect'],['River','river stream','sound_effect'],['Waterfall','waterfall','sound_effect'],['Forest','forest ambience','sound_effect'],['Nasheed','nasheed','music'],['A cappella','a cappella vocal','music']];
+  const CH=[['Nature','nature','sound_effect'],['Rain','rain','sound_effect'],['Ocean','ocean waves','sound_effect'],['Birds','birds forest','sound_effect'],['Wind','wind','sound_effect'],['Thunder','thunder storm','sound_effect'],['River','river stream','sound_effect'],['Waterfall','waterfall','sound_effect'],['Forest','forest ambience','sound_effect'],['Nasheed','nasheed','music'],['A cappella','a cappella vocal','music'],['Chime','chime','sound_effect'],['Bell','bell ring','sound_effect'],['Notification','notification ding','sound_effect'],['Whoosh','whoosh swoosh','sound_effect'],['Pop','pop click','sound_effect']];
   let q='nature',cat='sound_effect',page=1,busy=false,cur=null,items={},timer=0;
   document.head.insertAdjacentHTML('beforeend','<style>'
   +'#lib{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}'
