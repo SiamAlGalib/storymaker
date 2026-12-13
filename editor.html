@@ -1703,7 +1703,7 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
 (function(){
   if(!new URLSearchParams(location.search).get('t'))return;
   const aud=$('aud'), song=$('song'), pv=new Audio();
-  const CH=[['Nature','nature','sound_effect'],['Rain','rain','sound_effect'],['Ocean','ocean waves','sound_effect'],['Birds','birds forest','sound_effect'],['Wind','wind','sound_effect'],['Thunder','thunder storm','sound_effect'],['River','river stream','sound_effect'],['Waterfall','waterfall','sound_effect'],['Forest','forest ambience','sound_effect']];
+  const CH=[['Nature','nature','sound_effect'],['Rain','rain','sound_effect'],['Ocean','ocean waves','sound_effect'],['Birds','birds forest','sound_effect'],['Wind','wind','sound_effect'],['Thunder','thunder storm','sound_effect'],['River','river stream','sound_effect'],['Waterfall','waterfall','sound_effect'],['Forest','forest ambience','sound_effect'],['Nasheed','nasheed','music'],['A cappella','a cappella vocal','music']];
   let q='nature',cat='sound_effect',page=1,busy=false,cur=null,items={},timer=0;
   document.head.insertAdjacentHTML('beforeend','<style>'
   +'#lib{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}'
@@ -1785,7 +1785,7 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
       }
       if(!d)throw new Error('none');
       st.remove();
-      (d.results||[]).filter(t=>t.category!=='music').forEach(t=>{
+      (d.results||[]).filter(t=>cat==='music'||t.category!=='music').forEach(t=>{
         items[t.id]=t;
         const img='<img src="'+esc(t.thumbnail||('https://api.openverse.org/v1/audio/'+t.id+'/thumb/'))+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">';
         list.insertAdjacentHTML('beforeend','<div class="lr">'+wave(t.id)+'<button type="button" class="lp" data-p="'+esc(t.id)+'" aria-label="Play">'+img+'<span class="pi">\u25B6</span></button><div class="li"><b>'+esc(t.title||'Untitled')+'</b><small>'+mmss(t.duration)+' \u00B7 '+esc((t.license||'').toUpperCase())+'</small></div><button type="button" class="la" data-a="'+esc(t.id)+'">+ Add</button></div>');
