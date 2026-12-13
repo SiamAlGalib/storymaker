@@ -976,5 +976,108 @@ if(q&&!q.includes('/'))fetch('templates/'+encodeURIComponent(q),{cache:'no-store
   },200);
 })();
 </script>
+<style id="soft-tools">
+  #panel .tb,#panel .ph{gap:8px}
+  #panel .tb>button:not(.wide),#panel .ph>button:not(.wide){
+    width:46px;height:46px;min-width:46px;padding:0;border-radius:14px;border:1px solid rgba(255,255,255,.1);
+    background:#26272d;color:#e5e7eb;font-size:19px;font-weight:600;line-height:1;
+    display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+    box-shadow:0 4px 10px -6px rgba(0,0,0,.6);transition:background .15s,transform .15s,border-color .15s}
+  #panel .tb>button:not(.wide):hover,#panel .ph>button:not(.wide):hover{background:#33353d;border-color:rgba(255,255,255,.22);transform:translateY(-1px)}
+  #panel .tb>button:not(.wide):active,#panel .ph>button:not(.wide):active{transform:scale(.95);background:#3b3d46}
+  #panel .tb>button:not(.wide):last-child,#panel .ph>button:not(.wide):last-child{
+    background:rgba(244,63,94,.14);color:#fb7185;border-color:rgba(244,63,94,.3)}
+  #panel .tb>button:not(.wide):last-child:hover,#panel .ph>button:not(.wide):last-child:hover{background:rgba(244,63,94,.26)}
+  </style>
+<script id="photo-edit">
+(function(){
+  const orig=new Map(), DEF={b:100,c:100,s:100,sep:0,blur:0};
+  const PRE=[['Original',{}],['Black & white',{s:0}],['Warm',{sep:35,s:115}],['Vivid',{c:115,s:150}],['Fade',{b:110,c:85,s:80}],['Dark',{b:80,c:120}]];
+  let L=null,base=null,rot=0,flip=false,v={...DEF};
+  document.head.insertAdjacentHTML('beforeend',`<style>
+  #pe{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:14px}
+  #pe[hidden]{display:none}
+  #pe .box{width:100%;max-width:880px;max-height:100%;overflow:auto;background:#1a1b20;border-radius:20px;padding:16px;display:flex;gap:16px;flex-wrap:wrap}
+  #pe .view{flex:1 1 300px;display:flex;align-items:center;justify-content:center;background:#0f1014;border-radius:12px;min-height:260px}
+  #pe canvas{max-width:100%;max-height:60vh}
+  #pe .side{flex:1 1 260px;display:flex;flex-direction:column;gap:10px}
+  #pe label{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#d1d5db;align-items:center}
+  #pe input[type=range]{width:60%}
+  #pe .row{display:flex;flex-wrap:wrap;gap:6px}
+  #pe .row button{height:34px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#26272d;color:#e5e7eb;cursor:pointer;font-size:13px}
+  #pe .row button:hover{background:#33353d}
+  #pe .go{background:#fff !important;color:#111 !important;font-weight:700}
+  </style>`);
+  document.body.insertAdjacentHTML('beforeend','<div id="pe" hidden><div class="box"><div class="view"><canvas id="pec"></canvas></div><div class="side"><b>Edit photo</b><div class="row" id="pepre"></div><div id="pesl"></div><div class="row"><button id="perl">&#8634; Rotate</button><button id="perr">&#8635; Rotate</button><button id="peflip">Flip</button><button id="perst">Reset</button></div><div class="row"><button id="pecan">Cancel</button><button id="peok" class="go">Apply</button></div></div></div></div>');
+  const SL=[['b','Brightness',50,150],['c','Contrast',50,150],['s','Colour',0,200],['sep','Warm tone',0,100],['blur','Blur',0,10]];
+  $('pesl').innerHTML=SL.map(a=>'<label>'+a[1]+'<input type="range" data-k="'+a[0]+'" min="'+a[2]+'" max="'+a[3]+'" value="100"></label>').join('');
+  $('pepre').innerHTML=PRE.map((a,i)=>'<button data-i="'+i+'">'+a[0]+'</button>').join('');
+
+  function paint(c,max){
+    const nw=base.naturalWidth,nh=base.naturalHeight,odd=rot%2===1,sw=odd?nh:nw,sh=odd?nw:nh;
+    const k=Math.min(1,max/Math.max(sw,sh));
+    c.width=Math.max(1,Math.round(sw*k));c.height=Math.max(1,Math.round(sh*k));
+    const x=c.getContext('2d');
+    x.filter='brightness('+v.b+'%) contrast('+v.c+'%) saturate('+v.s+'%) sepia('+v.sep+'%) blur('+(v.blur*k)+'px)';
+    x.translate(c.width/2,c.height/2);x.rotate(rot*Math.PI/2);x.scale(flip?-1:1,1);
+    x.drawImage(base,-nw*k/2,-nh*k/2,nw*k,nh*k);
+  }
+  const show=()=>paint($('pec'),900);
+  function sync(){document.querySelectorAll('#pesl input').forEach(i=>i.value=v[i.dataset.k])}
+
+  function open(l){
+    if(raf)stop();
+    const cur=l.src||(imgs[l.id]&&imgs[l.id].src);
+    if(!cur){toast('Add a photo first');return}
+    let m=orig.get(l.id);const had=!!m&&m.c===cur;
+    if(!had){m={o:cur,c:cur};orig.set(l.id,m)}
+    const im=new Image();
+    im.onload=()=>{
+      L=l;base=im;
+      const e=had?(l.edit||{}):{};
+      v={...DEF,...(e.v||{})};rot=e.rot||0;flip=!!e.flip;
+      sync();show();$('pe').hidden=false;
+    };
+    im.onerror=()=>toast('This photo could not be opened');
+    im.src=m.o;
+  }
+  const close=()=>{$('pe').hidden=true;L=null;base=null};
+
+  document.querySelectorAll('#pesl input').forEach(i=>i.oninput=()=>{v[i.dataset.k]=+i.value;show()});
+  $('pepre').onclick=e=>{const b=e.target.closest('button');if(!b)return;v={...DEF,...PRE[+b.dataset.i][1]};sync();show()};
+  $('perl').onclick=()=>{rot=(rot+3)%4;show()};
+  $('perr').onclick=()=>{rot=(rot+1)%4;show()};
+  $('peflip').onclick=()=>{flip=!flip;show()};
+  $('perst').onclick=()=>{v={...DEF};rot=0;flip=false;sync();show()};
+  $('pecan').onclick=close;
+  $('peok').onclick=()=>{
+    const l=L,c=document.createElement('canvas');
+    paint(c,1600);
+    const url=c.toDataURL('image/jpeg',.9), im=new Image();
+    im.onload=()=>{imgs[l.id]=im;l.src=url;l.edit={v:{...v},rot,flip};orig.get(l.id).c=url;draw();ui()};
+    im.src=url;close();toast('Photo updated');
+  };
+
+  function hit(px,py){
+    const r=cv.getBoundingClientRect(),x=(px-r.left)/r.width*W,y=(py-r.top)/r.height*H;
+    for(let i=st.layers.length-1;i>=0;i--){
+      const l=st.layers[i];
+      if(l.type!=='photo'||l.role==='back'||!l.src)continue;
+      const a=-(l.rot||0),dx=x-l.x,dy=y-l.y,rx=dx*Math.cos(a)-dy*Math.sin(a),ry=dx*Math.sin(a)+dy*Math.cos(a);
+      if(Math.abs(rx)<=l.w/2&&Math.abs(ry)<=l.h/2)return l;
+    }
+    return null;
+  }
+  cv.addEventListener('contextmenu',e=>{const l=hit(e.clientX,e.clientY);if(l){e.preventDefault();open(l)}});
+  let t=0,sx=0,sy=0;
+  cv.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse')return;
+    sx=e.clientX;sy=e.clientY;clearTimeout(t);
+    t=setTimeout(()=>{const l=hit(sx,sy);if(l)open(l)},650);
+  });
+  cv.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>8)clearTimeout(t)});
+  ['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>clearTimeout(t)));
+})();
+</script>
 </body>
 </html>
