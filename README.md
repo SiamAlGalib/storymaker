@@ -57,3 +57,52 @@ Photo slot rules (follow `past-memories.json`):
 - Make small, targeted edits. Do not rewrite these files.
 - Templates saved in the editor live in the browser's `localStorage` (`sm_templates`). They are not public until added to `templates/`.
 - Commit `95feaff` was reverted by `c301c0a` at the owner's request. Do not restore it unless asked.
+
+## How to create a template
+
+Example name used below: `my-template`.
+
+### 1. Design it
+1. Start the local server: `python3 -m http.server 8000`
+2. Open `editor.html` through the forwarded port (Ports tab in Codespaces).
+3. Pick a layout from **Layout**, or add photo slots, text and stickers yourself.
+4. Press **Play** to check the animation.
+
+### 2. Save it
+1. Press **Save template**.
+2. Untick **Keep my photos as the sample preview** if your photos should not be public.
+3. Keep the downloaded `.json` file and the preview video (`card-preview.mp4`).
+
+### 3. Add the files
+Put both files in `templates/` with the same lowercase name, without spaces:
+
+- `templates/my-template.json`
+- `templates/my-template.mp4`
+
+### 4. Publish it in the list
+
+    python3 -c "import json;p='templates/index.json';l=json.load(open(p));n='my-template.json';n in l or l.append(n);json.dump(l,open(p,'w'))"
+
+### 5. Show it on a home page card
+In `index.html`, find `SPOTS` and add the file name with the exact card title:
+
+    "my-template.json": "Card Title",
+
+A template that is not in `SPOTS` appears in a separate grid instead.
+
+### 6. Test and publish
+1. Open `editor.html?t=my-template.json` and check that photos and text can be changed.
+2. Check the card on the home page.
+3. Publish:
+
+       git add -A
+       git commit -m "Add my-template"
+       git push origin main
+
+4. Wait for the GitHub Actions deploy, then hard refresh (Ctrl+Shift+R).
+
+### Notes
+- File names are case-sensitive on GitHub Pages.
+- Keep preview videos small so the home page loads quickly.
+- If a template uses a new editor effect, publish `editor.html` together with it.
+- The Trending box is set separately in `index.html`; `SPOTS` does not change it.
