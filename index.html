@@ -321,6 +321,43 @@ main h1 .text-indigo-600{color:#6366f1 !important}
   #hero{padding-bottom:0 !important}
 }
 </style>
+<style id="filter-css">
+#tfilter{margin:0 0 22px}
+#tfilter .frow{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#tfilter .fsearch{position:relative;flex:0 1 260px;min-width:200px}
+#tfilter .fsearch input{width:100%;height:42px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;padding:0 16px 0 40px;font-size:14px;color:#1e293b;transition:background .2s,border-color .2s,box-shadow .2s}
+#tfilter .fsearch input:focus{outline:none;background:#fff;border-color:#a5b4fc;box-shadow:0 0 0 4px rgba(99,102,241,.12)}
+#tfilter .fsearch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none}
+#tfilter .fchips{display:flex;gap:8px;flex-wrap:wrap}
+#tfilter .fchip{height:42px;padding:0 18px;border-radius:999px;border:1px solid #e2e8f0;background:#fff;color:#475569;font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+#tfilter .fchip:hover{background:#f1f5f9;border-color:#cbd5e1}
+#tfilter .fchip.on{background:#334155;border-color:#334155;color:#fff}
+#tfilter .fchip small{font-weight:500;opacity:.65;margin-left:6px}
+#tempty{display:none;text-align:center;padding:40px 10px;color:#64748b;font-size:15px}
+@media (max-width:640px){
+  #tfilter .frow{gap:10px}
+  #tfilter .fsearch{flex:1 1 100%}
+  #tfilter .fchips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #tfilter .fchips::-webkit-scrollbar{display:none}
+  #tfilter .fchip{flex:none}
+}
+</style>
+<style id="filter-color">
+/* idle buttons: clearly visible, one neutral style for all */
+#tfilter .fchip{background:#fff !important;color:#334155 !important;border:1.5px solid #cbd5e1 !important;
+  box-shadow:0 1px 2px rgba(15,23,42,.06);transform:none;filter:none}
+#tfilter .fchip:hover{background:#f1f5f9 !important;border-color:#94a3b8 !important;transform:translateY(-1px)}
+#tfilter .fchip small{color:#64748b;opacity:1}
+
+/* selected button: dark box */
+#tfilter .fchip.on{background:#334155 !important;border-color:#334155 !important;color:#fff !important;
+  box-shadow:0 6px 14px -6px rgba(51,65,85,.6)}
+#tfilter .fchip.on small{color:#cbd5e1}
+
+/* search box: visible border too */
+#tfilter .fsearch input{background:#fff;border:1.5px solid #cbd5e1}
+#tfilter .fsearch input:focus{border-color:#334155;box-shadow:0 0 0 4px rgba(51,65,85,.12)}
+</style>
 </head>
 <body>
 <header class="sticky z-50 bg-black border-b border-white/10" style="top:env(safe-area-inset-top,0px)">
@@ -756,6 +793,47 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
       '\nDesign link: ' + link + '\n\nAbout:\n' + $('tpDesc').value.trim() + '\n\nOwner confirmed: yes');
     f.reset();
   });
+})();
+</script>
+<script id="filter-js">
+(function(){
+  const grid=document.getElementById('grid'); if(!grid) return;
+  document.getElementById('tfilter')?.remove(); document.getElementById('tempty')?.remove();
+  const CATS={
+    "Celebrations":["Happy New Year 2027","Happy Birthday","Eid Mubarak"],
+    "Love & Friends":["I Love You","Our Wedding","Best Friends Forever"],
+    "Memories":["Good Memories","My Story","Little Angel","Graduation"],
+    "Lifestyle":["Travel More","Hello Winter","Fashion","Good Vibes","Nature"]
+  };
+  const catOf=n=>Object.keys(CATS).find(c=>CATS[c].includes(n))||"Other";
+  let cat="All", q="";
+  const bar=document.createElement('div'); bar.id='tfilter';
+  bar.innerHTML='<div class="frow"><label class="fsearch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="tsearch" type="search" placeholder="Search templates" aria-label="Search templates"></label><div class="fchips" id="tchips"></div></div>';
+  grid.parentNode.insertBefore(bar,grid);
+  const empty=document.createElement('div'); empty.id='tempty'; empty.textContent='No templates match. Try another word or category.';
+  grid.parentNode.insertBefore(empty,grid.nextSibling);
+
+  const cards=[...grid.querySelectorAll('.tcard')];
+  const info=cards.map(c=>{const n=(c.querySelector('.tname')||c).textContent.trim();return {c,n,k:catOf(n)}});
+  const names=["All",...Object.keys(CATS)];
+  function chips(){
+    document.getElementById('tchips').innerHTML=names.map(n=>{
+      const count=n==="All"?info.length:info.filter(i=>i.k===n).length;
+      return '<button type="button" class="fchip'+(n===cat?' on':'')+'" data-cat="'+n+'">'+n+'<small>'+count+'</small></button>';
+    }).join('');
+  }
+  function apply(){
+    let shown=0;
+    info.forEach(i=>{
+      const ok=(cat==="All"||i.k===cat)&&i.n.toLowerCase().includes(q);
+      i.c.style.display=ok?'':'none'; if(ok) shown++;
+    });
+    empty.style.display=shown?'none':'block';
+    chips();
+  }
+  bar.addEventListener('click',e=>{const b=e.target.closest('[data-cat]'); if(b){cat=b.dataset.cat; apply();}});
+  document.getElementById('tsearch').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase(); apply();});
+  apply();
 })();
 </script>
 </body>
