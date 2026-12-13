@@ -944,5 +944,37 @@ if(q&&!q.includes('/'))fetch('templates/'+encodeURIComponent(q),{cache:'no-store
   };
 })();
 </script>
+<script id="video-time">
+(function(){
+  const visitor=!!new URLSearchParams(location.search).get('t');
+  const MAX=visitor?60:180, MIN=3;
+  const btn=document.createElement('button');
+  btn.innerHTML='<b>&#9201;</b><span></span>';
+  $('rail').append(btn);
+
+  window.setDur=function(v){
+    dur=Math.round(Math.max(MIN,Math.min(MAX,+v||10)));
+    st.layers.forEach(l=>{if(l.at>dur-1)l.at=dur-1});
+    if($('aud')?.getAttribute('src')&&$('mpos')&&$('aud').duration){
+      $('mpos').max=Math.max(0,$('aud').duration-dur);
+      $('mpos').dispatchEvent(new Event('input'));
+    }
+    ui();draw();
+  };
+  window.lenSel=function(){
+    return '<label class="fl">Video length in seconds ('+MIN+' to '+MAX+')<input id="tlen" type="number" min="'+MIN+'" max="'+MAX+'" value="'+dur+'" onkeydown="if(event.key===\'Enter\')applyLen()"></label>';
+  };
+  window.applyLen=function(){setDur($('tlen').value);closeSheet()};
+  btn.onclick=()=>{
+    if(raf)stop();
+    const quick=[5,10,15,30].filter(n=>n<=MAX).map(n=>'<button class="wide" onclick="setDur('+n+');closeSheet()">'+n+' seconds</button>').join('');
+    openSheet('<h3>Video length</h3>'+lenSel()+'<button class="wide dark" onclick="applyLen()">Apply</button>'+quick);
+  };
+  setInterval(()=>{
+    btn.style.display=mode==='video'?'':'none';
+    btn.querySelector('span').textContent=dur+'s';
+  },200);
+})();
+</script>
 </body>
 </html>
