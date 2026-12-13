@@ -854,7 +854,7 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
       img.after(v);v.play().catch(()=>{});return;
     }
   }
-  const SPOTS={"wedding.json": "Our Wedding", "past-memories.json": "#6"};
+  const SPOTS={"i-love-you.json":"I Love You","wedding.json": "Our Wedding", "past-memories.json": "#6"};
   const get=f=>fetch('templates/'+encodeURIComponent(f),{}).then(r=>r.json());
   const list=await get('index.json').catch(()=>[]);
   const items=(await Promise.all(list.map(async f=>[f,await get(f).catch(()=>null)]))).filter(x=>x[1]);

@@ -333,7 +333,7 @@ function circleBox(){
 }
 function wbutterfly(l){
   const k=l.size/200;cx.save();cx.scale(k,k);
-  cx.fillStyle='#ffffff';cx.shadowColor='rgba(0,0,0,.35)';cx.shadowBlur=10;
+  const g=cx.createRadialGradient(0,0,0,0,0,110);g.addColorStop(0,'#ffe3ef');g.addColorStop(1,'#ff9fc8');cx.globalAlpha*=.93;cx.fillStyle=g;cx.shadowColor='rgba(255,150,200,.9)';cx.shadowBlur=30;
   for(const m of [1,-1]){
     cx.save();cx.scale(m,1);
     cx.beginPath();cx.moveTo(6,-4);cx.bezierCurveTo(30,-110,120,-100,100,-30);cx.bezierCurveTo(92,0,50,10,6,4);cx.closePath();cx.fill();
@@ -341,14 +341,14 @@ function wbutterfly(l){
     cx.restore();
   }
   cx.shadowColor='transparent';cx.lineCap='round';
-  cx.strokeStyle='rgba(160,165,175,.85)';cx.lineWidth=2.5;
+  cx.strokeStyle='rgba(255,255,255,.75)';cx.lineWidth=2.5;
   for(const m of [1,-1]){
     cx.save();cx.scale(m,1);
     cx.beginPath();cx.moveTo(10,-6);cx.quadraticCurveTo(50,-50,86,-48);cx.moveTo(10,-2);cx.quadraticCurveTo(60,-10,92,-22);cx.moveTo(10,8);cx.quadraticCurveTo(46,34,66,66);cx.stroke();
     cx.restore();
   }
-  cx.fillStyle='#e5e7eb';cx.beginPath();cx.ellipse(0,0,7,40,0,0,Math.PI*2);cx.fill();
-  cx.strokeStyle='#ffffff';cx.lineWidth=3;cx.beginPath();cx.moveTo(-3,-36);cx.quadraticCurveTo(-10,-70,-28,-82);cx.moveTo(3,-36);cx.quadraticCurveTo(10,-70,28,-82);cx.stroke();
+  cx.fillStyle='#ffb3d1';cx.beginPath();cx.ellipse(0,0,7,40,0,0,Math.PI*2);cx.fill();
+  cx.strokeStyle='#ffb3d1';cx.lineWidth=3;cx.beginPath();cx.moveTo(-3,-36);cx.quadraticCurveTo(-10,-70,-28,-82);cx.moveTo(3,-36);cx.quadraticCurveTo(10,-70,28,-82);cx.stroke();
   cx.restore();
 }
 function addWBF(){const l={id:uid++,type:'sticker',wbf:true,emoji:'',x:W/2,y:H/2,rot:0,size:200,editable:true,anim:'fade',at:0};st.layers.push(l);sel=l.id;closeSheet();draw();ui()}
@@ -441,7 +441,7 @@ function openLayout(){
     '</div><button class="wide dark" onclick="trio()">3-photo story with glow</button><button class="wide dark" onclick="polaroid()">Polaroid collage</button><button class="wide dark" onclick="circleBox()">Circles &amp; boxes (7 photos)</button><button class="wide" onclick="addPhotoSlot()">+ Add one free photo slot</button>');
 }
 function openStickers(){
-  openSheet('<h3>Stickers</h3><div class="emo"><button onclick="addWBF()" style="font-size:12px;font-weight:700;color:#fff">White butterfly</button>'+EMOJI.map((e,i)=>`<button onclick="addSticker(${i})">${e}</button>`).join('')+'</div>');
+  openSheet('<h3>Stickers</h3><div class="emo"><button onclick="addWBF()" style="font-size:12px;font-weight:700;color:#fff">Pink butterfly</button>'+EMOJI.map((e,i)=>`<button onclick="addSticker(${i})">${e}</button>`).join('')+'</div>');
 }
 function openBg(){
   openSheet('<h3>Background</h3><button class="wide dark" onclick="$(\'bgf\').click()">Choose background photo</button><button class="wide" onclick="setBgImg()">Remove background photo</button><div class="sws" style="margin-top:12px">'+BGS.map(c=>`<button class="sw ${c===st.bg?'on':''}" style="background:${c}" onclick="setBg('${c}')" aria-label="${c}"></button>`).join('')+`<input type="color" value="${st.bg}" oninput="setBg(this.value,true)" aria-label="Custom colour"></div>`);
