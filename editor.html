@@ -1079,5 +1079,33 @@ if(q&&!q.includes('/'))fetch('templates/'+encodeURIComponent(q),{cache:'no-store
   ['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>clearTimeout(t)));
 })();
 </script>
+<script id="panel-down">
+(function(){
+  const mob=matchMedia('(max-width:700px)');
+  const b=document.createElement('button');
+  b.id='pdown';b.type='button';
+  document.head.insertAdjacentHTML('beforeend',`<style>
+  #pdown{position:fixed;z-index:60;right:14px;height:36px;padding:0 14px;border-radius:18px;border:1px solid rgba(255,255,255,.18);background:#26272d;color:#fff;font-weight:600;font-size:13px;box-shadow:0 6px 16px -6px #000;display:none;cursor:pointer}
+  #panel.pmin{display:none !important}
+  </style>`);
+  document.body.append(b);
+  let min=false,last=null;
+  const apply=()=>{
+    $('panel').classList.toggle('pmin',min);
+    try{fit()}catch(e){}
+    dispatchEvent(new Event('resize'));
+  };
+  b.onclick=()=>{min=!min;apply()};
+  setInterval(()=>{
+    const l=layer(sel),id=l?l.id:null;
+    if(id!==last){last=id;if(min){min=false;apply()}}
+    if(!mob.matches||!l||l.music){b.style.display='none';return}
+    b.style.display='block';
+    b.textContent=min?'\u25B4 Edit':'\u25BE Hide';
+    if(min){b.style.top='';b.style.bottom='14px'}
+    else{const r=$('panel').getBoundingClientRect();b.style.bottom='';b.style.top=Math.max(8,r.top-44)+'px'}
+  },200);
+})();
+</script>
 </body>
 </html>
