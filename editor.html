@@ -217,7 +217,7 @@ function draw(clean){
       }
     }else if(l.music){if(!clean||$('aud').getAttribute('src')||!new URLSearchParams(location.search).get('t'))player(l)}else if(l.type==='sticker'){
       cx.font=l.size+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-      if(l.wbf)wbutterfly(l);else if(l.doodle)doodle(l);else{cx.textAlign='center';cx.textBaseline='middle';cx.fillText(l.emoji,0,0);}
+      if(l.fw)fireworks(l);else if(l.wbf)wbutterfly(l);else if(l.doodle)doodle(l);else{cx.textAlign='center';cx.textBaseline='middle';cx.fillText(l.emoji,0,0);}
     }else{
       const m=tm(l);
       if(l.hl){cx.fillStyle=lum(l.color)>.6?'#111111':'#ffffff';cx.beginPath();cx.roundRect(-m.w/2,-m.h/2,m.w,m.h,l.size*.25);cx.fill()}
@@ -404,8 +404,38 @@ function newYearLayout(){
     spark(110,520,150,2.8),spark(960,1130,130,3),spark(120,1130,110,3.2),
     emo('\u{1F386}',130,640,140,-.2,2.8),emo('\u{1F389}',950,560,140,.2,3),emo('\u{1F942}',940,1010,120,.15,3.2)
   ],st.layers);
-  st.bg='#0b0a2a';sel=null;closeSheet();draw();ui();toast('Happy New Year layout added');
+  st.layers.unshift({id:uid++,type:'sticker',fw:true,emoji:'',x:100,y:100,rot:0,size:120,editable:false,anim:'none',at:0});st.bg='#0b0a2a';sel=null;closeSheet();draw();ui();toast('Happy New Year layout added');
 }
+function fireworks(l){
+  const t=performance.now()/1000,P=3.4,N=7,RISE=.7,D=2.4;
+  const hh=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+  const COLS=['#ffd24d','#ff6fa5','#ffffff','#5fe0ff','#ff9a3c','#b58cff'];
+  cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='lighter';cx.lineCap='round';
+  for(let k=0;k<N;k++){
+    const u=t-k*P/N,c=Math.floor(u/P),e=u-c*P,sd=k*13.7+c*5.3;
+    const bx=140+hh(sd+1)*800,by=260+hh(sd+2)*760;
+    const c1=COLS[Math.floor(hh(sd+3)*COLS.length)],c2=COLS[Math.floor(hh(sd+4)*COLS.length)];
+    if(e<RISE){
+      const q=e/RISE,y=H-(H-by)*(1-(1-q)*(1-q));
+      cx.globalAlpha=.9;cx.strokeStyle='#ffe6a0';cx.lineWidth=7;
+      cx.beginPath();cx.moveTo(bx,Math.min(H,y+110));cx.lineTo(bx,y);cx.stroke();
+    }else{
+      const a=e-RISE;if(a>D)continue;
+      const f=a/D,M=46+Math.floor(hh(sd+5)*22),V=300+hh(sd+6)*240,rot=hh(sd+7)*6.28;
+      if(a<.18){cx.globalAlpha=(1-a/.18)*.55;cx.fillStyle=c1;cx.beginPath();cx.arc(bx,by,60+a*500,0,6.28);cx.fill()}
+      for(let i=0;i<M;i++){
+        const g=i/M*6.28+rot,v=V*(.55+.45*hh(sd+i*3.1));
+        const pos=aa=>[bx+Math.cos(g)*v*(1-Math.exp(-2.5*aa))*.9,by+Math.sin(g)*v*(1-Math.exp(-2.5*aa))*.9+130*aa*aa];
+        const p1=pos(a),p0=pos(Math.max(0,a-.07));
+        cx.globalAlpha=Math.max(0,1-f*f);cx.strokeStyle=i%2?c1:c2;cx.lineWidth=6*(1-f)+2;
+        cx.beginPath();cx.moveTo(p0[0],p0[1]);cx.lineTo(p1[0],p1[1]);cx.stroke();
+      }
+    }
+  }
+  cx.restore();
+}
+function addFW(){const l={id:uid++,type:'sticker',fw:true,emoji:'',x:100,y:100,rot:0,size:120,editable:false,anim:'none',at:0};st.layers.unshift(l);sel=l.id;closeSheet();draw();ui()}
+(function(){let last=0;function tick(ts){try{if(ts-last>30&&st.layers.some(l=>l.fw)){last=ts;draw()}}catch(e){}requestAnimationFrame(tick)}requestAnimationFrame(tick)})();
 function newPhoto(){return{id:uid++,type:'photo',x:W/2,y:H/2,rot:0,w:700,h:933,r:40,src:null,editable:true}}
 function addPhotoSlot(){const l=newPhoto();st.layers.push(l);sel=l.id;closeSheet();draw();ui()}
 function setGrid(c,r,gap,m){
@@ -495,7 +525,7 @@ function openLayout(){
     '</div><button class="wide dark" onclick="trio()">3-photo story with glow</button><button class="wide dark" onclick="polaroid()">Polaroid collage</button><button class="wide dark" onclick="circleBox()">Circles &amp; boxes (7 photos)</button><button class="wide dark" onclick="collagePolaroid()">Collage + polaroid (5 photos)</button><button class="wide dark" onclick="foggyPolaroid()">Split + polaroid (1 photo)</button><button class="wide dark" onclick="newYearLayout()">Happy New Year (3 photos)</button><button class="wide" onclick="addPhotoSlot()">+ Add one free photo slot</button>');
 }
 function openStickers(){
-  openSheet('<h3>Stickers</h3><div class="emo"><button onclick="addWBF()" style="font-size:12px;font-weight:700;color:#fff">Pink butterfly</button>'+EMOJI.map((e,i)=>`<button onclick="addSticker(${i})">${e}</button>`).join('')+'</div>');
+  openSheet('<h3>Stickers</h3><div class="emo"><button onclick="addWBF()" style="font-size:12px;font-weight:700;color:#fff">Pink butterfly</button><button onclick="addFW()" style="font-size:12px;font-weight:700;color:#fff">Fireworks</button>'+EMOJI.map((e,i)=>`<button onclick="addSticker(${i})">${e}</button>`).join('')+'</div>');
 }
 function openBg(){
   openSheet('<h3>Background</h3><button class="wide dark" onclick="$(\'bgf\').click()">Choose background photo</button><button class="wide" onclick="setBgImg()">Remove background photo</button><div class="sws" style="margin-top:12px">'+BGS.map(c=>`<button class="sw ${c===st.bg?'on':''}" style="background:${c}" onclick="setBg('${c}')" aria-label="${c}"></button>`).join('')+`<input type="color" value="${st.bg}" oninput="setBg(this.value,true)" aria-label="Custom colour"></div>`);
