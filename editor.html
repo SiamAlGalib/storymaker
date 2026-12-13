@@ -1521,5 +1521,33 @@ html.sheetopen #tlbtn,html.sheetopen #pclose,html.sheetopen #tl{display:none !im
   },150);
 })();
 </script>
+<style id="timeline-close-css">
+#tlclose{display:none}
+@media (min-width:701px){
+  #tlclose{display:block;position:fixed;left:16px;z-index:61;height:34px;padding:0 14px;border-radius:17px;border:1px solid rgba(255,255,255,.18);background:#26272d;color:#fff;font-weight:600;font-size:13px;cursor:pointer}
+  html.tlclosed #tl{display:none !important}
+  html.tlclosed body{padding-bottom:0 !important}
+}
+</style>
+<script id="timeline-close-js">
+(function(){
+  const btn=document.createElement('button');
+  btn.id='tlclose';btn.type='button';document.body.append(btn);
+  const root=document.documentElement;
+  function update(){
+    const bar=document.getElementById('tl'),on=!!bar&&bar.classList.contains('on'),closed=root.classList.contains('tlclosed');
+    btn.style.visibility=on?'visible':'hidden';
+    btn.textContent=closed?'Show timeline':'\u2715 Hide timeline';
+    btn.style.bottom=(on&&!closed?bar.offsetHeight+8:12)+'px';
+  }
+  btn.onclick=()=>{
+    root.classList.toggle('tlclosed');
+    update();
+    try{fit()}catch(e){}
+    dispatchEvent(new Event('resize'));
+  };
+  setInterval(update,200);
+})();
+</script>
 </body>
 </html>
