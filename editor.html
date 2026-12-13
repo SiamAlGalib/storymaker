@@ -1764,17 +1764,20 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
     $('lmore').hidden=true;
     const st=document.createElement('p');st.className='ls';st.textContent='Loading...';list.append(st);
     try{
-      const tries=[{license:'cc0,pdm'},{license_type:'commercial'}];
+      const lic=[{license:'cc0,pdm'},{license_type:'commercial'}],tries=[];
+      lic.forEach(l=>tries.push(Object.assign({length:'short'},l)));
+      lic.forEach(l=>tries.push(l));
       let r,d;
       for(let i=(page===1?0:(window.__lvl||0));i<tries.length;i++){
         const p=new URLSearchParams(Object.assign({q:q,page_size:'20',page:String(page)},tries[i]));
         if(cat)p.set('category',cat);
         r=await fetch('https://api.openverse.org/v1/audio/?'+p);
         if(r.status===429){st.textContent='Too many searches. Wait a minute and try again.';busy=false;return}
-        if(!r.ok)throw new Error(r.status);
+        if(!r.ok)continue;
         d=await r.json();window.__lvl=i;
         if((d.results||[]).length)break;
       }
+      if(!d)throw new Error('none');
       st.remove();
       (d.results||[]).forEach(t=>{
         items[t.id]=t;
@@ -1809,7 +1812,7 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
     if(!b)return;
     const id=b.dataset.p;
     if(cur===id){stopPv();return}
-    stopPv();cur=id;b.querySelector('.pi').textContent='\u275A\u275A';
+    stopPv();cur=id;const pi=b.querySelector('.pi');pi.textContent='\u2026';pv.onplaying=()=>{if(cur===id)pi.textContent='\u275A\u275A'};
     pv.src=items[id].url;
     pv.play().catch(()=>{stopPv();toast('This one cannot be played')});
   });
