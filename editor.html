@@ -371,10 +371,16 @@ function collagePolaroid(){
 function foggyPolaroid(){
   const olds=st.layers.filter(l=>l.type==='photo');
   st.layers=st.layers.filter(l=>l.music);
-  const P={id:uid++,type:'photo',x:540,y:950,rot:0,w:560,h:700,r:0,frame:true,src:null,editable:true,anim:'pop',at:.3,backdrop:true,split:true};
+  const P={id:uid++,type:'photo',x:400,y:950,rot:0,w:520,h:650,r:0,frame:true,src:null,editable:true,anim:'pop',at:.3,backdrop:true,split:true};
   const o=olds[0];if(o){P.src=o.src;if(imgs[o.id])imgs[P.id]=imgs[o.id]}
   st.layers.unshift(P);
-  st.layers.push({id:uid++,type:'text',x:540,y:1352,rot:0,text:'Write your caption',size:50,color:'#555555',font:'Georgia, serif',align:'center',hl:false,editable:true,anim:'fade',at:1});
+  st.layers.push({id:uid++,type:'text',x:400,y:1325,rot:0,text:'Write your caption',size:50,color:'#555555',font:'Georgia, serif',align:'center',hl:false,editable:true,anim:'fade',at:1});
+  const LT=[["SO SURE OF",28],["YOURSELF,",52],["BABY,",52],["DON'T GET",34],["GREEDY",52]],YS=[1060,1120,1182,1242,1302],LEFT=715;
+  LT.forEach((a,i)=>{
+    const l={id:uid++,type:'text',x:LEFT+200,y:YS[i],rot:0,text:a[0],size:a[1],color:'#ffffff',font:'Inter, system-ui, sans-serif',align:'left',hl:false,editable:true,anim:'slide',at:1.6+i*.5};
+    try{const m=tm(l);l.x=LEFT-m.pad+m.w/2}catch(e){}
+    st.layers.push(l);
+  });
   st.bg='#e9e4de';sel=null;closeSheet();draw();ui();toast('Foggy polaroid layout added');
 }
 function newPhoto(){return{id:uid++,type:'photo',x:W/2,y:H/2,rot:0,w:700,h:933,r:40,src:null,editable:true}}
