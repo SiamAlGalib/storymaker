@@ -1706,52 +1706,67 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
   const CH=[['Music','instrumental','music'],['Calm','calm relaxing','music'],['Piano','piano','music'],['Upbeat','upbeat happy','music'],['Nature','nature','sound_effect'],['Rain','rain','sound_effect'],['Ocean','ocean waves','sound_effect'],['Birds','birds forest','sound_effect'],['Ambient','ambient drone','music']];
   let q='instrumental',cat='music',page=1,busy=false,cur=null,items={},timer=0;
   document.head.insertAdjacentHTML('beforeend','<style>'
-  +'#lib{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}'
+  +'#lib{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}'
   +'#lib[hidden]{display:none}'
-  +'#lib .lbox{width:100%;max-width:520px;height:85vh;height:85dvh;background:#1a1b20;color:#fff;border-radius:22px 22px 0 0;padding:16px;display:flex;flex-direction:column;gap:10px}'
-  +'@media(min-width:600px){#lib{align-items:center}#lib .lbox{border-radius:22px;height:80vh}}'
-  +'#lib .lh{display:flex;justify-content:space-between;align-items:center;font-size:17px}'
-  +'#lib .lh button{width:34px;height:34px;border:0;border-radius:50%;background:#34353b;color:#fff;cursor:pointer}'
-  +'#lq{width:100%;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#0f1014;color:#fff;padding:0 12px;font-size:16px}'
-  +'#lc{display:flex;gap:6px;overflow-x:auto;flex:none;scrollbar-width:none}'
-  +'#lc button{flex:none;height:34px;padding:0 14px;border-radius:17px;border:0;background:#34353b;color:#fff;cursor:pointer;font-size:13px}'
-  +'#lc button.on{background:#fff;color:#111;font-weight:700}'
-  +'#ll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}'
-  +'.lr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}'
+  +'#lib .lbox{width:100%;max-width:520px;height:85vh;height:85dvh;background:#fff;color:#111827;border-radius:22px 22px 0 0;padding:16px;display:flex;flex-direction:column;gap:10px;font-family:Inter,system-ui,sans-serif}'
+  +'@media(min-width:900px){#lib{background:none;pointer-events:none;align-items:stretch;justify-content:flex-start}'
+  +'#lib .lbox{pointer-events:auto;position:absolute;left:94px;top:72px;bottom:16px;width:316px;height:auto;max-width:none;border-radius:16px;border:1px solid #e5e7eb;box-shadow:0 12px 32px -12px rgba(0,0,0,.25)}}'
+  +'#lib .lh{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}'
+  +'#lib .lh button{width:34px;height:34px;border:0;border-radius:50%;background:#f1f1ef;color:#111;cursor:pointer}'
+  +'#lown{height:42px;border-radius:10px;border:0;background:#f1f1ef;color:#111;font-weight:600;cursor:pointer;flex:none}'
+  +'#lq{width:100%;height:42px;border-radius:10px;border:1px solid #e5e7eb;background:#fafaf8;color:#111;padding:0 12px;font-size:16px;flex:none}'
+  +'#lq:focus{outline:none;border-color:#111}'
+  +'#lib .lt{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px;flex:none}'
+  +'#lc{display:flex;flex-wrap:wrap;gap:6px;flex:none}'
+  +'#lc button{height:32px;padding:0 13px;border-radius:16px;border:0;background:#f1f1ef;color:#6b7280;cursor:pointer;font-size:13px;font-weight:600}'
+  +'#lc button.on{background:#111;color:#fff}'
+  +'#ll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px}'
+  +'.lr{position:relative;display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;flex:none;background:#fff}'
+  +'.lr>*:not(.lw){position:relative;z-index:1}'
+  +'.lw{position:absolute;left:0;right:0;bottom:0;width:100%;height:24px;z-index:0}'
+  +'.lp{width:42px;height:42px;flex:none;border-radius:50%;border:0;padding:0;overflow:hidden;cursor:pointer;background:linear-gradient(135deg,#a78bfa,#38bdf8)}'
+  +'.lp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}'
+  +'.lp .pi{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:13px;background:rgba(0,0,0,.28)}'
   +'.lr .li{flex:1;min-width:0}'
   +'.lr .li b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
-  +'.lr .li small{color:#9ca3af;font-size:12px}'
-  +'.lp{width:40px;height:40px;flex:none;border-radius:50%;border:0;background:#34353b;color:#fff;cursor:pointer}'
-  +'.la{height:36px;padding:0 16px;border-radius:18px;border:0;background:#c3f53c;color:#1a2200;font-weight:700;cursor:pointer}'
-  +'.ls{text-align:center;color:#9ca3af;font-size:14px;padding:20px 0;margin:0}'
-  +'#lmore,#lown{height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;font-weight:600;cursor:pointer;flex:none}'
+  +'.lr .li small{color:#6b7280;font-size:12px}'
+  +'.la{height:32px;padding:0 14px;border-radius:16px;border:0;background:#c3f53c;color:#1a2200;font-weight:700;font-size:13px;cursor:pointer;flex:none}'
+  +'.ls{text-align:center;color:#6b7280;font-size:14px;padding:20px 0;margin:0}'
+  +'#lmore{height:40px;border-radius:10px;border:0;background:#f1f1ef;color:#111;font-weight:600;cursor:pointer;flex:none}'
   +'#lmore[hidden]{display:none}'
   +'#lib .ln{margin:0;font-size:11px;color:#9ca3af;text-align:center;flex:none}'
   +'</style>');
   document.body.insertAdjacentHTML('beforeend','<div id="lib" hidden><div class="lbox">'
-  +'<div class="lh"><b>Free music &amp; sounds</b><button type="button" id="lx" aria-label="Close">\u2715</button></div>'
+  +'<div class="lh"><span>Audio</span><button type="button" id="lx" aria-label="Close">\u2715</button></div>'
+  +'<button type="button" id="lown">\u2B06 Upload my own file</button>'
   +'<input id="lq" type="search" placeholder="Search songs, rain, ocean, piano...">'
+  +'<div class="lt"><span>Free music &amp; sounds</span></div>'
   +'<div id="lc"></div><div id="ll"></div>'
   +'<button type="button" id="lmore" hidden>Load more</button>'
-  +'<button type="button" id="lown">Use my own file</button>'
   +'<p class="ln">Free audio from Openverse. CC0 needs no credit. Other licenses are shown on each track and may need credit.</p>'
   +'</div></div>');
   const L=$('lib'), list=$('ll');
   const mmss=ms=>{const s=Math.round((ms||0)/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  function wave(id){
+    let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;
+    let r='';
+    for(let i=0;i<60;i++){h=(h*1664525+1013904223)>>>0;const v=4+((h>>>8)%100)/100*16;r+='<rect x="'+(i*2)+'" y="'+(20-v).toFixed(1)+'" width="1.2" height="'+v.toFixed(1)+'"/>'}
+    return '<svg class="lw" viewBox="0 0 120 20" preserveAspectRatio="none" fill="#d9dce1">'+r+'</svg>';
+  }
   function chips(){
     $('lc').innerHTML=CH.map((c,i)=>'<button type="button" data-c="'+i+'"'+(c[1]===q&&c[2]===cat?' class="on"':'')+'>'+c[0]+'</button>').join('');
   }
-  function stopPv(){pv.pause();cur=null;list.querySelectorAll('.lp').forEach(b=>{b.textContent='\u25B6'})}
+  function stopPv(){pv.pause();cur=null;list.querySelectorAll('.pi').forEach(b=>{b.textContent='\u25B6'})}
   pv.onended=stopPv;
   async function load(reset){
     if(busy)return;busy=true;
-    if(reset){page=1;list.innerHTML='';items={};stopPv()}
+    if(reset){page=1;list.innerHTML='';items={};stopPv();window.__lvl=0}
     $('lmore').hidden=true;
     const st=document.createElement('p');st.className='ls';st.textContent='Loading...';list.append(st);
     try{
       const tries=[{license:'cc0,pdm'},{license_type:'commercial'}];
-      let r,d,from=page===1?0:(window.__lvl||0);
-      for(let i=from;i<tries.length;i++){
+      let r,d;
+      for(let i=(page===1?0:(window.__lvl||0));i<tries.length;i++){
         const p=new URLSearchParams(Object.assign({q:q,page_size:'20',page:String(page)},tries[i]));
         if(cat)p.set('category',cat);
         r=await fetch('https://api.openverse.org/v1/audio/?'+p);
@@ -1763,7 +1778,8 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
       st.remove();
       (d.results||[]).forEach(t=>{
         items[t.id]=t;
-        list.insertAdjacentHTML('beforeend','<div class="lr"><button type="button" class="lp" data-p="'+esc(t.id)+'">\u25B6</button><div class="li"><b>'+esc(t.title||'Untitled')+'</b><small>'+esc(t.creator||'Unknown')+' \u00B7 '+esc((t.license||'').toUpperCase())+' \u00B7 '+mmss(t.duration)+'</small></div><button type="button" class="la" data-a="'+esc(t.id)+'">Add</button></div>');
+        const img=t.thumbnail?'<img src="'+esc(t.thumbnail)+'" alt="" loading="lazy" onerror="this.remove()">':'';
+        list.insertAdjacentHTML('beforeend','<div class="lr">'+wave(t.id)+'<button type="button" class="lp" data-p="'+esc(t.id)+'" aria-label="Play">'+img+'<span class="pi">\u25B6</span></button><div class="li"><b>'+esc(t.title||'Untitled')+'</b><small>'+mmss(t.duration)+' \u00B7 '+esc((t.license||'').toUpperCase())+'</small></div><button type="button" class="la" data-a="'+esc(t.id)+'">+ Add</button></div>');
       });
       if(!list.children.length)list.innerHTML='<p class="ls">Nothing found. Try another word.</p>';
       $('lmore').hidden=!(page<(d.page_count||1));
@@ -1779,7 +1795,7 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
       const f=new File([b],(t.title||'music').slice(0,40)+'.mp3',{type:b.type||'audio/mpeg'});
       closeLib();
       await song.onchange({target:{files:[f],value:''}});
-    }catch(e){btn.textContent='Add';toast('This track cannot be added. Try another one')}
+    }catch(e){btn.textContent='+ Add';toast('This track cannot be added. Try another one')}
   }
   function openLib(){
     aud.pause();L.hidden=false;chips();
@@ -1793,7 +1809,7 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
     if(!b)return;
     const id=b.dataset.p;
     if(cur===id){stopPv();return}
-    stopPv();cur=id;b.textContent='\u275A\u275A';
+    stopPv();cur=id;b.querySelector('.pi').textContent='\u275A\u275A';
     pv.src=items[id].url;
     pv.play().catch(()=>{stopPv();toast('This one cannot be played')});
   });
