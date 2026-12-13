@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>StoryMaker – Create Interactive Story Videos</title>
-<meta name="claude:search" content="StoryMaker landing page for making vertical story videos from templates. Pick a template, edit the text, font and colour in a live editor preview, then generate a video. Light theme with a 15-card template grid, similar to Canva or CapCut template galleries.">
+<title>StoryMaker – Create Interactive Story Videos from Templates</title>
+<meta name="description" content="Make vertical story videos in seconds. Pick a template, add your text and photo, and export for Instagram, Facebook, WhatsApp, TikTok and Snapchat.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -82,6 +82,81 @@ header > div{flex-wrap:nowrap !important;gap:16px !important}
 @media (max-width:1100px){header > div{flex-wrap:wrap !important}#socials{flex-wrap:wrap !important}}
 @media (max-width:640px){main{padding-left:16px !important;padding-right:16px !important}}
 </style>
+<style id="hero-fix">
+main h1{font-size:clamp(34px,4.2vw,52px) !important;line-height:1.08 !important}
+main > section:first-child{display:grid !important}
+@media (min-width:1024px){main > section:first-child{grid-template-columns:1fr 1.15fr !important;gap:64px !important}}
+#side button{border-radius:6px !important;border:1px solid rgba(15,23,42,.12);min-height:0}
+#side button:hover{transform:none !important;border-color:#0f172a}
+@media (max-width:639px){#side button{width:52px;flex:none}}
+#cols button{width:22px !important;height:22px !important}
+#cols button.sel{outline:2px solid #0f172a !important;outline-offset:2px}
+</style>
+<style id="swap-fix">
+#hero > .trbox{display:grid;grid-template-columns:auto 1fr;gap:20px 24px;padding:24px !important;align-self:center}
+#hero > .trbox #trCard{width:150px;margin:0}
+#hero > .trbox #trList{display:block}
+#hero > .trbox > div:last-child{grid-column:1/-1;display:block !important}
+#hero > .trbox h2{font-size:30px !important}
+@media (max-width:520px){#hero > .trbox{grid-template-columns:1fr}#hero > .trbox #trCard{margin:0 auto}}
+#editorSec{padding-top:8px;padding-bottom:40px}
+</style>
+<style id="short-fix">
+#hero > .trbox{padding:16px 18px !important;gap:12px 18px !important}
+#hero > .trbox #trCard{width:104px !important;padding-top:10px !important;padding-bottom:10px !important}
+#hero > .trbox #trCard > div:first-child{font-size:13px !important}
+#hero > .trbox #trCard > div:last-child{font-size:30px !important}
+#hero > .trbox h2{font-size:26px !important;margin-top:8px !important}
+#hero > .trbox p{display:none !important}
+#hero > .trbox #trUse,#hero > .trbox a[href="#templates"]{height:38px !important;font-size:13px !important;padding:0 14px !important}
+#hero > .trbox > div:nth-child(2) > div:last-child{margin-top:12px !important}
+
+/* "Also trending" becomes one compact row */
+#hero > .trbox > div:last-child > div:first-child{margin-bottom:8px !important}
+#trList{display:flex !important;gap:8px !important}
+#trList > *{margin:0 !important}
+#trList button{width:auto !important;flex:1 1 0 !important;min-width:0;padding:5px 8px !important;gap:8px !important}
+#trList button > span:first-child{width:24px !important}
+#trList button > span:nth-child(2){font-size:12px !important;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#trList button > span:last-child{display:none !important}
+@media (max-width:520px){#hero > .trbox #trCard{width:96px !important}#trList{flex-wrap:wrap !important}#trList button{flex:1 1 45% !important}}
+</style>
+<style id="card-fix">
+#grid{gap:22px 18px !important}
+.tcard{position:relative;border-radius:18px;overflow:hidden;cursor:pointer;background:#0f172a;
+  box-shadow:0 1px 2px rgba(15,23,42,.10),0 8px 22px -12px rgba(15,23,42,.35);
+  transition:transform .25s ease,box-shadow .25s ease}
+.tcard:hover,.tcard:focus-visible{transform:translateY(-5px);box-shadow:0 2px 4px rgba(15,23,42,.10),0 22px 34px -14px rgba(15,23,42,.45);outline:none}
+.tart{position:relative;aspect-ratio:9/16;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tart::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.28),transparent 58%)}
+.temoji{position:relative;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;font-size:62px;line-height:1;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  margin-top:-60px;transition:transform .3s ease}
+.tcard:hover .temoji{transform:scale(1.08)}
+.tplay{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.tfoot{position:absolute;left:0;right:0;bottom:0;padding:72px 14px 14px;
+  background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 55%,transparent 100%)}
+.tname{color:#fff;font-weight:700;font-size:19px;line-height:1.15;letter-spacing:-.01em;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.tuse{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;height:38px;border-radius:10px;
+  background:#fff;color:#0f172a;font-size:13px;font-weight:600;transition:background .2s,color .2s}
+.tcard:hover .tuse{background:#4f46e5;color:#fff}
+@media (max-width:640px){.temoji{width:84px;height:84px;font-size:44px;margin-top:-44px}.tname{font-size:15px}.tuse{height:34px;font-size:12px;margin-top:8px}.tfoot{padding:56px 10px 10px}}
+</style>
+<style id="noplay-fix">.tplay{display:none !important}</style>
+<style id="logo-fix">
+header a[href="#top"] > span:first-child,
+footer .w-11.h-11{
+  width:46px !important;height:46px !important;
+  background:#111 !important;border:1px solid rgba(255,255,255,.18) !important;border-radius:12px !important;
+  padding:4px !important;display:block !important;overflow:hidden !important;box-sizing:border-box !important}
+header a[href="#top"] > span:first-child svg,
+footer .w-11.h-11 svg{width:100% !important;height:100% !important;display:block}
+header a[href="#top"] .leading-tight > span:first-child{font-size:22px !important}
+@media (max-width:640px){
+  header a[href="#top"] > span:first-child{width:40px !important;height:40px !important;padding:3px !important;border-radius:10px !important}
+}
+</style>
 </head>
 <body>
 <header class="sticky z-50 bg-black border-b border-white/10" style="top:env(safe-area-inset-top,0px)">
@@ -95,7 +170,7 @@ header > div{flex-wrap:nowrap !important;gap:16px !important}
     <input id="q" type="search" placeholder="Search templates..." class="hidden 2xl:block w-[220px] h-11 rounded-full bg-[#141414] border border-white/10 px-5 text-[14px] text-white placeholder-slate-400 focus:outline-none focus:border-violet-500">
     <nav class="flex items-center gap-5 sm:gap-7 text-[14px] sm:text-[15px] font-semibold text-white">
       <a href="#templates" class="border-b-2 border-violet-400 py-1">Templates</a>
-      <a href="#" class="hover:text-violet-300 transition hidden sm:inline">My Videos</a>
+      <a href="#top" class="hover:text-violet-300 transition hidden sm:inline">My Videos</a>
       <a href="#about" class="hover:text-violet-300 transition">About</a>
     </nav>
     <div id="socials" class="order-last w-full xl:order-none xl:w-auto flex flex-wrap items-center justify-center gap-2.5"></div>
@@ -103,41 +178,68 @@ header > div{flex-wrap:nowrap !important;gap:16px !important}
 </header>
 
 <main id="top" class="max-w-[1100px] mx-auto px-4">
-  <section class="grid lg:grid-cols-2 gap-10 items-center pt-10 pb-8">
-    <div>
-      <h1 class="text-[40px] sm:text-[44px] leading-[1.1] font-extrabold tracking-tight text-slate-900">Create Interactive<br><span class="grad">Story Videos</span><br>in Seconds</h1>
-      <p class="mt-4 text-slate-600 text-[15px] leading-snug">Choose a template, add your photo,<br class="hidden sm:block"> and get a stunning story video.</p>
-      <a href="#templates" class="btn mt-6 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-semibold shadow-lg shadow-indigo-200">Browse Templates <span>→</span></a>
-      <div class="mt-5 flex items-center gap-2 text-[11px] text-slate-500"><span class="text-slate-400 tracking-widest">  G </span>Loved by 100K+ creators</div>
+  <section id="hero" class="grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-16 items-center pt-10 lg:pt-14 pb-10">
+  <div>
+    <h1 class="font-extrabold tracking-tight text-slate-900">Create interactive <span class="text-indigo-600">story videos</span> in seconds</h1>
+    <p class="mt-5 text-slate-600 text-[17px] leading-relaxed max-w-[460px]">Pick a template, change the words, add your photo. You get a vertical video ready for Instagram, WhatsApp, TikTok and more.</p>
+    <div class="mt-7 flex flex-wrap items-center gap-3">
+      <a href="#templates" class="inline-flex items-center h-12 px-6 rounded-lg bg-slate-900 text-white text-[15px] font-semibold hover:bg-indigo-700 transition">Browse templates</a>
+      <a href="#templates" class="inline-flex items-center h-12 px-5 rounded-lg border border-slate-300 text-slate-800 text-[15px] font-semibold hover:bg-slate-50 transition">See all 15</a>
     </div>
+    <ul class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-slate-500">
+      <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>No sign-up</li>
+      <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>1080 × 1920 video</li>
+      <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Photos stay on your device</li>
+    </ul>
+  </div>
 
-    <div class="rounded-2xl bg-white border border-slate-200 shadow-[0_20px_50px_rgba(79,70,229,.15)] overflow-hidden lg:rotate-[1.5deg]">
-      <div class="flex gap-1.5 px-3 py-2"><i class="w-2 h-2 rounded-full bg-red-400"></i><i class="w-2 h-2 rounded-full bg-amber-400"></i><i class="w-2 h-2 rounded-full bg-green-400"></i></div>
-      <div class="grid grid-cols-[88px_1fr_130px] sm:grid-cols-[100px_1fr_150px] gap-3 p-3 pt-1 bg-slate-50/60">
-        <div>
-          <div class="flex gap-2 text-[8px] font-semibold mb-2"><span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600">Templates</span><span class="text-slate-400 py-0.5">My Uploads</span></div>
-          <div id="side" class="grid grid-cols-2 gap-1.5"></div>
-        </div>
-        <div id="pv" class="relative rounded-lg overflow-hidden flex flex-col items-center justify-between text-center aspect-[9/16] max-h-[300px] mx-auto w-full py-4">
-          <div><div id="pvSmall" class="text-white text-[11px] font-semibold opacity-90"></div><div id="pvTitle" class="text-[26px] leading-tight font-extrabold text-white px-2 break-words"></div></div>
-          <div id="pvArt" class="text-[64px] leading-none drop-shadow"></div>
-          <div class="absolute inset-0 m-auto w-9 h-9 rounded-full bg-black/55 grid place-items-center"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></div>
-        </div>
-        <div class="text-[9px] text-slate-600 flex flex-col">
-          <div class="font-semibold text-slate-800 text-[10px] mb-2">Text Options</div>
-          <label class="text-slate-400">Text</label>
-          <textarea id="txt" rows="3" class="mt-1 mb-2 w-full rounded border border-slate-200 bg-white p-1.5 text-[10px] resize-none focus:outline-none focus:ring-2 focus:ring-indigo-300"></textarea>
-          <label class="text-slate-400">Font</label>
-          <select id="font" class="mt-1 mb-2 w-full rounded border border-slate-200 bg-white p-1 text-[10px]"><option>Poppins</option><option>Inter</option><option>Georgia</option><option>Courier New</option></select>
-          <label class="text-slate-400">Color</label>
-          <div id="cols" class="mt-1 flex gap-1.5"></div>
-          <button id="gen" class="btn mt-auto pt-0 rounded-lg py-2 text-[10px] font-semibold mt-4">✦ Generate Video</button>
+  <div class="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="flex items-center justify-between h-11 px-4 border-b border-slate-200 bg-slate-50 text-[13px]">
+      <span class="font-semibold text-slate-800">Untitled story</span>
+      <span class="text-slate-500">9:16 · Story</span>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-[92px_auto_1fr]">
+      <div class="p-3 border-b sm:border-b-0 sm:border-r border-slate-200">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Templates</div>
+        <div id="side" class="flex sm:grid sm:grid-cols-2 gap-2 overflow-x-auto sm:overflow-visible"></div>
+      </div>
+      <div class="p-5 grid place-items-center bg-slate-100">
+        <div id="pv" class="relative overflow-hidden rounded-md shadow-md flex flex-col items-center justify-between text-center py-5" style="width:210px;aspect-ratio:9/16;max-height:none">
+          <div class="w-full"><div id="pvSmall" class="hidden"></div><div id="pvTitle" class="text-[24px] leading-tight font-extrabold text-white px-3 break-words"></div></div>
+          <div id="pvArt" class="text-[56px] leading-none"></div>
+          <div class="absolute inset-0 m-auto w-10 h-10 rounded-full bg-black/50 grid place-items-center"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></div>
         </div>
       </div>
+      <div class="p-4 border-t sm:border-t-0 sm:border-l border-slate-200 flex flex-col gap-4 text-[13px]">
+        <div><label class="block text-[12px] font-medium text-slate-500 mb-1.5" for="txt">Text</label>
+          <textarea id="txt" rows="3" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-[14px] text-slate-900 resize-none focus:outline-none focus:border-slate-900"></textarea></div>
+        <div><label class="block text-[12px] font-medium text-slate-500 mb-1.5" for="font">Font</label>
+          <select id="font" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-[14px]"><option>Poppins</option><option>Inter</option><option>Georgia</option><option>Courier New</option></select></div>
+        <div><span class="block text-[12px] font-medium text-slate-500 mb-1.5">Colour</span><div id="cols" class="flex gap-2.5"></div></div>
+        <button id="gen" class="mt-auto h-11 rounded-md bg-slate-900 text-white text-[14px] font-semibold hover:bg-indigo-700 transition">Generate video</button>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="templates" class="pt-6">
+  <section id="trending" class="pt-2 pb-8">
+  <div class="rounded-2xl bg-slate-900 text-white p-6 lg:p-8 grid lg:grid-cols-[auto_1fr_300px] gap-6 lg:gap-10 items-center">
+    <div id="trCard" class="relative shrink-0 mx-auto lg:mx-0 w-[150px] aspect-[9/16] rounded-lg overflow-hidden shadow-xl ring-1 ring-white/10 flex flex-col items-center justify-between text-center py-4"></div>
+    <div>
+      <span class="inline-flex items-center gap-1.5 rounded-md bg-amber-400 text-slate-900 text-[12px] font-bold uppercase tracking-wider px-2.5 py-1">&#8599; Trending &middot; <span id="trMonth"></span></span>
+      <h2 id="trTitle" class="mt-3 text-[30px] lg:text-[38px] font-extrabold leading-tight tracking-tight"></h2>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <button id="trUse" class="h-11 px-5 rounded-lg bg-white text-slate-900 text-[14px] font-semibold hover:bg-amber-300 transition">Use this template &rarr;</button>
+        <a href="#templates" class="h-11 px-5 inline-flex items-center rounded-lg border border-white/25 text-[14px] font-semibold hover:bg-white/10 transition">Browse all</a>
+      </div>
+    </div>
+    <div class="hidden lg:block">
+      <div class="text-[12px] font-semibold uppercase tracking-wider text-slate-400 mb-3">Also trending</div>
+      <div id="trList" class="space-y-2"></div>
+    </div>
+  </div>
+</section>
+<section id="templates" class="pt-6">
     <div class="flex items-center justify-between mb-4">
       <div class="flex items-start gap-2">
         <svg class="mt-1" width="20" height="20" viewBox="0 0 24 24" fill="#7c3aed"><path d="M10 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg>
@@ -160,14 +262,14 @@ header > div{flex-wrap:nowrap !important;gap:16px !important}
         </div>
         <p class="mt-4 text-[14px] leading-relaxed text-slate-400 max-w-[280px]">Create story videos from templates. Your photos stay in your browser, with no sign-up needed.</p>
       </div>
-      <div><h4 class="text-white font-bold text-[15px] mb-4">Templates</h4><ul class="space-y-3 text-[14px]"><li><a href="#templates" class="text-slate-300 hover:text-white transition" data-t="0">Happy New Year 2027</a></li><li><a href="#templates" class="text-slate-300 hover:text-white transition" data-t="2">Happy Birthday</a></li><li><a href="#templates" class="text-slate-300 hover:text-white transition" data-t="3">Eid Mubarak</a></li><li><a href="#templates" class="text-slate-300 hover:text-white transition" data-t="6">Our Wedding</a></li><li><a href="#templates" class="text-slate-300 hover:text-white transition" data-t="7">Graduation</a></li><li><a href="#templates" class="text-slate-300 hover:text-white transition" data-t="8">Travel More</a></li></ul></div><div><h4 class="text-white font-bold text-[15px] mb-4">Platforms</h4><ul class="space-y-3 text-[14px]"><li><a href="#top" class="text-slate-300 hover:text-white transition" >Instagram Stories</a></li><li><a href="#top" class="text-slate-300 hover:text-white transition" >Facebook Stories</a></li><li><a href="#top" class="text-slate-300 hover:text-white transition" >WhatsApp Status</a></li><li><a href="#top" class="text-slate-300 hover:text-white transition" >TikTok Stories</a></li><li><a href="#top" class="text-slate-300 hover:text-white transition" >Snapchat Stories</a></li></ul></div><div><h4 class="text-white font-bold text-[15px] mb-4">Company</h4><ul class="space-y-3 text-[14px]"><li><a href="#" class="text-slate-300 hover:text-white transition" >About</a></li><li><a href="#" class="text-slate-300 hover:text-white transition" >My Videos</a></li><li><a href="#" class="text-slate-300 hover:text-white transition" >Contact</a></li><li><a href="#" class="text-slate-300 hover:text-white transition" >Help Center</a></li></ul></div>
+      <div><h4 class="text-white font-bold text-[15px] mb-4">Templates</h4><ul class="space-y-3 text-[14px]"><li><a href="#templates" class="text-slate-300 hover:text-white transition" data-t="0">Happy New Year 2027</a></li><li><a href="#templates" class="text-slate-300 hover:text-white transition" data-t="2">Happy Birthday</a></li><li><a href="#templates" class="text-slate-300 hover:text-white transition" data-t="3">Eid Mubarak</a></li><li><a href="#templates" class="text-slate-300 hover:text-white transition" data-t="6">Our Wedding</a></li><li><a href="#templates" class="text-slate-300 hover:text-white transition" data-t="7">Graduation</a></li><li><a href="#templates" class="text-slate-300 hover:text-white transition" data-t="8">Travel More</a></li></ul></div><div><h4 class="text-white font-bold text-[15px] mb-4">Platforms</h4><ul class="space-y-3 text-[14px]"><li><a href="#top" class="text-slate-300 hover:text-white transition" >Instagram Stories</a></li><li><a href="#top" class="text-slate-300 hover:text-white transition" >Facebook Stories</a></li><li><a href="#top" class="text-slate-300 hover:text-white transition" >WhatsApp Status</a></li><li><a href="#top" class="text-slate-300 hover:text-white transition" >TikTok Stories</a></li><li><a href="#top" class="text-slate-300 hover:text-white transition" >Snapchat Stories</a></li></ul></div><div><h4 class="text-white font-bold text-[15px] mb-4">Company</h4><ul class="space-y-3 text-[14px]"><li><a href="#top" class="text-slate-300 hover:text-white transition" >About</a></li><li><a href="#top" class="text-slate-300 hover:text-white transition" >My Videos</a></li><li><a href="#top" class="text-slate-300 hover:text-white transition" >Contact</a></li><li><a href="#top" class="text-slate-300 hover:text-white transition" >Help Center</a></li></ul></div>
     </div>
     <div class="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#101010] px-5 py-4">
       <p class="text-[14px]"><b class="text-white">Report an issue</b> &nbsp;Something not working on this page? Tell us and we will fix it.</p>
-      <a href="#" class="shrink-0 text-center rounded-full bg-violet-600 hover:bg-violet-500 transition text-white font-semibold text-[14px] px-6 py-2.5">Contact us</a>
+      <a href="#top" class="shrink-0 text-center rounded-full bg-violet-600 hover:bg-violet-500 transition text-white font-semibold text-[14px] px-6 py-2.5">Contact us</a>
     </div>
     <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-3 text-[13px] text-slate-400">
-      <div class="flex flex-wrap gap-x-5 gap-y-2 text-slate-200"><a href="#" class="hover:text-white">Contact</a><a href="#" class="hover:text-white">Privacy Policy</a><a href="#" class="hover:text-white">Terms</a><a href="#" class="hover:text-white">Cookies</a><a href="#" class="hover:text-white">Disclaimer</a></div>
+      <div class="flex flex-wrap gap-x-5 gap-y-2 text-slate-200"><a href="#top" class="hover:text-white">Contact</a><a href="#top" class="hover:text-white">Privacy Policy</a><a href="#top" class="hover:text-white">Terms</a><a href="#top" class="hover:text-white">Cookies</a><a href="#top" class="hover:text-white">Disclaimer</a></div>
       <div>© 2026 StoryMaker. All rights reserved.</div>
     </div>
   </div>
@@ -198,7 +300,7 @@ const S=[["Instagram Stories","#E4405F","M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4
 ["WhatsApp Status","#25D366","M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3zm4.5 12c-.2.6-1.2 1.1-1.7 1.1-.4 0-1 .2-3.2-.7-2.6-1.1-4.2-3.7-4.4-3.9-.1-.2-1-1.3-1-2.5s.6-1.800.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.900c.1.200.1.400 0 .5l-.4.600c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2 1.300 2.300 1.400.3.100.4.100.6-.1l.8-.9c.2-.2.4-.2.600-.1l1.800.9c.3.100.5.200.5.300.1.200.1.700-.1 1.100z"],
 ["TikTok Stories","#000","M15 3h-3v12.500a2.500 2.500 0 11-2.500-2.500c.3 0 .6.100.8.100V10a5.500 5.500 0 105.700 5.500V9a7 7 0 004 1.300V7.300A4 4 0 0115 3z"],
 ["Snapchat Stories","#FFFC00","M12 3c2.500 0 4.200 1.800 4.200 4.200v2c.4.200 1 .3 1.300.4.500.200.500.700 0 1l-1 .5c.5 1.300 1.500 2.300 2.700 2.800.4.200.4.600-.1.800-.6.300-1.200.400-1.700.5-.2.400-.1 1-.9 1-.6 0-1.200-.3-2-.1-.8.200-1.200 1.300-2.500 1.300s-1.700-1.100-2.500-1.300c-.8-.2-1.400.1-2 .1-.8 0-.7-.6-.9-1-.5-.1-1.100-.2-1.700-.5-.5-.2-.5-.6-.1-.8 1.200-.5 2.200-1.500 2.700-2.800l-1-.5c-.5-.3-.5-.8 0-1 .3-.1.900-.2 1.300-.4v-2C7.800 4.800 9.500 3 12 3z"]];
-document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.split(' ');const fg=c==="#FFFC00"?"#000":"#fff";return `<a href="#" class="badge flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5"><svg width="30" height="30" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="${c}"/><g transform="translate(4 4) scale(.67)"><path d="${d}" fill="${fg}"/></g></svg><span class="leading-none"><span class="block text-[13px] font-semibold text-slate-900">${a}</span><span class="block text-[11px] text-slate-500 mt-0.5">${b}</span></span></a>`}).join('');
+document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.split(' ');const fg=c==="#FFFC00"?"#000":"#fff";return `<a href="#top" class="badge flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5"><svg width="30" height="30" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="${c}"/><g transform="translate(4 4) scale(.67)"><path d="${d}" fill="${fg}"/></g></svg><span class="leading-none"><span class="block text-[13px] font-semibold text-slate-900">${a}</span><span class="block text-[11px] text-slate-500 mt-0.5">${b}</span></span></a>`}).join('');
 
 const $=id=>document.getElementById(id);
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity=0,2200)};
@@ -243,7 +345,44 @@ document.getElementById('q').addEventListener('input',e=>{
 document.querySelectorAll('[data-t]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();pick(+a.dataset.t,true)}));
 </script>
 <script>/*social-dark*/
-document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.split(' ');const fg=c==="#FFFC00"?"#000":"#fff";return `<a href="#" title="${n}" class="flex items-center gap-2 rounded-lg border border-white/10 bg-[#141414] hover:bg-[#1f1f1f] hover:border-white/25 transition px-2.5 py-1.5"><svg class="rounded-md ring-1 ring-white/20" width="26" height="26" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="${c}"/><g transform="translate(4 4) scale(.67)"><path d="${d}" fill="${fg}"/></g></svg><span class="leading-none"><span class="block text-[12px] font-semibold text-white">${a}</span><span class="block text-[10px] text-slate-400 mt-0.5">${b}</span></span></a>`}).join('');
+document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.split(' ');const fg=c==="#FFFC00"?"#000":"#fff";return `<a href="#top" title="${n}" class="flex items-center gap-2 rounded-lg border border-white/10 bg-[#141414] hover:bg-[#1f1f1f] hover:border-white/25 transition px-2.5 py-1.5"><svg class="rounded-md ring-1 ring-white/20" width="26" height="26" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="${c}"/><g transform="translate(4 4) scale(.67)"><path d="${d}" fill="${fg}"/></g></svg><span class="leading-none"><span class="block text-[12px] font-semibold text-white">${a}</span><span class="block text-[10px] text-slate-400 mt-0.5">${b}</span></span></a>`}).join('');
+</script>
+<script id="trending-js">
+(function(){
+  const $=id=>document.getElementById(id);
+  const feat=0, others=[2,6,8];
+  const t=T[feat];
+  $('trMonth').textContent=new Date().toLocaleString('en',{month:'long',year:'numeric'});
+  $('trTitle').textContent=t[0];
+  $('trCard').style.background=t[1];
+  $('trCard').innerHTML='<div class="text-[17px] font-extrabold px-2 leading-tight" style="color:'+t[3]+'">'+t[4]+'</div><div class="text-[44px] leading-none">'+t[2]+'</div>';
+  $('trUse').onclick=()=>pick(feat,true);
+  $('trList').innerHTML=others.map(i=>'<button data-tr="'+i+'" class="w-full flex items-center gap-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 p-2 text-left transition"><span class="w-9 aspect-[9/14] rounded flex items-center justify-center text-[16px]" style="background:'+T[i][1]+'">'+T[i][2]+'</span><span class="flex-1 text-[14px] font-medium">'+T[i][0]+'</span><span class="text-[12px] text-slate-400">Use &rarr;</span></button>').join('');
+  $('trList').addEventListener('click',e=>{const b=e.target.closest('[data-tr]');if(b)pick(+b.dataset.tr,true)});
+})();
+</script>
+<script id="swap-js">
+(function(){
+  const hero=document.getElementById('hero'),tr=document.querySelector('#trending > div');
+  if(!hero||!tr||hero.dataset.swapped)return;
+  const edit=hero.lastElementChild,sec=document.getElementById('trending');
+  hero.dataset.swapped=1;
+  tr.classList.add('trbox');
+  hero.replaceChild(tr,edit);   /* trending banner takes the editor's place */
+  sec.remove();                 /* editor section deleted */
+  window.pick=function(i){toast('Selected \u201c'+T[i][0]+'\u201d');};
+})();
+</script>
+<script id="card-js">
+(function(){
+  const g=document.getElementById('grid');
+  g.innerHTML=T.map((t,i)=>`<div class="tcard" data-i="${i}" role="button" tabindex="0" aria-label="Use template ${t[0]}">
+    <div class="tart" style="background:${t[1]}">
+      <div class="temoji">${t[2]}</div>
+      <div class="tfoot"><div class="tname">${t[0]}</div><div class="tuse">Use template <span>&rarr;</span></div></div>
+    </div></div>`).join('');
+  g.addEventListener('keydown',e=>{const c=e.target.closest('[data-i]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+c.dataset.i,true)}});
+})();
 </script>
 </body>
 </html>
