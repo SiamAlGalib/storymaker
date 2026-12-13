@@ -408,29 +408,52 @@ function newYearLayout(){
   st.layers.unshift({id:uid++,type:'sticker',fw:true,emoji:'',x:100,y:100,rot:0,size:120,editable:false,anim:'none',at:0});st.bg='#0b0a2a';sel=null;closeSheet();draw();ui();toast('Happy New Year layout added');
 }
 function fireworks(l){
-  const t=performance.now()/1000,P=3.4,N=7,RISE=.7,D=2.4;
+  const t=performance.now()/1000,RISE=1;
   const hh=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
-  const COLS=['#ffd24d','#ff6fa5','#ffffff','#5fe0ff','#ff9a3c','#b58cff'];
   cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='lighter';cx.lineCap='round';
-  for(let k=0;k<N;k++){
-    const u=t-k*P/N,c=Math.floor(u/P),e=u-c*P,sd=k*13.7+c*5.3;
-    const bx=140+hh(sd+1)*800,by=260+hh(sd+2)*760;
-    const c1=COLS[Math.floor(hh(sd+3)*COLS.length)],c2=COLS[Math.floor(hh(sd+4)*COLS.length)];
+  for(let k=0;k<5;k++){
+    const P=3.6+hh(k+9)*1.4,u=t+k*.83,c=Math.floor(u/P),e=u-c*P,sd=k*31.7+c*7.9;
+    const type=Math.floor(hh(sd+8)*4),willow=type===2,ring=type===3;
+    const bx=170+hh(sd+1)*740,by=280+hh(sd+2)*600;
+    const hue=willow?40:[0,18,45,130,195,275,330][Math.floor(hh(sd+3)*7)];
     if(e<RISE){
-      const q=e/RISE,y=H-(H-by)*(1-(1-q)*(1-q));
-      cx.globalAlpha=.9;cx.strokeStyle='#ffe6a0';cx.lineWidth=7;
-      cx.beginPath();cx.moveTo(bx,Math.min(H,y+110));cx.lineTo(bx,y);cx.stroke();
-    }else{
-      const a=e-RISE;if(a>D)continue;
-      const f=a/D,M=46+Math.floor(hh(sd+5)*22),V=300+hh(sd+6)*240,rot=hh(sd+7)*6.28;
-      if(a<.18){cx.globalAlpha=(1-a/.18)*.55;cx.fillStyle=c1;cx.beginPath();cx.arc(bx,by,60+a*500,0,6.28);cx.fill()}
-      for(let i=0;i<M;i++){
-        const g=i/M*6.28+rot,v=V*(.55+.45*hh(sd+i*3.1));
-        const pos=aa=>[bx+Math.cos(g)*v*(1-Math.exp(-2.5*aa))*.9,by+Math.sin(g)*v*(1-Math.exp(-2.5*aa))*.9+130*aa*aa];
-        const p1=pos(a),p0=pos(Math.max(0,a-.07));
-        cx.globalAlpha=Math.max(0,1-f*f);cx.strokeStyle=i%2?c1:c2;cx.lineWidth=6*(1-f)+2;
-        cx.beginPath();cx.moveTo(p0[0],p0[1]);cx.lineTo(p1[0],p1[1]);cx.stroke();
+      const at=q=>[bx+Math.sin(q*9+sd)*5*(1-q),H-(H-by)*(1-(1-q)*(1-q))];
+      const q=e/RISE;
+      for(let j=0;j<14;j++){
+        const a=at(Math.max(0,q-j*.012)),b=at(Math.max(0,q-(j+1)*.012));
+        cx.globalAlpha=(1-j/14)*.8;cx.strokeStyle='hsl(38,100%,'+(85-j*3)+'%)';cx.lineWidth=5*(1-j/14)+1;
+        cx.beginPath();cx.moveTo(a[0]+(hh(j+Math.floor(t*30))-.5)*j,a[1]);cx.lineTo(b[0],b[1]);cx.stroke();
       }
+      continue;
+    }
+    const a=e-RISE,D=willow?2.8:2;if(a>D)continue;
+    const drag=willow?1.6:2.4,G=willow?230:170,V=(willow?520:720)+hh(sd+6)*220;
+    if(a<.3){
+      const R=90+a*700,g=cx.createRadialGradient(bx,by,0,bx,by,R);
+      g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(.3,'hsla('+hue+',100%,65%,.45)');g.addColorStop(1,'hsla('+hue+',100%,50%,0)');
+      cx.globalAlpha=1-a/.3;cx.fillStyle=g;cx.beginPath();cx.arc(bx,by,R,0,6.29);cx.fill();
+    }
+    const M=ring?60:willow?80:120,tilt=.35+hh(sd+4)*.5,spin=hh(sd+7)*6.29;
+    for(let i=0;i<M;i++){
+      let x,y,z;
+      if(ring){const th=i/M*6.29,cs=Math.cos(th),sn=Math.sin(th)*tilt;x=cs*Math.cos(spin)-sn*Math.sin(spin);y=cs*Math.sin(spin)+sn*Math.cos(spin);z=Math.sin(th)*.5}
+      else{z=1-2*(i+.5)/M;const r=Math.sqrt(1-z*z),th=i*2.39996+spin;x=r*Math.cos(th);y=r*Math.sin(th)}
+      const v=V*(ring?1:.82+.18*hh(sd+i*3.1)),life=D*(.7+.3*hh(sd+i*1.7));
+      if(a>life)continue;
+      const f=a/life;
+      if(f>.65&&hh(i+Math.floor(t*24)*1.3)<.35)continue;
+      const pos=s=>{const m=(1-Math.exp(-drag*s))/drag;return[bx+x*v*m,by+y*v*m+G*(s-m)/drag]};
+      const step=willow?.085:.04,depth=.7+.3*z;
+      let q=pos(a);
+      for(let j=1;j<=5;j++){
+        const r=pos(Math.max(0,a-j*step));
+        cx.globalAlpha=Math.max(0,(1-f*f)*(1-(j-1)/5)*depth);
+        cx.strokeStyle='hsl('+hue+',100%,'+(a<.25?88:70-j*5)+'%)';
+        cx.lineWidth=(4.5-j*.6)*depth;
+        cx.beginPath();cx.moveTo(q[0],q[1]);cx.lineTo(r[0],r[1]);cx.stroke();q=r;
+      }
+      const h=pos(a);
+      cx.globalAlpha=Math.max(0,1-f)*depth;cx.fillStyle='#fff';cx.beginPath();cx.arc(h[0],h[1],2.6*depth,0,6.29);cx.fill();
     }
   }
   cx.restore();
