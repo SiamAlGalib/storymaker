@@ -1262,7 +1262,7 @@ html.tlon body{padding-bottom:210px !important}
 
   function build(){
     const c=layer(sel),ad=audDur(),was=bar.classList.contains('on');
-    const show=matchMedia('(max-width:700px)').matches?!!window.tlOpen:((c&&c.role!=='back')||ad>0);
+    const show=!!window.tlOpen;
     if(!show){const need=matchMedia('(max-width:700px)').matches?1:4;if(was&&++hideN>=need){bar.classList.remove('on');hideN=0;relayout(false)}return}
     hideN=0;
     loadPeaks();
@@ -1519,6 +1519,93 @@ html.sheetopen #tlbtn,html.sheetopen #pclose,html.sheetopen #tl{display:none !im
     var sh=document.getElementById('sheet');
     document.documentElement.classList.toggle('sheetopen',!!sh&&!sh.hidden&&getComputedStyle(sh).display!=='none');
   },150);
+})();
+</script>
+<script id="wedding-layout">
+(function(){
+  window.wedding=function(){
+    const ph=(x,y,r,at,extra)=>Object.assign({id:uid++,type:'photo',x:x,y:y,rot:r,w:420,h:520,r:0,frame:true,src:null,editable:true,anim:'pop',at:at},extra);
+    const tx=(text,y,size,color,font,at)=>({id:uid++,type:'text',x:270,y:y,rot:0,text:text,size:size,color:color,font:font,align:'center',hl:false,editable:true,anim:'fade',at:at});
+    st={bgImg:st.bgImg,bg:'#111111',layers:[
+      ph(540,960,0,0,{backdrop:true,w:1080,h:1920,frame:false}),
+      ph(740,420,.06,.3),ph(700,970,-.05,1),ph(745,1520,.04,1.7),
+      tx('Happy\nWedding',1190,170,'#ffffff',"'Brush Script MT', cursive",1),
+      tx('Jonathan & Ashley',1470,46,'#ffffff','Georgia, serif',1.6),
+      tx('September 7th, 2030',1560,38,'#e8c547','Georgia, serif',2.1)
+    ]};
+    imgs={};sel=null;dur=6;closeSheet();setMode(mode||'video');
+  };
+  function add(){
+    const sh=document.getElementById('sheet');if(!sh)return;
+    const bs=[...sh.querySelectorAll('button')];
+    if(bs.some(b=>b.textContent.trim()==='Wedding collage'))return;
+    const pol=bs.find(b=>b.textContent.trim()==='Polaroid collage');
+    if(!pol)return;
+    const w=pol.cloneNode(true);
+    w.textContent='Wedding collage';
+    w.setAttribute('onclick','wedding()');
+    pol.after(w);
+  }
+  new MutationObserver(add).observe(document.body,{childList:true,subtree:true});
+  add();
+})();
+</script>
+<style id="timeline-toggle">
+@media (min-width:701px){
+  #tlbtn{display:block !important;position:fixed;left:16px;z-index:61;height:36px;padding:0 14px;border-radius:18px;border:1px solid rgba(255,255,255,.18);background:#26272d;color:#fff;font-weight:600;font-size:13px;box-shadow:0 6px 16px -6px #000;cursor:pointer}
+}
+</style>
+<script id="timeline-toggle-js">
+(function(){
+  const mob=matchMedia('(max-width:700px)');
+  setInterval(function(){
+    if(mob.matches)return;
+    const btn=document.getElementById('tlbtn'),b=document.getElementById('tl');
+    if(!btn)return;
+    const open=!!window.tlOpen&&b&&b.classList.contains('on');
+    btn.textContent=window.tlOpen?'Hide timeline':'Timeline';
+    btn.style.bottom=(open?b.offsetHeight+8:16)+'px';
+  },200);
+})();
+</script>
+<script id="mirror-photo">
+(function(){
+  function mirror(){
+    const l=layer(sel);
+    if(!l||l.type!=='photo'){toast('Select a photo first');return}
+    const cur=l.src||(imgs[l.id]&&imgs[l.id].src);
+    if(!cur){toast('Add a photo first');return}
+    const im=new Image();
+    im.onload=function(){
+      const c=document.createElement('canvas');
+      c.width=im.naturalWidth;c.height=im.naturalHeight;
+      const x=c.getContext('2d');
+      x.translate(c.width,0);x.scale(-1,1);x.drawImage(im,0,0);
+      const url=c.toDataURL('image/jpeg',.92),n=new Image();
+      n.onload=function(){imgs[l.id]=n;l.src=url;try{draw();ui()}catch(e){}};
+      n.src=url;
+    };
+    im.onerror=function(){toast('This photo could not be mirrored')};
+    im.src=cur;
+  }
+  window.mirrorPhoto=mirror;
+  function add(){
+    const pn=document.getElementById('panel');
+    if(!pn||pn.querySelector('#mirrorbtn'))return;
+    const l=layer(sel);
+    if(!l||l.type!=='photo')return;
+    const bs=[...pn.querySelectorAll('button')];
+    const ref=bs.find(b=>/^(Add|Replace) photo$/.test(b.textContent.trim()));
+    if(!ref)return;
+    const b=document.createElement('button');
+    b.id='mirrorbtn';b.type='button';b.className=ref.className;
+    b.style.cssText='margin-top:8px';
+    b.innerHTML='&#8644; Mirror photo';
+    b.onclick=mirror;
+    ref.after(b);
+  }
+  new MutationObserver(add).observe(document.body,{childList:true,subtree:true});
+  setInterval(add,400);
 })();
 </script>
 </body>
