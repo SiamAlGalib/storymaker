@@ -1834,6 +1834,7 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
     },450);
   });
   $('lmore').onclick=()=>load(false);
+  list.addEventListener('scroll',()=>{if(!busy&&!$('lmore').hidden&&list.scrollTop+list.clientHeight>=list.scrollHeight-160)load(false)});
   $('lown').onclick=()=>{closeLib();song.click()};
   $('lx').onclick=closeLib;
   L.addEventListener('click',e=>{if(e.target===L)closeLib()});
