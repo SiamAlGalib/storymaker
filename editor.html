@@ -79,6 +79,19 @@ input[type=color]{width:34px;height:30px;border:0;background:none;padding:0}
     <link rel="icon" type="image/png" href="./favicon.png">
     <link rel="shortcut icon" href="./favicon.ico">
     
+<style id="layout-left">
+@media (min-width:900px){
+  html.xwait body{visibility:hidden}
+  body{box-sizing:border-box;padding-left:420px !important}
+  #rail{left:16px !important;right:auto !important}
+  .xcard{position:fixed !important;left:98px !important;right:auto !important;top:24px !important;bottom:auto !important;width:290px !important;max-width:290px !important;margin:0 !important;transform:none !important;z-index:5}
+  .xsong{position:fixed !important;left:98px !important;right:auto !important;top:auto !important;bottom:16px !important;width:290px !important;max-width:290px !important;margin:0 !important;transform:none !important;z-index:5}
+}
+</style>
+<script id="layout-left-wait">
+document.documentElement.classList.add('xwait');
+setTimeout(function(){document.documentElement.classList.remove('xwait')},1500);
+</script>
 </head>
 <body>
 <div id="top">
@@ -1112,5 +1125,49 @@ if(q&&!q.includes('/'))fetch('templates/'+encodeURIComponent(q),{cache:'no-store
   },200);
 })();
 </script>
+<style id="white-page">
+html,body{background:#ffffff !important}
+.xclear{background:transparent !important}
+#ttl,#ttl *{color:#111827 !important}
+.xdark{background:#111827 !important;color:#ffffff !important;border-color:#111827 !important}
+.pill{background:#111827 !important;color:#ffffff !important}
+#playbtn{background:#ffffff !important;color:#111827 !important;border:1px solid #d1d5db !important}
+</style>
+<script id="white-page-js">
+(function(){
+  function paint(){
+    for(let e=cv.parentElement;e&&e!==document.body;e=e.parentElement)e.classList.add('xclear');
+    document.querySelectorAll('button').forEach(b=>{
+      const r=b.getBoundingClientRect();
+      if(r.width>0&&r.width<80&&r.top<90&&r.left<90)b.classList.add('xdark');
+    });
+  }
+  paint();setInterval(paint,1000);
+})();
+</script>
+<script id="layout-left-js">
+(function(){
+  function top(el,txt){
+    while(el.parentElement&&el.parentElement!==document.body&&(el.parentElement.textContent||'').trim()===txt)el=el.parentElement;
+    return el;
+  }
+  function mark(){
+    document.querySelectorAll('div,button').forEach(el=>{
+      const t=(el.textContent||'').trim();
+      if(t.startsWith('Build your template')&&t.length<400&&!el.querySelector('#rail')){
+        const c=top(el,t);if(c.id!=='rail')c.classList.add('xcard');
+      }else if(/^.{0,3}Choose a song$/.test(t)){
+        top(el,t).classList.add('xsong');
+      }
+    });
+  }
+  mark();
+  new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    mark();document.documentElement.classList.remove('xwait');
+  })});
+})();
+</script>
+<style id="hide-card">.xcard{display:none !important}</style>
 </body>
 </html>
