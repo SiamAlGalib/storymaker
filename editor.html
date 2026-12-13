@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>StoryMaker Editor</title>
+<title>Storyora Editor</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#0c0c0f;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif}
@@ -409,7 +409,7 @@ function saveTpl(){
   sel=null;const hold=imgs,hbg=st.bgImg;if(!keep){imgs={};st.bgImg=undefined}draw(true);
   const t=document.createElement('canvas');t.width=270;t.height=480;t.getContext('2d').drawImage(cv,0,0,270,480);
   const thumb=t.toDataURL('image/jpeg',.8);imgs=hold;st.bgImg=hbg;draw();ui();
-  const tpl={app:'storymaker',v:2,type:mode||'image',dur,id:'t'+Date.now(),name,cat,w:W,h:H,bg:st.bg,bgImg:keep?st.bgImg:undefined,layers,thumb};
+  const tpl={app:'Storyora',v:2,type:mode||'image',dur,id:'t'+Date.now(),name,cat,w:W,h:H,bg:st.bg,bgImg:keep?st.bgImg:undefined,layers,thumb};
   const L=lib();L.unshift(tpl);
   let ok=true;try{localStorage.setItem('sm_templates',JSON.stringify(L))}catch(e){ok=false}
   dl(name.replace(/[^\w-]+/g,'-')+'.json',new Blob([JSON.stringify(tpl)],{type:'application/json'}));
@@ -432,7 +432,7 @@ function openMine(){
 }
 $('jsonIn').onchange=e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
-  f.text().then(t=>loadTpl(JSON.parse(t))).catch(()=>alert('That file is not a StoryMaker template.'));
+  f.text().then(t=>loadTpl(JSON.parse(t))).catch(()=>alert('That file is not a Storyora template.'));
 };
 
 function doodle(l){

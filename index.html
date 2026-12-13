@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>StoryMaker – Create Interactive Story Videos from Templates</title>
+<title>Storyora – Create Interactive Story Videos from Templates</title>
 <meta name="description" content="Make vertical story videos in seconds. Pick a template, add your text and photo, and export for Instagram, Facebook, WhatsApp, TikTok and Snapchat.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -368,10 +368,8 @@ main h1 .text-indigo-600{color:#6366f1 !important}
 <header class="sticky z-50 bg-black border-b border-white/10" style="top:env(safe-area-inset-top,0px)">
   <div class="max-w-[1500px] mx-auto px-5 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
     <a href="#top" class="flex items-center gap-3 shrink-0">
-      <span class="w-11 h-11 rounded-xl bg-[#111] border border-white/15 grid place-items-center">
-        <svg width="22" height="22" viewBox="0 0 24 24"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#lg)"/><path d="M9.5 7.5v9l7-4.5z" fill="#fff"/></svg>
-      </span>
-      <span class="leading-tight"><span class="block text-white font-extrabold text-[22px]">StoryMaker</span><span class="block text-[13px] font-semibold text-violet-300">by SAG</span></span>
+      <span class="w-11 h-11 rounded-xl bg-[#111] border border-white/15 grid place-items-center overflow-hidden"><img src="./favicon.png" alt="Storyora" class="w-full h-full object-contain"></span>
+      <span class="leading-tight"><span class="block text-white font-extrabold text-[22px]">Storyora</span><span class="block text-[13px] font-semibold text-violet-300">by SAG</span></span>
     </a>
     <input id="q" type="search" placeholder="Search templates..." class="hidden 2xl:block w-[220px] h-11 rounded-full bg-[#141414] border border-white/10 px-5 text-[14px] text-white placeholder-slate-400 focus:outline-none focus:border-violet-500">
     <nav class="flex items-center gap-5 sm:gap-7 text-[14px] sm:text-[15px] font-semibold text-white">
@@ -458,8 +456,8 @@ main h1 .text-indigo-600{color:#6366f1 !important}
     <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
       <div>
         <div class="flex items-center gap-3">
-          <span class="w-11 h-11 rounded-xl bg-[#111] border border-white/15 grid place-items-center"><svg width="22" height="22" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="url(#lg)"/><path d="M9.5 7.5v9l7-4.5z" fill="#fff"/></svg></span>
-          <span class="leading-tight"><span class="block text-white font-extrabold text-[22px]">StoryMaker</span><span class="block text-[13px] font-semibold text-violet-300">by SAG</span></span>
+          <span class="w-11 h-11 rounded-xl bg-[#111] border border-white/15 grid place-items-center overflow-hidden"><img src="./favicon.png" alt="Storyora" class="w-full h-full object-contain"></span>
+          <span class="leading-tight"><span class="block text-white font-extrabold text-[22px]">Storyora</span><span class="block text-[13px] font-semibold text-violet-300">by SAG</span></span>
         </div>
         <p class="mt-4 text-[14px] leading-relaxed text-slate-400 max-w-[280px]">Create story videos from templates. Your photos stay in your browser, with no sign-up needed.</p>
       </div>
@@ -474,7 +472,7 @@ main h1 .text-indigo-600{color:#6366f1 !important}
     </div>
     <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-3 text-[13px] text-slate-400">
       <div class="flex flex-wrap gap-x-5 gap-y-2 text-slate-200"><a href="privacy.html" class="hover:text-white">Privacy Policy</a><a href="terms.html" class="hover:text-white">Terms</a><a href="cookies.html" class="hover:text-white">Cookies</a><a href="disclaimer.html" class="hover:text-white">Disclaimer</a></div>
-      <div>© 2026 StoryMaker. All rights reserved.</div>
+      <div>© 2026 Storyora. All rights reserved.</div>
     </div>
   </div>
 </div>
@@ -673,7 +671,7 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent = 'Please enter a valid email address.'; err.classList.remove('hidden'); $('cmEmail').focus(); return; }
     if(msg.length < 3){ err.textContent = 'Please write a message.'; err.classList.remove('hidden'); $('cmMsg').focus(); return; }
     err.classList.add('hidden');
-    const subject = 'StoryMaker message from ' + email;
+    const subject = 'Storyora message from ' + email;
     const body = msg + '\n\n---\nReply to: ' + email;
     window.location.href = 'mailto:' + OWNER_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     $('cmFormWrap').classList.add('hidden'); $('cmDone').classList.remove('hidden');
@@ -686,7 +684,7 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
   <div class="relative w-full max-w-[480px] max-h-[92vh] overflow-y-auto rounded-2xl bg-white p-6 sm:p-7 shadow-2xl">
     <button id="idClose" type="button" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded-full grid place-items-center text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition text-[22px] leading-none">&times;</button>
     <div id="idWrap">
-      <h3 id="idTitle" class="text-[22px] font-bold tracking-tight text-slate-800">Help shape StoryMaker</h3>
+      <h3 id="idTitle" class="text-[22px] font-bold tracking-tight text-slate-800">Help shape Storyora</h3>
       <div class="mt-4 flex p-1 rounded-xl bg-slate-100 text-[14px] font-semibold">
         <button type="button" data-tab="suggest" class="idtab flex-1 py-2 rounded-lg">Suggest an idea</button>
         <button type="button" data-tab="submit" class="idtab flex-1 py-2 rounded-lg">Submit a template</button>
@@ -780,7 +778,7 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
     const em = $('sgEmail').value.trim(), msg = $('sgMsg').value.trim();
     if(!okMail(em)) return fail($('idSuggest'), 'Please enter a valid email address.', $('sgEmail'));
     if(msg.length < 3) return fail($('idSuggest'), 'Please write your suggestion.', $('sgMsg'));
-    send('StoryMaker suggestion: ' + $('sgType').value, msg + '\n\n---\nReply to: ' + em);
+    send('Storyora suggestion: ' + $('sgType').value, msg + '\n\n---\nReply to: ' + em);
     $('idSuggest').reset();
   });
 
