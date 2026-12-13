@@ -1734,7 +1734,7 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
   +'<div id="lc"></div><div id="ll"></div>'
   +'<button type="button" id="lmore" hidden>Load more</button>'
   +'<button type="button" id="lown">Use my own file</button>'
-  +'<p class="ln">Public domain and CC0 audio from Openverse. No credit needed.</p>'
+  +'<p class="ln">Free audio from Openverse. CC0 needs no credit. Other licenses are shown on each track and may need credit.</p>'
   +'</div></div>');
   const L=$('lib'), list=$('ll');
   const mmss=ms=>{const s=Math.round((ms||0)/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -1749,16 +1749,21 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
     $('lmore').hidden=true;
     const st=document.createElement('p');st.className='ls';st.textContent='Loading...';list.append(st);
     try{
-      const p=new URLSearchParams({q:q,license:'cc0,pdm',page_size:'20',page:String(page),extension:'mp3'});
-      if(cat)p.set('category',cat);
-      const r=await fetch('https://api.openverse.org/v1/audio/?'+p);
-      if(r.status===429){st.textContent='Too many searches. Wait a minute and try again.';busy=false;return}
-      if(!r.ok)throw new Error(r.status);
-      const d=await r.json();
+      const tries=[{license:'cc0,pdm'},{license_type:'commercial'}];
+      let r,d,from=page===1?0:(window.__lvl||0);
+      for(let i=from;i<tries.length;i++){
+        const p=new URLSearchParams(Object.assign({q:q,page_size:'20',page:String(page)},tries[i]));
+        if(cat)p.set('category',cat);
+        r=await fetch('https://api.openverse.org/v1/audio/?'+p);
+        if(r.status===429){st.textContent='Too many searches. Wait a minute and try again.';busy=false;return}
+        if(!r.ok)throw new Error(r.status);
+        d=await r.json();window.__lvl=i;
+        if((d.results||[]).length)break;
+      }
       st.remove();
       (d.results||[]).forEach(t=>{
         items[t.id]=t;
-        list.insertAdjacentHTML('beforeend','<div class="lr"><button type="button" class="lp" data-p="'+esc(t.id)+'">\u25B6</button><div class="li"><b>'+esc(t.title||'Untitled')+'</b><small>'+esc(t.creator||'Unknown')+' \u00B7 '+mmss(t.duration)+'</small></div><button type="button" class="la" data-a="'+esc(t.id)+'">Add</button></div>');
+        list.insertAdjacentHTML('beforeend','<div class="lr"><button type="button" class="lp" data-p="'+esc(t.id)+'">\u25B6</button><div class="li"><b>'+esc(t.title||'Untitled')+'</b><small>'+esc(t.creator||'Unknown')+' \u00B7 '+esc((t.license||'').toUpperCase())+' \u00B7 '+mmss(t.duration)+'</small></div><button type="button" class="la" data-a="'+esc(t.id)+'">Add</button></div>');
       });
       if(!list.children.length)list.innerHTML='<p class="ls">Nothing found. Try another word.</p>';
       $('lmore').hidden=!(page<(d.page_count||1));
