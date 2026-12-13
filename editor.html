@@ -905,5 +905,44 @@ if(q&&!q.includes('/'))fetch('templates/'+encodeURIComponent(q),{cache:'no-store
   },true);
 })();
 </script>
+<script id="card-video">
+(function(){
+  if(new URLSearchParams(location.search).get('t'))return;
+  let LEN=3;
+  const btn=document.createElement('button'), label=()=>btn.querySelector('span');
+  btn.innerHTML='<b>&#127902;</b><span>Card video</span>';
+  $('rail').append(btn);
+  setInterval(()=>{btn.style.display=mode==='video'?'':'none'},200);
+  let busy=false;
+  window.cardGo=function(v){
+    LEN=Math.round(Math.max(1,Math.min(30,+v||3)));
+    closeSheet();setTimeout(record,50);
+  };
+  btn.onclick=()=>{
+    if(busy)return;
+    if(raf)stop();
+    openSheet('<h3>Card video length</h3><label class="fl">Seconds (1 to 30)<input id="clen" type="number" min="1" max="30" value="'+LEN+'"></label><button class="wide dark" onclick="cardGo($(\'clen\').value)">Start recording</button>');
+  };
+  function record(){
+    if(busy)return;
+    if(!window.MediaRecorder||!cv.captureStream){toast('This browser cannot record video');return}
+    if(raf)stop();
+    busy=true;sel=null;ui();label().textContent='Recording';
+    T=0;draw(true);
+    const stream=cv.captureStream(30);
+    const type=['video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+    const rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:3000000}), parts=[];
+    rec.ondataavailable=e=>parts.push(e.data);
+    rec.onstop=()=>{
+      busy=false;label().textContent='Card video';
+      if(raf)stop();T=null;draw();
+      dl('card-preview.'+(type.includes('mp4')?'mp4':'webm'),new Blob(parts,{type}));
+      toast('Card video saved');
+    };
+    rec.start();play();
+    setTimeout(()=>{if(rec.state!=='inactive')rec.stop()},LEN*1000+200);
+  };
+})();
+</script>
 </body>
 </html>

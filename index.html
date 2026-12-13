@@ -839,6 +839,18 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
 <script id="my-tpl">
 (async function(){
   const grid=document.getElementById('grid'); if(!grid) return;
+  const base=f=>f.replace(/\.json$/,'');
+  async function preview(w,img,f){
+    for(const ext of ['mp4','webm']){
+      const u='templates/'+encodeURIComponent(base(f))+'.'+ext;
+      const ok=await fetch(u,{method:'HEAD'}).then(r=>r.ok).catch(()=>false);
+      if(!ok)continue;
+      const v=document.createElement('video');
+      v.src=u;v.poster=img.src;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');
+      v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
+      img.after(v);v.play().catch(()=>{});return;
+    }
+  }
   const SPOTS={"past-memories.json": "#6"};
   const get=f=>fetch('templates/'+encodeURIComponent(f),{}).then(r=>r.json());
   const list=await get('index.json').catch(()=>[]);
@@ -862,7 +874,7 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
       n.style.cssText='color:#fff;font-weight:700;font-size:19px;margin-bottom:10px';
       b.type='button'; b.className='tuse'; b.textContent='Use template \u2192';
       b.style.cssText='width:100%;height:38px;border:0;border-radius:10px;background:#fff;color:#0f172a;font-weight:600';
-      o.append(n,b); w.append(img,o); card.replaceChildren(w); card.style.cursor='pointer';
+      o.append(n,b); w.append(img,o); preview(w,img,f); card.replaceChildren(w); card.style.cursor='pointer';
       card.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();location.href=url},true);
     }else{
       const a=document.createElement('a');
