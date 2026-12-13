@@ -186,7 +186,7 @@ function draw(clean){
   const bd=st.layers.find(l=>l.backdrop),bi=bd&&imgs[bd.id];
   if(bi&&bi.complete&&bi.naturalWidth){
     const k=Math.max(W/bi.naturalWidth,H/bi.naturalHeight),bw=bi.naturalWidth*k,bh=bi.naturalHeight*k;
-    cx.drawImage(bi,(W-bw)/2,(H-bh)/2,bw,bh);cx.fillStyle='rgba(0,0,0,.25)';cx.fillRect(0,0,W,H);
+    if(bd.fog){cx.save();cx.filter='blur(24px)';cx.drawImage(bi,(W-bw)/2-60,(H-bh)/2-60,bw+120,bh+120);cx.restore();cx.fillStyle='rgba(255,255,255,.45)';cx.fillRect(0,0,W,H);}else{cx.drawImage(bi,(W-bw)/2,(H-bh)/2,bw,bh);cx.fillStyle='rgba(0,0,0,.25)';cx.fillRect(0,0,W,H);}
   }
   const own=bgim();
   if(own){
@@ -368,6 +368,15 @@ function collagePolaroid(){
   st.layers.push({id:uid++,type:'text',x:880,y:1230,rot:0,text:"SO SURE OF\nYOURSELF,\nBABY,\nDON'T GET",size:46,color:'#ffffff',font:'Inter, system-ui, sans-serif',align:'left',hl:false,editable:true,anim:'fade',at:2.2});
   st.bg='#ffffff';sel=null;closeSheet();draw();ui();toast('Collage layout added');
 }
+function foggyPolaroid(){
+  const olds=st.layers.filter(l=>l.type==='photo');
+  st.layers=st.layers.filter(l=>l.music);
+  const P={id:uid++,type:'photo',x:540,y:880,rot:0,w:700,h:880,r:0,frame:true,src:null,editable:true,anim:'pop',at:.3,backdrop:true,fog:true};
+  const o=olds[0];if(o){P.src=o.src;if(imgs[o.id])imgs[P.id]=imgs[o.id]}
+  st.layers.unshift(P);
+  st.layers.push({id:uid++,type:'text',x:540,y:1372,rot:0,text:'Write your caption',size:50,color:'#555555',font:'Georgia, serif',align:'center',hl:false,editable:true,anim:'fade',at:1});
+  st.bg='#e9e4de';sel=null;closeSheet();draw();ui();toast('Foggy polaroid layout added');
+}
 function newPhoto(){return{id:uid++,type:'photo',x:W/2,y:H/2,rot:0,w:700,h:933,r:40,src:null,editable:true}}
 function addPhotoSlot(){const l=newPhoto();st.layers.push(l);sel=l.id;closeSheet();draw();ui()}
 function setGrid(c,r,gap,m){
@@ -454,7 +463,7 @@ function openLayout(){
   const P=[[1,1,0,60,'1 photo'],[1,2,14,14,'2 photos'],[2,2,12,12,'4 photos'],[2,3,12,12,'6 photos'],[3,3,10,10,'9 photos']];
   openSheet('<h3>Photo layout</h3><p class="muted">Pick a grid. Photos you already added stay in their slots.</p><div class="lays">'+
     P.map(a=>`<button class="lay" onclick="setGrid(${a[0]},${a[1]},${a[2]},${a[3]})"><i style="grid-template-columns:repeat(${a[0]},1fr);grid-template-rows:repeat(${a[1]},1fr)">${'<s></s>'.repeat(a[0]*a[1])}</i>${a[4]}</button>`).join('')+
-    '</div><button class="wide dark" onclick="trio()">3-photo story with glow</button><button class="wide dark" onclick="polaroid()">Polaroid collage</button><button class="wide dark" onclick="circleBox()">Circles &amp; boxes (7 photos)</button><button class="wide dark" onclick="collagePolaroid()">Collage + polaroid (5 photos)</button><button class="wide" onclick="addPhotoSlot()">+ Add one free photo slot</button>');
+    '</div><button class="wide dark" onclick="trio()">3-photo story with glow</button><button class="wide dark" onclick="polaroid()">Polaroid collage</button><button class="wide dark" onclick="circleBox()">Circles &amp; boxes (7 photos)</button><button class="wide dark" onclick="collagePolaroid()">Collage + polaroid (5 photos)</button><button class="wide dark" onclick="foggyPolaroid()">Foggy polaroid (1 photo)</button><button class="wide" onclick="addPhotoSlot()">+ Add one free photo slot</button>');
 }
 function openStickers(){
   openSheet('<h3>Stickers</h3><div class="emo"><button onclick="addWBF()" style="font-size:12px;font-weight:700;color:#fff">Pink butterfly</button>'+EMOJI.map((e,i)=>`<button onclick="addSticker(${i})">${e}</button>`).join('')+'</div>');
