@@ -839,20 +839,21 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
 <script id="my-tpl">
 (async function(){
   const grid=document.getElementById('grid'); if(!grid) return;
-  const PICK="My-template.json";
-  const get=f=>fetch('templates/'+encodeURIComponent(f),{cache:'no-store'}).then(r=>r.json());
+  const SPOTS={"past-memories.json": "#6"};
+  const get=f=>fetch('templates/'+encodeURIComponent(f),{}).then(r=>r.json());
   const list=await get('index.json').catch(()=>[]);
+  const items=(await Promise.all(list.map(async f=>[f,await get(f).catch(()=>null)]))).filter(x=>x[1]);
+  for(let i=0;i<50&&grid.querySelectorAll('.tcard').length<6;i++) await new Promise(r=>setTimeout(r,100));
+  const cards=[...grid.querySelectorAll('.tcard')];
+  const find=k=>k[0]==='#'?cards[+k.slice(1)-1]:cards.find(c=>c.querySelector('.tname')?.textContent.trim()===k);
   const box=document.createElement('div');
   box.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin:0 0 24px';
-  for(const f of list){
-    const t=await get(f).catch(()=>null); if(!t) continue;
+  for(const [f,t] of items){
     const url='editor.html?t='+encodeURIComponent(f);
     const img=document.createElement('img'), n=document.createElement('div');
     img.src=t.thumb; img.alt=t.name;
-    img.style.cssText='width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px';
     n.className='tname'; n.textContent=t.name+(t.type==='video'?' \u25B6':'');
-    n.style.cssText='font-weight:600;margin-top:8px;color:#1e293b';
-    const card=f===PICK&&[...grid.querySelectorAll('.tcard')].find(c=>c.querySelector('.tname')?.textContent.trim()==='Good Memories');
+    const card=SPOTS[f]&&find(SPOTS[f]);
     if(card){
       const w=document.createElement('div'), o=document.createElement('div'), b=document.createElement('button');
       w.style.cssText='position:relative;width:100%;aspect-ratio:9/16;overflow:hidden';
@@ -865,10 +866,12 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
       card.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();location.href=url},true);
     }else{
       const a=document.createElement('a');
+      img.style.cssText='width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px';
+      n.style.cssText='font-weight:600;margin-top:8px;color:#1e293b';
       a.href=url; a.style.textDecoration='none'; a.append(img,n); box.append(a);
     }
   }
-  if(box.children.length) (document.getElementById('tfilter')||grid).before(box);
+  if(box.children.length)(document.getElementById('tfilter')||grid).before(box);
 })();
 </script>
 </body>
