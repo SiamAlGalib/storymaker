@@ -1507,5 +1507,19 @@ html.tlon body{padding-bottom:210px !important}
   },120);
 })();
 </script>
+<style id="sheet-fix">
+#sheet{z-index:200 !important;max-height:75vh !important;max-height:75dvh !important;overflow-y:auto !important;overscroll-behavior:contain;padding-bottom:calc(24px + env(safe-area-inset-bottom)) !important}
+#sheet *{pointer-events:auto !important}
+#sheet button,#sheet input,#sheet [class*="sw"],#sheet [class*="col"]{touch-action:manipulation}
+html.sheetopen #tlbtn,html.sheetopen #pclose,html.sheetopen #tl{display:none !important}
+</style>
+<script id="sheet-fix-js">
+(function(){
+  setInterval(function(){
+    var sh=document.getElementById('sheet');
+    document.documentElement.classList.toggle('sheetopen',!!sh&&!sh.hidden&&getComputedStyle(sh).display!=='none');
+  },150);
+})();
+</script>
 </body>
 </html>
