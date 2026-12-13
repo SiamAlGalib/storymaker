@@ -1703,8 +1703,8 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
 (function(){
   if(!new URLSearchParams(location.search).get('t'))return;
   const aud=$('aud'), song=$('song'), pv=new Audio();
-  const CH=[['Music','instrumental','music'],['Calm','calm relaxing','music'],['Piano','piano','music'],['Upbeat','upbeat happy','music'],['Nature','nature','sound_effect'],['Rain','rain','sound_effect'],['Ocean','ocean waves','sound_effect'],['Birds','birds forest','sound_effect'],['Ambient','ambient drone','music']];
-  let q='instrumental',cat='music',page=1,busy=false,cur=null,items={},timer=0;
+  const CH=[['Nature','nature','sound_effect'],['Rain','rain','sound_effect'],['Ocean','ocean waves','sound_effect'],['Birds','birds forest','sound_effect'],['Wind','wind','sound_effect'],['Thunder','thunder storm','sound_effect'],['River','river stream','sound_effect'],['Waterfall','waterfall','sound_effect'],['Forest','forest ambience','sound_effect']];
+  let q='nature',cat='sound_effect',page=1,busy=false,cur=null,items={},timer=0;
   document.head.insertAdjacentHTML('beforeend','<style>'
   +'#lib{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}'
   +'#lib[hidden]{display:none}'
@@ -1743,9 +1743,9 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
   +'</style>');
   document.body.insertAdjacentHTML('beforeend','<div id="lib" hidden><div class="lbox">'
   +'<div class="lh"><span>Audio</span><button type="button" id="lx" aria-label="Close">\u2715</button></div>'
-  +'<button type="button" id="lown">\u2B06 Upload my own file</button>'
-  +'<input id="lq" type="search" placeholder="Search songs, rain, ocean, piano...">'
-  +'<div class="lt"><span>Free music &amp; sounds</span></div>'
+  +'<button type="button" id="lown">\u2B06 Upload my own sound</button>'
+  +'<input id="lq" type="search" placeholder="Search sounds: rain, ocean, birds...">'
+  +'<div class="lt"><span>Free nature sounds</span></div>'
   +'<div id="lc"></div><div id="ll"></div>'
   +'<button type="button" id="lmore" hidden>Load more</button>'
   +'<p class="ln">Free audio from Openverse. CC0 needs no credit. Other licenses are shown on each track and may need credit.</p>'
@@ -1829,7 +1829,7 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
     clearTimeout(timer);
     timer=setTimeout(()=>{
       const v=e.target.value.trim();if(!v)return;
-      q=v;cat='';chips();load(true);
+      q=v;cat='sound_effect';chips();load(true);
     },450);
   });
   $('lmore').onclick=()=>load(false);
