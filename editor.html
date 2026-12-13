@@ -1699,5 +1699,35 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
   },400);
 })();
 </script>
+<script id="m-library">
+(function(){
+  if(!new URLSearchParams(location.search).get('t'))return;
+  const aud=$('aud'), song=$('song');
+  let tracks=[];
+  fetch('music/index.json').then(r=>r.json()).then(t=>tracks=t).catch(()=>{});
+  function pick(){
+    aud.pause();
+    if(mode!=='video'||!tracks.length){song.click();return}
+    openSheet('<h3>Choose music</h3>'+tracks.map((t,i)=>'<button class="wide" data-track="'+i+'">'+esc(t.title)+'</button>').join('')+'<button class="wide dark" data-track="own">Use my own file</button>');
+  }
+  $('card').addEventListener('click',async e=>{
+    const b=e.target.closest('[data-track]');if(!b)return;
+    closeSheet();
+    if(b.dataset.track==='own'){song.click();return}
+    const t=tracks[+b.dataset.track];
+    toast('Loading music');
+    try{
+      const r=await fetch('music/'+t.file);if(!r.ok)throw 0;
+      const l=st.layers.find(x=>x.music);if(l)delete l.title;
+      await song.onchange({target:{files:[new File([await r.blob()],t.title+'.mp3',{type:'audio/mpeg'})],value:''}});
+    }catch(x){toast('Could not load this song')}
+  });
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('#rail [onclick*="song"], #mnew, #mpick');
+    if(!b||(b.closest('#rail')&&aud.getAttribute('src')))return;
+    e.preventDefault();e.stopImmediatePropagation();pick();
+  },true);
+})();
+</script>
 </body>
 </html>
