@@ -436,6 +436,29 @@ function fireworks(l){
 }
 function addFW(){const l={id:uid++,type:'sticker',fw:true,emoji:'',x:100,y:100,rot:0,size:120,editable:false,anim:'none',at:0};st.layers.unshift(l);sel=l.id;closeSheet();draw();ui()}
 (function(){let last=0;function tick(ts){try{if(ts-last>30&&st.layers.some(l=>l.fw)){last=ts;draw()}}catch(e){}requestAnimationFrame(tick)}requestAnimationFrame(tick)})();
+function pickBg(){
+  const f=document.createElement('input');f.type='file';f.accept='image/*';
+  f.onchange=()=>{
+    const file=f.files[0];if(!file)return;
+    const url=URL.createObjectURL(file),raw=new Image();
+    raw.onload=()=>{
+      const k=Math.min(1,1920/Math.max(raw.width,raw.height)),c=document.createElement('canvas');
+      c.width=Math.round(raw.width*k);c.height=Math.round(raw.height*k);
+      c.getContext('2d').drawImage(raw,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);
+      const src=c.toDataURL('image/jpeg',.85),im=new Image();
+      im.onload=()=>{
+        let l=st.layers.find(x=>x.bgimage);
+        if(!l){l={id:uid++,type:'photo',bgimage:true,x:540,y:960,rot:0,w:1080,h:1920,r:0,editable:true,anim:'fade',at:0};st.layers.unshift(l)}
+        l.src=src;imgs[l.id]=im;sel=null;closeSheet();draw();ui();toast('Background added');
+      };
+      im.src=src;
+    };
+    raw.src=url;
+  };
+  f.click();
+}
+function removeBg(){st.layers=st.layers.filter(l=>!l.bgimage);sel=null;closeSheet();draw();ui()}
 function newPhoto(){return{id:uid++,type:'photo',x:W/2,y:H/2,rot:0,w:700,h:933,r:40,src:null,editable:true}}
 function addPhotoSlot(){const l=newPhoto();st.layers.push(l);sel=l.id;closeSheet();draw();ui()}
 function setGrid(c,r,gap,m){
@@ -522,7 +545,7 @@ function openLayout(){
   const P=[[1,1,0,60,'1 photo'],[1,2,14,14,'2 photos'],[2,2,12,12,'4 photos'],[2,3,12,12,'6 photos'],[3,3,10,10,'9 photos']];
   openSheet('<h3>Photo layout</h3><p class="muted">Pick a grid. Photos you already added stay in their slots.</p><div class="lays">'+
     P.map(a=>`<button class="lay" onclick="setGrid(${a[0]},${a[1]},${a[2]},${a[3]})"><i style="grid-template-columns:repeat(${a[0]},1fr);grid-template-rows:repeat(${a[1]},1fr)">${'<s></s>'.repeat(a[0]*a[1])}</i>${a[4]}</button>`).join('')+
-    '</div><button class="wide dark" onclick="trio()">3-photo story with glow</button><button class="wide dark" onclick="polaroid()">Polaroid collage</button><button class="wide dark" onclick="circleBox()">Circles &amp; boxes (7 photos)</button><button class="wide dark" onclick="collagePolaroid()">Collage + polaroid (5 photos)</button><button class="wide dark" onclick="foggyPolaroid()">Split + polaroid (1 photo)</button><button class="wide dark" onclick="newYearLayout()">Happy New Year (3 photos)</button><button class="wide" onclick="addPhotoSlot()">+ Add one free photo slot</button>');
+    '</div><button class="wide dark" onclick="trio()">3-photo story with glow</button><button class="wide dark" onclick="polaroid()">Polaroid collage</button><button class="wide dark" onclick="circleBox()">Circles &amp; boxes (7 photos)</button><button class="wide dark" onclick="collagePolaroid()">Collage + polaroid (5 photos)</button><button class="wide dark" onclick="foggyPolaroid()">Split + polaroid (1 photo)</button><button class="wide dark" onclick="newYearLayout()">Happy New Year (3 photos)</button><button class="wide dark" onclick="pickBg()">Choose background image</button><button class="wide dark" onclick="removeBg()">Remove background</button><button class="wide" onclick="addPhotoSlot()">+ Add one free photo slot</button>');
 }
 function openStickers(){
   openSheet('<h3>Stickers</h3><div class="emo"><button onclick="addWBF()" style="font-size:12px;font-weight:700;color:#fff">Pink butterfly</button><button onclick="addFW()" style="font-size:12px;font-weight:700;color:#fff">Fireworks</button>'+EMOJI.map((e,i)=>`<button onclick="addSticker(${i})">${e}</button>`).join('')+'</div>');
