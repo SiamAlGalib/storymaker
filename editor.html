@@ -200,6 +200,9 @@ function draw(clean){
     if(l.type==='photo'){
       n++;const hw=l.w/2,hh=l.h/2;
       if(l.frame){cx.save();cx.shadowColor='rgba(0,0,0,.45)';cx.shadowBlur=30;cx.shadowOffsetY=14;cx.fillStyle='#fff';cx.fillRect(-hw-28,-hh-28,l.w+56,l.h+128);cx.restore()}
+      if(l.ring){cx.save();const rr=Math.min(l.r,hw,hh),R=Math.min(hw,hh);cx.shadowColor='rgba(0,0,0,.45)';cx.shadowBlur=26;cx.shadowOffsetY=8;cx.fillStyle='#fff';cx.beginPath();cx.roundRect(-hw-9,-hh-9,l.w+18,l.h+18,rr+9);cx.fill();cx.shadowColor='transparent';
+        if(rr>=R-1){cx.strokeStyle='rgba(255,255,255,.95)';cx.lineWidth=3;cx.lineCap='round';const N=Math.round(R*.26);for(let i=0;i<N;i++){const a=i/N*Math.PI*2,len=R*.09*(.7+.6*((i*7)%5)/4),r0=R+11;cx.beginPath();cx.moveTo(Math.cos(a)*r0,Math.sin(a)*r0);cx.lineTo(Math.cos(a+.3)*(r0+len),Math.sin(a+.3)*(r0+len));cx.stroke()}}
+        cx.restore()}
       if(l.glow){cx.save();cx.shadowColor='#ffffff';cx.shadowBlur=l.glow;cx.fillStyle='#ffffff';cx.beginPath();cx.roundRect(-hw-6,-hh-6,l.w+12,l.h+12,l.r+6);cx.fill();cx.fill();cx.restore()}
       cx.beginPath();cx.roundRect(-hw,-hh,l.w,l.h,Math.min(l.r,hw,hh));cx.clip();
       const im=(l.role==='back'&&own)||imgs[l.id]||(l.role?imgs[(st.layers.find(x=>x.role==='mid'&&imgs[x.id])||st.layers.find(x=>x.role&&imgs[x.id])||{}).id]:null);
@@ -214,7 +217,7 @@ function draw(clean){
       }
     }else if(l.music){if(!clean||$('aud').getAttribute('src')||!new URLSearchParams(location.search).get('t'))player(l)}else if(l.type==='sticker'){
       cx.font=l.size+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-      if(l.doodle)doodle(l);else{cx.textAlign='center';cx.textBaseline='middle';cx.fillText(l.emoji,0,0);}
+      if(l.wbf)wbutterfly(l);else if(l.doodle)doodle(l);else{cx.textAlign='center';cx.textBaseline='middle';cx.fillText(l.emoji,0,0);}
     }else{
       const m=tm(l);
       if(l.hl){cx.fillStyle=lum(l.color)>.6?'#111111':'#ffffff';cx.beginPath();cx.roundRect(-m.w/2,-m.h/2,m.w,m.h,l.size*.25);cx.fill()}
@@ -306,6 +309,49 @@ function addSticker(i){
   const l={id:uid++,type:'sticker',x:W/2,y:H/2,rot:0,emoji:EMOJI[i],size:220,editable:false};
   st.layers.push(l);sel=l.id;closeSheet();draw();ui();
 }
+function circleBox(){
+  const olds=st.layers.filter(l=>l.type==='photo');
+  st.layers=st.layers.filter(l=>l.type!=='photo');
+  const ph=(x,y,w,h,rot,at,o)=>Object.assign({id:uid++,type:'photo',x,y,rot,w,h,r:0,src:null,editable:true,anim:'pop',at},o);
+  const P=[
+    ph(270,480,534,954,0,0,{anim:'fade'}),
+    ph(810,480,534,954,0,.3,{anim:'fade'}),
+    ph(270,1440,534,954,0,.6,{anim:'fade'}),
+    ph(810,1440,534,954,0,.9,{anim:'fade'}),
+    ph(300,640,400,400,0,1.4,{r:200,ring:true}),
+    ph(580,980,520,520,0,2.1,{r:260,ring:true}),
+    ph(800,1360,360,360,0,2.8,{r:180,ring:true})
+  ];
+  P.forEach((l,i)=>{const o=olds[i];if(o){l.src=o.src;if(imgs[o.id])imgs[l.id]=imgs[o.id]}});
+  st.layers.unshift(...P);
+  st.layers.push(
+    {id:uid++,type:'text',x:540,y:1780,rot:0,text:'WRITE YOUR LINE',size:64,color:'#ffffff',font:'Georgia, serif',align:'center',hl:false,editable:true,anim:'fade',at:3.8},
+    {id:uid++,type:'sticker',wbf:true,emoji:'',x:820,y:640,size:150,rot:.2,editable:false,anim:'fade',at:4.5},
+    {id:uid++,type:'sticker',wbf:true,emoji:'',x:120,y:760,size:100,rot:-.3,editable:false,anim:'fade',at:4.8}
+  );
+  sel=null;closeSheet();draw();ui();toast('Circles & boxes layout added');
+}
+function wbutterfly(l){
+  const k=l.size/200;cx.save();cx.scale(k,k);
+  cx.fillStyle='#ffffff';cx.shadowColor='rgba(0,0,0,.35)';cx.shadowBlur=10;
+  for(const m of [1,-1]){
+    cx.save();cx.scale(m,1);
+    cx.beginPath();cx.moveTo(6,-4);cx.bezierCurveTo(30,-110,120,-100,100,-30);cx.bezierCurveTo(92,0,50,10,6,4);cx.closePath();cx.fill();
+    cx.beginPath();cx.moveTo(6,4);cx.bezierCurveTo(60,10,100,30,80,80);cx.bezierCurveTo(60,110,20,70,6,10);cx.closePath();cx.fill();
+    cx.restore();
+  }
+  cx.shadowColor='transparent';cx.lineCap='round';
+  cx.strokeStyle='rgba(160,165,175,.85)';cx.lineWidth=2.5;
+  for(const m of [1,-1]){
+    cx.save();cx.scale(m,1);
+    cx.beginPath();cx.moveTo(10,-6);cx.quadraticCurveTo(50,-50,86,-48);cx.moveTo(10,-2);cx.quadraticCurveTo(60,-10,92,-22);cx.moveTo(10,8);cx.quadraticCurveTo(46,34,66,66);cx.stroke();
+    cx.restore();
+  }
+  cx.fillStyle='#e5e7eb';cx.beginPath();cx.ellipse(0,0,7,40,0,0,Math.PI*2);cx.fill();
+  cx.strokeStyle='#ffffff';cx.lineWidth=3;cx.beginPath();cx.moveTo(-3,-36);cx.quadraticCurveTo(-10,-70,-28,-82);cx.moveTo(3,-36);cx.quadraticCurveTo(10,-70,28,-82);cx.stroke();
+  cx.restore();
+}
+function addWBF(){const l={id:uid++,type:'sticker',wbf:true,emoji:'',x:W/2,y:H/2,rot:0,size:200,editable:true,anim:'fade',at:0};st.layers.push(l);sel=l.id;closeSheet();draw();ui()}
 function newPhoto(){return{id:uid++,type:'photo',x:W/2,y:H/2,rot:0,w:700,h:933,r:40,src:null,editable:true}}
 function addPhotoSlot(){const l=newPhoto();st.layers.push(l);sel=l.id;closeSheet();draw();ui()}
 function setGrid(c,r,gap,m){
@@ -363,7 +409,8 @@ function ui(){
   let h=`<div class="ph"><h3>${name}</h3><div class="tb"><button onclick="nudge(.9)" aria-label="Smaller">\u2212</button><button onclick="nudge(1.1)" aria-label="Bigger">+</button><button onclick="spin(-15)" aria-label="Rotate left">\u27F2</button><button onclick="spin(15)" aria-label="Rotate right">\u27F3</button><button onclick="toFront()" aria-label="Bring to front">\u21E1</button><button class="red" onclick="del()" aria-label="Delete">\u{1F5D1}</button></div></div>`;
   if(l.type==='photo'){
     h+=`<button class="wide" onclick="pickOne()">${l.src?'Replace photo':'Add photo'}</button>
-    <label>Rounded corners<input type="range" min="0" max="400" value="${l.r}" oninput="upd('r',+this.value)"></label>`;
+    <label>Rounded corners<input type="range" min="0" max="400" value="${l.r}" oninput="upd('r',+this.value)"></label>
+    <label class="chk"><input type="checkbox" ${l.ring?'checked':''} onchange="upd('ring',this.checked)"> Circle edge (ring + leaves)</label>`;
   }else if(l.type==='text'){
     h+=`<textarea id="tx" oninput="upd('text',this.value)">${esc(l.text)}</textarea>
     <div class="sws">${COLORS.map(c=>`<button class="sw ${c===l.color?'on':''}" style="background:${c}" onclick="setc('${c}')" aria-label="${c}"></button>`).join('')}<input type="color" value="${l.color}" oninput="upd('color',this.value)" aria-label="Custom colour"></div>
@@ -391,10 +438,10 @@ function openLayout(){
   const P=[[1,1,0,60,'1 photo'],[1,2,14,14,'2 photos'],[2,2,12,12,'4 photos'],[2,3,12,12,'6 photos'],[3,3,10,10,'9 photos']];
   openSheet('<h3>Photo layout</h3><p class="muted">Pick a grid. Photos you already added stay in their slots.</p><div class="lays">'+
     P.map(a=>`<button class="lay" onclick="setGrid(${a[0]},${a[1]},${a[2]},${a[3]})"><i style="grid-template-columns:repeat(${a[0]},1fr);grid-template-rows:repeat(${a[1]},1fr)">${'<s></s>'.repeat(a[0]*a[1])}</i>${a[4]}</button>`).join('')+
-    '</div><button class="wide dark" onclick="trio()">3-photo story with glow</button><button class="wide dark" onclick="polaroid()">Polaroid collage</button><button class="wide" onclick="addPhotoSlot()">+ Add one free photo slot</button>');
+    '</div><button class="wide dark" onclick="trio()">3-photo story with glow</button><button class="wide dark" onclick="polaroid()">Polaroid collage</button><button class="wide dark" onclick="circleBox()">Circles &amp; boxes (7 photos)</button><button class="wide" onclick="addPhotoSlot()">+ Add one free photo slot</button>');
 }
 function openStickers(){
-  openSheet('<h3>Stickers</h3><div class="emo">'+EMOJI.map((e,i)=>`<button onclick="addSticker(${i})">${e}</button>`).join('')+'</div>');
+  openSheet('<h3>Stickers</h3><div class="emo"><button onclick="addWBF()" style="font-size:12px;font-weight:700;color:#fff">White butterfly</button>'+EMOJI.map((e,i)=>`<button onclick="addSticker(${i})">${e}</button>`).join('')+'</div>');
 }
 function openBg(){
   openSheet('<h3>Background</h3><button class="wide dark" onclick="$(\'bgf\').click()">Choose background photo</button><button class="wide" onclick="setBgImg()">Remove background photo</button><div class="sws" style="margin-top:12px">'+BGS.map(c=>`<button class="sw ${c===st.bg?'on':''}" style="background:${c}" onclick="setBg('${c}')" aria-label="${c}"></button>`).join('')+`<input type="color" value="${st.bg}" oninput="setBg(this.value,true)" aria-label="Custom colour"></div>`);
@@ -1846,6 +1893,17 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
     e.preventDefault();e.stopImmediatePropagation();openLib();
   },true);
 })();
+</script>
+<script>
+/* auto-open video mode */
+window.addEventListener('load',function(){
+  setTimeout(function(){
+    try{
+      if(new URLSearchParams(location.search).get('t'))return;
+      if(typeof setMode==='function'&&!mode)setMode('video');
+    }catch(e){console.warn('auto video mode failed',e)}
+  },0);
+});
 </script>
 </body>
 </html>
