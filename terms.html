@@ -8,6 +8,36 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <style>body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}</style>
+<style id="footer-clear">
+footer#about,footer#about *{box-sizing:border-box}
+footer#about{background:#0f0f0f !important;border-top:0 !important;margin-top:64px !important;color:#fff}
+footer#about > div{max-width:1440px !important;padding:64px 32px 36px !important}
+footer#about .fc-grid{display:grid;grid-template-columns:minmax(260px,1.6fr) repeat(4,minmax(130px,1fr));gap:40px 32px;align-items:start}
+footer#about .fc-brand{display:flex;align-items:center;gap:12px}
+footer#about .fc-brand img{width:44px;height:44px;border-radius:12px;object-fit:contain;background:#1b1b1b;padding:4px}
+footer#about .fc-name{font-size:30px;font-weight:600;letter-spacing:-.02em;color:#fff;line-height:1}
+footer#about .fc-by{display:block;font-size:12px;font-weight:600;color:#ff4fa3;margin-top:4px;letter-spacing:0}
+footer#about .fc-desc{margin:26px 0 0;max-width:290px;font-size:14px;line-height:1.65;color:#e8e8e8}
+footer#about .fc-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+footer#about .fc-btns button{height:38px;padding:0 16px;border-radius:8px;border:1.5px solid #fff;background:transparent;color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+footer#about .fc-btns button:hover{background:#fff;color:#0f0f0f}
+footer#about .fc-col h4{margin:0 0 18px;font-size:17px;font-weight:600;letter-spacing:-.02em;color:#ff3d9a;line-height:1.2}
+footer#about .fc-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+footer#about .fc-col a{font-size:14px;line-height:1.4;color:#fff;text-decoration:none;transition:color .15s}
+footer#about .fc-col a:hover{color:#ff7ab8}
+footer#about .fc-copy{margin-top:56px;font-size:12px;color:#8a8a8a}
+@media (max-width:1100px){
+  footer#about .fc-grid{grid-template-columns:repeat(4,1fr)}
+  footer#about .fc-brandcol{grid-column:1/-1}
+}
+@media (max-width:640px){
+  footer#about > div{padding:40px 20px 28px !important}
+  footer#about .fc-grid{grid-template-columns:1fr 1fr;gap:32px 16px}
+  footer#about .fc-desc{max-width:none}
+  footer#about .fc-btns button{flex:1 1 0;height:44px}
+  footer#about .fc-copy{margin-top:36px}
+}
+</style>
 </head>
 <body class="bg-white text-slate-700">
 <header class="bg-black border-b border-white/10">
@@ -24,10 +54,20 @@
   <p class="mt-2 text-[14px] text-slate-400">Last updated: December 13, 2026</p>
   <section class="mt-8"><h2 class="text-[20px] font-semibold text-slate-800">1. Acceptance</h2><p class="mt-2 text-[16px] leading-relaxed text-slate-600">By using Storyora you agree to these terms. If you do not agree, please do not use the site.</p></section><section class="mt-8"><h2 class="text-[20px] font-semibold text-slate-800">2. What Storyora offers</h2><p class="mt-2 text-[16px] leading-relaxed text-slate-600">Storyora provides story templates and an editor for creating vertical story videos. Features may change, be added or be removed at any time.</p></section><section class="mt-8"><h2 class="text-[20px] font-semibold text-slate-800">3. Your content</h2><p class="mt-2 text-[16px] leading-relaxed text-slate-600">You are responsible for the text, photos and links you use or send us. Only use material you own or have permission to use. Do not use Storyora for anything unlawful, harmful, hateful or misleading, or to infringe someone else&#x27;s rights.</p></section><section class="mt-8"><h2 class="text-[20px] font-semibold text-slate-800">4. Template submissions</h2><p class="mt-2 text-[16px] leading-relaxed text-slate-600">If you submit a template, you confirm it is your own work or that you have the right to share it. By submitting it you give us permission to review it and, if we choose, to feature it on Storyora with credit to you. We are not obliged to publish any submission, and you can ask us to remove it at any time.</p></section><section class="mt-8"><h2 class="text-[20px] font-semibold text-slate-800">5. Our content</h2><p class="mt-2 text-[16px] leading-relaxed text-slate-600">The Storyora name, logo, site design and built-in templates belong to us or our licensors. You may use finished videos you make for personal or business purposes, but you may not copy, resell or redistribute the templates themselves as a product.</p></section><section class="mt-8"><h2 class="text-[20px] font-semibold text-slate-800">6. Availability</h2><p class="mt-2 text-[16px] leading-relaxed text-slate-600">We aim to keep the site running but do not guarantee it will always be available or free of errors.</p></section><section class="mt-8"><h2 class="text-[20px] font-semibold text-slate-800">7. Limitation of liability</h2><p class="mt-2 text-[16px] leading-relaxed text-slate-600">Storyora is provided as it is. To the extent the law allows, we are not liable for any loss or damage that results from using the site or from content made with it.</p></section><section class="mt-8"><h2 class="text-[20px] font-semibold text-slate-800">8. Changes</h2><p class="mt-2 text-[16px] leading-relaxed text-slate-600">We may update these terms. Continuing to use the site after a change means you accept the new terms.</p></section><section class="mt-8"><h2 class="text-[20px] font-semibold text-slate-800">9. Contact</h2><p class="mt-2 text-[16px] leading-relaxed text-slate-600">Questions about these terms: your@email.com</p></section>
 </main>
-<footer class="bg-black border-t-[3px] border-violet-600">
-  <div class="max-w-[900px] mx-auto px-5 py-8 flex flex-col sm:flex-row justify-between gap-4 text-[13px] text-slate-400">
-    <div class="flex flex-wrap gap-x-5 gap-y-2"><a href="privacy.html" class="text-slate-300 hover:text-white transition">Privacy Policy</a><a href="terms.html" class="text-white transition">Terms</a><a href="cookies.html" class="text-slate-300 hover:text-white transition">Cookies</a><a href="disclaimer.html" class="text-slate-300 hover:text-white transition">Disclaimer</a></div>
-    <div>© 2026 Storyora. All rights reserved.</div>
+<footer id="about" class="bg-black text-slate-300">
+  <div>
+    <div class="fc-grid">
+      <div class="fc-brandcol">
+        <div class="fc-brand"><img src="./favicon.png" alt="Storyora"><div><span class="fc-name">Storyora</span><span class="fc-by">by SAG</span></div></div>
+        <p class="fc-desc">Create story videos from templates. Your photos stay in your browser, with no sign-up needed.</p>
+        
+      </div>
+      <div class="fc-col"><h4>Templates</h4><ul><li><a href="index.html#templates">Happy New Year 2027</a></li><li><a href="index.html#templates">Happy Birthday</a></li><li><a href="index.html#templates">Eid Mubarak</a></li><li><a href="index.html#templates">Our Wedding</a></li><li><a href="index.html#templates">Graduation</a></li><li><a href="index.html#templates">Travel More</a></li></ul></div>
+      <div class="fc-col"><h4>Platforms</h4><ul><li><a href="index.html">Instagram Stories</a></li><li><a href="index.html">Facebook Stories</a></li><li><a href="index.html">WhatsApp Status</a></li><li><a href="index.html">TikTok Stories</a></li><li><a href="index.html">Snapchat Stories</a></li></ul></div>
+      <div class="fc-col"><h4>Company</h4><ul><li><a href="index.html">About</a></li><li><a href="index.html">Contact</a></li></ul></div>
+      <div class="fc-col"><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <p class="fc-copy">Copyright © 2026 Storyora. All rights reserved.</p>
   </div>
 </footer>
 </body>
