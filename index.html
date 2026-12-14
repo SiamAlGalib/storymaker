@@ -487,7 +487,7 @@ const T=[
  ["Happy Birthday","linear-gradient(135deg,#f9a8d4,#c4b5fd)","🎈","#be185d","Happy Birthday"],
  ["Eid Mubarak","linear-gradient(135deg,#064e3b,#065f46)","🌙","#fcd34d","Eid Mubarak"],
  ["I Love You","linear-gradient(135deg,#fda4af,#f472b6)","💕","#fff","I Love You"],
- ["My Story","linear-gradient(135deg,#f59e0b,#b45309)","🎞️","#fff","My Story"],
+ ["My Journey","linear-gradient(135deg,#f59e0b,#b45309)","🎞️","#fff","My Journey"],
  ["Our Wedding","linear-gradient(135deg,#fef3c7,#fcd9b6)","💍","#92400e","Our Wedding"],
  ["Graduation","linear-gradient(135deg,#2563eb,#38bdf8)","🎓","#fff","Graduation"],
  ["Travel More","linear-gradient(135deg,#0ea5e9,#1e3a8a)","✈️","#fff","Travel More"],
@@ -805,7 +805,7 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
   const CATS={
     "Celebrations":["Happy New Year 2027","Happy Birthday","Eid Mubarak"],
     "Love & Friends":["I Love You","Our Wedding","Best Friends Forever"],
-    "Memories":["Good Memories","My Story","Little Angel","Graduation"],
+    "Memories":["Good Memories","My Journey","Little Angel","Graduation"],
     "Lifestyle":["Travel More","Hello Winter","Fashion","Good Vibes","Nature"]
   };
   const catOf=n=>Object.keys(CATS).find(c=>CATS[c].includes(n))||"Other";
@@ -854,7 +854,7 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
       img.after(v);v.play().catch(()=>{});return;
     }
   }
-  const SPOTS={"happy-birthday.json":"Happy Birthday","happy-new-year-2027.json":"Happy New Year 2027","good-vibes.json":"Good Vibes","i-love-you.json":"I Love You","wedding.json": "Our Wedding", "past-memories.json": "#6", "hello-winter.json": "Hello Winter", "little-angel.json": "Little Angel"};
+  const SPOTS={"happy-birthday.json":"Happy Birthday","happy-new-year-2027.json":"Happy New Year 2027","good-vibes.json":"Good Vibes","i-love-you.json":"I Love You","wedding.json": "Our Wedding", "hello-winter.json": "Hello Winter", "little-angel.json": "Little Angel", "past-memories-2.json": "Travel More"};
   const get=f=>fetch('templates/'+encodeURIComponent(f),{}).then(r=>r.json());
   const list=await get('index.json').catch(()=>[]);
   const items=(await Promise.all(list.map(async f=>[f,await get(f).catch(()=>null)]))).filter(x=>x[1]);
