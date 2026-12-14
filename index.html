@@ -175,7 +175,7 @@ main h1 .text-indigo-600{color:#6366f1 !important}
 #hero > div:first-child a:first-of-type:hover{background:#4f46e5 !important;transform:translateY(-1px)}
 #hero > div:first-child a + a{border-color:#e2e8f0 !important;background:#fff !important;color:#334155 !important}
 #hero > div:first-child a + a:hover{background:#f8fafc !important}
-#hero > div:first-child li{color:#94a3b8 !important}
+#hero > div:first-child li{color:#475569 !important}
 
 /* trending panel: soft navy gradient, rounder, gentle shadow */
 #hero > .trbox{border-radius:26px !important;border:1px solid rgba(255,255,255,.07);
@@ -346,7 +346,7 @@ main h1 .text-indigo-600{color:#6366f1 !important}
 /* idle buttons: clearly visible, one neutral style for all */
 #tfilter .fchip{background:#fff !important;color:#334155 !important;border:1.5px solid #cbd5e1 !important;
   box-shadow:0 1px 2px rgba(15,23,42,.06);transform:none;filter:none}
-#tfilter .fchip:hover{background:#f1f5f9 !important;border-color:#94a3b8 !important;transform:translateY(-1px)}
+#tfilter .fchip:hover{background:#f1f5f9 !important;border-color:#475569 !important;transform:translateY(-1px)}
 #tfilter .fchip small{color:#64748b;opacity:1}
 
 /* selected button: dark box */
@@ -394,6 +394,71 @@ footer#about .fc-copy{margin-top:56px;font-size:12px;color:#8a8a8a}
   footer#about .fc-btns button{flex:1 1 0;height:44px}
   footer#about .fc-copy{margin-top:36px}
 }
+</style>
+<style id="trend-clean">
+section#hero > .trbox{background:#fff !important;border:1.5px solid #cbd5e1 !important;border-radius:22px !important;color:#0f172a !important;
+  box-shadow:0 3px 6px rgba(15,23,42,.1),0 18px 38px -10px rgba(15,23,42,.35) !important}
+section#hero > .trbox span.inline-flex{background:#eef2ff !important;color:#4338ca !important;border-radius:8px !important;
+  font-size:11px !important;font-weight:700 !important;letter-spacing:.09em !important;padding:6px 11px !important}
+section#hero > .trbox h2{color:#0f172a !important;font-weight:800 !important;letter-spacing:-.025em !important}
+section#hero > .trbox #trUse{background:#0f172a !important;color:#fff !important;border-radius:12px !important;font-weight:600 !important;transition:background .2s,transform .2s}
+section#hero > .trbox #trUse:hover{background:#4f46e5 !important;transform:translateY(-1px)}
+section#hero > .trbox a[href="#templates"]{background:transparent !important;border:0 !important;color:#4f46e5 !important;font-weight:600 !important;padding:0 8px !important;text-decoration:none !important}
+section#hero > .trbox a[href="#templates"]::after{content:"\00a0\2192";transition:transform .2s}
+section#hero > .trbox a[href="#templates"]:hover{background:transparent !important;color:#3730a3 !important}
+section#hero > .trbox > div:last-child{border-top:1.5px solid #cbd5e1;padding-top:16px}
+section#hero > .trbox > div:last-child > div:first-child{color:#64748b !important;font-size:11px !important;letter-spacing:.1em !important}
+section#hero #trList button{background:#f1f5f9 !important;border:1.5px solid #cbd5e1 !important;border-radius:14px !important;color:#0f172a !important}
+section#hero #trList button:hover{background:#fff !important;border-color:#818cf8 !important;box-shadow:0 8px 20px -12px rgba(79,70,229,.45);transform:translateY(-1px)}
+section#hero #trList button > span:nth-child(2){color:#0f172a !important;font-weight:600 !important}
+section#hero #trCard{border:0 !important;border-radius:16px !important;box-shadow:0 18px 30px -16px rgba(15,23,42,.5) !important}
+</style>
+<style id="hero-color">
+section#hero{position:relative;isolation:isolate}
+section#hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;pointer-events:none;
+  background:
+    radial-gradient(520px 320px at 8% 18%,rgba(244,114,182,.30),transparent 70%),
+    radial-gradient(560px 360px at 48% 0%,rgba(129,140,248,.30),transparent 70%),
+    radial-gradient(520px 340px at 96% 90%,rgba(34,211,238,.26),transparent 70%),
+    radial-gradient(420px 280px at 30% 100%,rgba(251,191,36,.22),transparent 70%),
+    linear-gradient(180deg,#fdf4ff 0%,#eef2ff 55%,#ffffff 100%);
+  -webkit-mask-image:linear-gradient(180deg,#000 65%,transparent 100%);mask-image:linear-gradient(180deg,#000 65%,transparent 100%)}
+section#hero h1{color:#1e1b4b !important}
+section#hero h1 .text-indigo-600{background:linear-gradient(90deg,#6366f1 0%,#d946ef 50%,#f97316 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent !important}
+section#hero > div:first-child p{color:#475569 !important}
+section#hero > div:first-child a:first-of-type{background:linear-gradient(90deg,#6366f1,#a855f7 55%,#ec4899) !important;color:#fff !important;
+  box-shadow:0 10px 24px -8px rgba(168,85,247,.6) !important}
+section#hero > div:first-child a:first-of-type:hover{background:linear-gradient(90deg,#4f46e5,#9333ea 55%,#db2777) !important;transform:translateY(-2px);box-shadow:0 14px 28px -8px rgba(168,85,247,.7) !important}
+section#hero > div:first-child a + a{background:rgba(255,255,255,.75) !important;border:1.5px solid #c7d2fe !important;color:#4338ca !important;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+section#hero > div:first-child a + a:hover{background:#fff !important;border-color:#818cf8 !important}
+</style>
+<style id="trend-lines">
+section#hero > .trbox{border:1.5px solid #b6c2d1 !important;box-shadow:0 2px 4px rgba(15,23,42,.06),0 16px 34px -12px rgba(15,23,42,.24) !important}
+section#hero > .trbox > div:last-child{border-top:1.5px solid #b6c2d1 !important}
+section#hero #trList button{background:#fff !important;border:1.5px solid #b6c2d1 !important}
+section#hero #trList button:hover{border-color:#818cf8 !important;background:#fff !important}
+</style>
+<style id="trend-grid">
+section#hero > .trbox{display:block !important;padding:18px !important;gap:0 !important}
+section#hero > .trbox > .tg.tg{display:block !important;border:0 !important;padding:0 !important;margin:0 !important;text-align:left !important}
+.tg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.tg-badge{display:inline-flex;align-items:center;background:#eef2ff;color:#4338ca;border-radius:8px;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:6px 11px}
+.tg-all{color:#4f46e5;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.tg-all:hover{color:#3730a3}
+.tg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tg-card{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#0f172a;text-decoration:none;
+  box-shadow:0 10px 22px -14px rgba(15,23,42,.55);transition:transform .25s,box-shadow .25s}
+.tg-card:hover{transform:translateY(-5px);box-shadow:0 18px 30px -14px rgba(79,70,229,.55)}
+.tg-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tg-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.8));pointer-events:none}
+.tg-stars{position:absolute;top:8px;left:8px;z-index:2;display:inline-flex;align-items:center;padding:3px 7px;border-radius:999px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fbbf24;font-size:11px;letter-spacing:1px;line-height:1}
+.tg-emoji{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;padding-bottom:40px}
+.tg-info{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;color:#fff}
+.tg-info b{display:block;font-size:13px;line-height:1.2;font-weight:700}
+.tg-info i{display:block;font-style:normal;font-size:11px;opacity:.85;margin-top:4px}
+@media (max-width:520px){.tg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -833,7 +898,7 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
   const catOf=n=>Object.keys(CATS).find(c=>CATS[c].includes(n))||"Other";
   let cat="All", q="";
   const bar=document.createElement('div'); bar.id='tfilter';
-  bar.innerHTML='<div class="frow"><label class="fsearch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="tsearch" type="search" placeholder="Search templates" aria-label="Search templates"></label><div class="fchips" id="tchips"></div></div>';
+  bar.innerHTML='<div class="frow"><label class="fsearch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="tsearch" type="search" placeholder="Search templates" aria-label="Search templates"></label><div class="fchips" id="tchips"></div></div>';
   grid.parentNode.insertBefore(bar,grid);
   const empty=document.createElement('div'); empty.id='tempty'; empty.textContent='No templates match. Try another word or category.';
   grid.parentNode.insertBefore(empty,grid.nextSibling);
@@ -1038,6 +1103,24 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
     e.preventDefault();e.stopImmediatePropagation();
     document.getElementById('about-popup').showModal();
   },true);
+})();
+</script>
+<script id="trend-grid-js">
+(function(){
+  var box=document.querySelector('#hero > .trbox'); if(!box) return;
+  var items=[["Happy New Year 2027","happy-new-year-2027","linear-gradient(135deg,#1e1b4b,#7c2d12)","🎆"],["Little Angel","little-angel","linear-gradient(135deg,#fde68a,#fdba74)","👼"],["Travel More","travel-more-2","linear-gradient(135deg,#0ea5e9,#1e3a8a)","✈️"],["Past Memories","past-memories-2","linear-gradient(135deg,#171a14,#44403c)","📸"]];
+  var month=new Date().toLocaleString('en',{month:'long',year:'numeric'});
+  var h='<div class="tg"><div class="tg-head"><span class="tg-badge">&#8599; Trending &middot; '+month+'</span><a class="tg-all" href="#templates">Browse all &rarr;</a></div><div class="tg-grid">';
+  items.forEach(function(it,i){
+    h+='<a class="tg-card" style="background:'+it[2]+'" href="editor.html?t='+it[1]+'.json">';
+    h+='<span class="tg-emoji">'+it[3]+'</span>';
+    h+='<video muted loop autoplay playsinline preload="metadata" src="templates/'+it[1]+'.mp4" onerror="this.remove()"></video>';
+    h+='<span class="tg-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>';
+    h+='<span class="tg-info"><b>'+it[0]+'</b><i>Use template &rarr;</i></span></a>';
+  });
+  h+='</div></div>';
+  box.innerHTML=h;
+  box.querySelectorAll('video').forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});});
 })();
 </script>
 </body>
