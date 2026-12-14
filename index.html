@@ -941,7 +941,7 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
       img.after(v);v.play().catch(()=>{});return;
     }
   }
-  const SPOTS={"happy-birthday.json":"Happy Birthday","happy-new-year-2027.json":"Happy New Year 2027","good-vibes.json":"Good Vibes","i-love-you.json":"I Love You","wedding.json": "Our Wedding", "hello-winter.json": "Hello Winter", "little-angel.json": "Little Angel", "past-memories-2.json": "Travel More", "travel-more-2.json": "My Journey"};
+  const SPOTS={"happy-birthday.json":"Happy Birthday","happy-new-year-2027.json":"Happy New Year 2027","good-vibes.json":"Good Vibes","i-love-you.json":"I Love You","wedding.json": "Our Wedding", "hello-winter.json": "Hello Winter", "little-angel.json": "Little Angel", "past-memories-2.json": "Travel More", "travel-more-2.json": "My Journey", "best-friends-forever.json": "Best Friends Forever", "eid-mubarak.json": "Eid Mubarak", "fashion.json": "Fashion", "good-memories.json": "Good Memories", "graduation.json": "Graduation", "nature.json": "Nature"};
   const get=f=>fetch('templates/'+encodeURIComponent(f),{}).then(r=>r.json());
   const list=await get('index.json').catch(()=>[]);
   const items=(await Promise.all(list.map(async f=>[f,await get(f).catch(()=>null)]))).filter(x=>x[1]);
