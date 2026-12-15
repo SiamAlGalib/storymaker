@@ -82,7 +82,6 @@ input[type=color]{width:34px;height:30px;border:0;background:none;padding:0}
   body{box-sizing:border-box;padding-left:420px !important}
   #rail{left:16px !important;right:auto !important}
   .xcard{position:fixed !important;left:98px !important;right:auto !important;top:24px !important;bottom:auto !important;width:290px !important;max-width:290px !important;margin:0 !important;transform:none !important;z-index:5}
-  .xsong{position:fixed !important;left:98px !important;right:auto !important;top:auto !important;bottom:16px !important;width:290px !important;max-width:290px !important;margin:0 !important;transform:none !important;z-index:5}
 }
 </style>
 <script id="layout-left-wait">
@@ -1700,8 +1699,6 @@ if(q&&!q.includes('/'))fetch('templates/'+encodeURIComponent(q),{cache:'no-store
   let closed=false;
   const box=$('mbox'), aud=$('aud'), wide=matchMedia('(min-width:900px)');
   document.body.insertAdjacentHTML('beforeend',`<style>
-  #mpick{position:fixed;left:16px;bottom:16px;z-index:45;width:290px;height:56px;border-radius:16px;border:1.5px dashed rgba(255,255,255,.35);background:#1a1b20;font-weight:600;cursor:pointer}
-  #mpick[hidden]{display:none}
   #panel .ph,#panel .tb{flex-wrap:wrap}
   @media(min-width:900px){
     #mbox{left:16px;right:auto;bottom:16px;margin:0;max-width:none;border-radius:18px;padding:12px 14px}
@@ -1712,9 +1709,8 @@ if(q&&!q.includes('/'))fetch('templates/'+encodeURIComponent(q),{cache:'no-store
     #mbox .two{display:contents}
     #mbox .wide{flex:1 1 90px;width:auto;height:34px;margin:0;font-size:12px}
   }
-  </style><button id="mpick" hidden>&#128266; Choose a sound</button>`);
+  </style>`);
 
-  $('mpick').onclick=()=>$('song').click();
   $('mdone').addEventListener('click',()=>{closed=true;sel=null;ui();draw()});
   $('song').addEventListener('change',()=>{closed=false});
   document.querySelector('#rail [onclick*="song"]')?.addEventListener('click',()=>{closed=false});
@@ -1722,7 +1718,6 @@ if(q&&!q.includes('/'))fetch('templates/'+encodeURIComponent(q),{cache:'no-store
 
   setInterval(()=>{
     const has=!!aud.getAttribute('src'), ready=mode==='video'&&$('start').hidden&&!raf;
-    $('mpick').hidden=!(wide.matches&&ready&&!has);
     $('panel').style.display=layer(sel)?.music?'none':'';
     if(!ready)box.hidden=true;
     else if(has&&!closed&&wide.matches)box.hidden=false;
@@ -1854,7 +1849,7 @@ if(q&&!q.includes('/'))fetch('templates/'+encodeURIComponent(q),{cache:'no-store
     Saved:'<path d="M6 4h12v17l-6-4-6 4z"/>',
     Time:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'
   };
-  addEventListener('load',()=>{
+  (f=>{f();addEventListener('load',f)})(()=>{
     document.querySelectorAll('#rail button').forEach(btn=>{
       const b=btn.querySelector('b'), label=btn.querySelector('span')?.textContent;
       const key=b?.textContent==='\u23F1'?'Time':label;
@@ -2119,8 +2114,6 @@ html,body{background:#ffffff !important}
       const t=(el.textContent||'').trim();
       if(t.startsWith('Build your template')&&t.length<400&&!el.querySelector('#rail')){
         const c=top(el,t);if(c.id!=='rail')c.classList.add('xcard');
-      }else if(/^.{0,3}Choose a sound$/.test(t)){
-        top(el,t).classList.add('xsong');
       }
     });
   }
@@ -2132,24 +2125,6 @@ html,body{background:#ffffff !important}
 })();
 </script>
 <style id="hide-card">.xcard{display:none !important}</style>
-<script id="song-near">
-(function(){
-  function place(){
-    const r=$('rail'), b=document.querySelector('.xsong');
-    if(!r||!b)return;
-    const rb=r.getBoundingClientRect();
-    if(!rb.height)return;
-    b.style.setProperty('left',rb.left+'px','important');
-    b.style.setProperty('top',(rb.bottom+12)+'px','important');
-    b.style.setProperty('bottom','auto','important');
-    b.style.setProperty('width','220px','important');
-    b.style.setProperty('max-width','220px','important');
-  }
-  place();setInterval(place,300);
-  addEventListener('resize',place);
-})();
-</script>
-<style id="hide-song">.xsong{display:none !important}</style>
 <style id="timeline-css">
 #tl{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#15161a;color:#e5e7eb;border-top:1px solid rgba(255,255,255,.12);padding:8px 16px 12px;display:none;font-size:12px;user-select:none}
 #tl.on{display:block}
@@ -2528,7 +2503,7 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
   html #top{left:88px}
   html #stage{left:400px;padding-left:12px !important}
   html #panel{left:100px !important;top:72px}
-  html #mbox, html #mpick{left:100px;max-width:290px !important}
+  html #mbox{left:100px;max-width:290px !important}
   html #tl{left:88px}
   html #tlclose{left:100px}
 }
