@@ -848,6 +848,22 @@ html body header a[href="#top"] .logo-svg{height:44px;width:auto;display:block}
 <link rel="icon" type="image/x-icon" href="favicon.ico?v=3" sizes="any">
 <link rel="shortcut icon" href="favicon.ico?v=3">
 <!--/FAV-->
+<style id="black-headline">
+html body section#hero h1,
+html body section#hero h1 *,
+html body section#hero h1 .text-indigo-600{
+  color:#000 !important;
+  -webkit-text-fill-color:#000 !important;
+  background:none !important}
+</style>
+<style id="black-search">
+html body section#hero #hero-search input{color:#000 !important}
+html body section#hero #hero-search input::placeholder{color:#000 !important;opacity:1 !important}
+html body section#hero #hero-search::before{
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg>") center/contain no-repeat !important}
+html body section#hero #hero-search #hgo{background:#000 !important;color:#fff !important}
+html body section#hero #hero-search #hgo:hover{background:#222 !important}
+</style>
 </head>
 <body>
 <header class="sticky z-50 bg-black border-b border-white/10" style="top:env(safe-area-inset-top,0px)">
@@ -1690,13 +1706,37 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
   });
   set(b.querySelector('input'),{
     'flex':'1 1 auto','min-width':'0','height':'100%','border':'0','background':'transparent',
-    'color':'#0f172a','font-size':small?'15px':'16px','outline':'none','padding':'0 4px'
+    'color':'#000','font-size':small?'15px':'16px','outline':'none','padding':'0 4px'
   });
   set(document.getElementById('hgo'),{
     'flex':'none','width':'auto','height':'100%','padding':small?'0 20px':'0 30px','border':'0',
-    'border-radius':'999px','background':'#0f172a','color':'#fff','font-weight':'600',
+    'border-radius':'999px','background':'#000','color':'#fff','font-weight':'600',
     'font-size':small?'14px':'15px','display':'grid','place-items':'center','box-shadow':'none'
   });
+})();
+</script>
+<style id="black-search-id">
+html body section#hero #hero-search input#hsearch,
+html body #hsearch{color:#000 !important;-webkit-text-fill-color:#000 !important;caret-color:#000 !important}
+html body section#hero #hero-search input#hsearch::placeholder,
+html body #hsearch::placeholder{color:#000 !important;opacity:1 !important;-webkit-text-fill-color:#000 !important}
+</style>
+<style id="black-chips">
+html body #tfilter .fchip,
+html body #tfilter .fchip small{
+  color:#000 !important;-webkit-text-fill-color:#000 !important}
+html body #tfilter .fchip.on{
+  background:#000 !important;border-color:#000 !important}
+html body #tfilter .fchip.on,
+html body #tfilter .fchip.on small{
+  color:#fff !important;-webkit-text-fill-color:#fff !important}
+</style>
+<script id="black-search-js">
+(function(){
+  function p(){var i=document.getElementById('hsearch');if(!i)return;
+    i.style.setProperty('color','#000','important');
+    i.style.setProperty('-webkit-text-fill-color','#000','important');}
+  setInterval(p,300);window.addEventListener('load',p);p();
 })();
 </script>
 </body>
