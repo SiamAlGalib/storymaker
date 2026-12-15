@@ -115,7 +115,7 @@ html body header a:has(.logo-svg),html body footer a:has(.logo-svg){display:inli
   <button onclick="openStickers()"><b>&#9786;</b><span>Stickers</span></button>
   <button onclick="openBg()"><b>&#9680;</b><span>Background</span></button>
   <button onclick="$('bgf').click()"><b>&#127748;</b><span>BG Photo</span></button>
-  <button onclick="document.getElementById('song').click()"><b>&#9835;</b><span>Music</span></button>
+  <button onclick="document.getElementById('song').click()"><b>&#128266;</b><span>Sound</span></button>
   <button onclick="openMine()"><b>&#128193;</b><span>Saved</span></button>
 </div>
 <div id="panel" class="empty"></div>
@@ -1438,7 +1438,7 @@ function trio(){
   ]};
   imgs={};sel=null;dur=6;closeSheet();setMode('video');
 }
-$('song').onchange=e=>{const f=e.target.files[0];if(f){$('aud').src=URL.createObjectURL(f);toast('Music added: '+f.name)}e.target.value=''};
+$('song').onchange=e=>{const f=e.target.files[0];if(f){$('aud').src=URL.createObjectURL(f);toast('Sound added: '+f.name)}e.target.value=''};
 /*BGF-BEGIN*/
 function nlOn(){return st.layers.some(l=>l.nl)}
 function frameOn(){return nlOn()&&st.bgFrame===true}
@@ -1545,7 +1545,7 @@ if(q&&!q.includes('/'))fetch('templates/'+encodeURIComponent(q),{cache:'no-store
         const out=ac.createMediaStreamDestination();
         src=ac.createBufferSource();src.buffer=buf;src.loop=true;src.loopStart=window.musStart||0;src.loopEnd=buf.duration;src.connect(out);
         stream.addTrack(out.stream.getAudioTracks()[0]);
-      }catch(e){src=null;toast('This song could not be read. Try an MP3')}
+      }catch(e){src=null;toast('This audio file could not be read. Try an MP3')}
     }
     const wanted=src
       ?['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.42E028,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm','video/mp4']
@@ -1611,7 +1611,7 @@ if(q&&!q.includes('/'))fetch('templates/'+encodeURIComponent(q),{cache:'no-store
       cx.font=z*.65+'px sans-serif';cx.fillText(l.icon==='single'?'\u266A':'\u266B',ix,0);
     }
     if(solo)return;
-    let title=l.title||name||'Add music';
+    let title=l.title||name||'Add sound';
     cx.font='700 '+z*.28+'px Arial';cx.textAlign='left';
     if(cx.measureText(title).width>z*2.5){while(title.length>1&&cx.measureText(title+'\u2026').width>z*2.5)title=title.slice(0,-1);title+='\u2026'}
     cx.fillStyle='#111';cx.fillText(title,x+z*1.35,-z*.2);
@@ -1631,10 +1631,10 @@ if(q&&!q.includes('/'))fetch('templates/'+encodeURIComponent(q),{cache:'no-store
   #mbox .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   </style><div id="mbox" hidden>
     <b id="mname"></b><canvas id="mwave" width="600" height="80"></canvas>
-    <input id="mpos" type="range" min="0" step="0.1" value="0" aria-label="Song start">
+    <input id="mpos" type="range" min="0" step="0.1" value="0" aria-label="Sound start">
     <div id="mtime" class="muted"></div>
     <div class="two"><button class="wide" id="mplay">Play this part</button><button class="wide" id="mhide"></button>
-    <button class="wide" id="mnew">Change song</button><button class="wide" id="mdel">Remove song</button></div>
+    <button class="wide" id="mnew">Change sound</button><button class="wide" id="mdel">Remove sound</button></div>
     <button class="wide dark" id="mdone">Done</button>
   </div>`);
 
@@ -1675,14 +1675,14 @@ if(q&&!q.includes('/'))fetch('templates/'+encodeURIComponent(q),{cache:'no-store
 
   $('song').onchange=async e=>{
     const f=e.target.files[0];e.target.value='';if(!f)return;
-    if(mode!=='video'){toast('Music works with video templates only');return}
+    if(mode!=='video'){toast('Sound works with video templates only');return}
     try{
       const ac=new AudioContext(), buf=await ac.decodeAudioData(await f.arrayBuffer()), d=buf.getChannelData(0);
       ac.close();
       const step=Math.floor(d.length/60);
       peaks=Array.from({length:60},(_,i)=>{let m=0;for(let j=i*step;j<(i+1)*step;j+=50)m=Math.max(m,Math.abs(d[j]));return m});
       len=buf.duration;
-    }catch(err){toast('This song could not be read. Try an MP3');return}
+    }catch(err){toast('This audio file could not be read. Try an MP3');return}
     aud.src=URL.createObjectURL(f);
     name=f.name.replace(/\.[^.]+$/,'');
     window.musStart=0;
@@ -1712,7 +1712,7 @@ if(q&&!q.includes('/'))fetch('templates/'+encodeURIComponent(q),{cache:'no-store
     #mbox .two{display:contents}
     #mbox .wide{flex:1 1 90px;width:auto;height:34px;margin:0;font-size:12px}
   }
-  </style><button id="mpick" hidden>&#9835; Choose a song</button>`);
+  </style><button id="mpick" hidden>&#128266; Choose a sound</button>`);
 
   $('mpick').onclick=()=>$('song').click();
   $('mdone').addEventListener('click',()=>{closed=true;sel=null;ui();draw()});
@@ -1747,7 +1747,7 @@ if(q&&!q.includes('/'))fetch('templates/'+encodeURIComponent(q),{cache:'no-store
   const icons=[['double','\u266B'],['single','\u266A'],['disc','\u25C9'],['phones','\uD83C\uDFA7']];
   const looks=[['card','Card'],['logo','Logo only']];
   const row=(k,list)=>'<div class="mrow">'+list.map(a=>'<button type="button" data-k="'+k+'" data-v="'+a[0]+'"'+(k==='color'?' style="background:'+a[0]+'"':'')+'>'+a[1]+'</button>').join('')+'</div>';
-  $('mname').insertAdjacentHTML('afterend','<div id="mextra"><input id="mtitle" maxlength="40" aria-label="Song name" placeholder="Song name">'
+  $('mname').insertAdjacentHTML('afterend','<div id="mextra"><input id="mtitle" maxlength="40" aria-label="Sound name" placeholder="Sound name">'
     +row('color',colors.map(c=>[c,'']))+row('icon',icons)+row('look',looks)+'</div>');
 
   function mark(){
@@ -1790,7 +1790,7 @@ if(q&&!q.includes('/'))fetch('templates/'+encodeURIComponent(q),{cache:'no-store
   #mtitle{width:calc(100% - 42px)}
   #mname{padding-right:42px}
   </style>`);
-  cross.className='';cross.textContent='\u2715';cross.title='Remove song';cross.setAttribute('aria-label','Remove song');
+  cross.className='';cross.textContent='\u2715';cross.title='Remove sound';cross.setAttribute('aria-label','Remove sound');
   $('mbox').append(cross);
 
   const label=()=>{play.textContent=aud.paused?'\u25B6 Play':'\u275A\u275A Pause'};
@@ -1850,7 +1850,7 @@ if(q&&!q.includes('/'))fetch('templates/'+encodeURIComponent(q),{cache:'no-store
     Stickers:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 007 0M9 9.5h.01M15 9.5h.01"/>',
     Background:'<path d="M12 3s7 7.2 7 11.5a7 7 0 01-14 0C5 10.2 12 3 12 3z"/>',
     'BG Photo':'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8" r="1.5"/>',
-    Music:'<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+    Sound:'<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/>',
     Saved:'<path d="M6 4h12v17l-6-4-6 4z"/>',
     Time:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'
   };
@@ -2119,7 +2119,7 @@ html,body{background:#ffffff !important}
       const t=(el.textContent||'').trim();
       if(t.startsWith('Build your template')&&t.length<400&&!el.querySelector('#rail')){
         const c=top(el,t);if(c.id!=='rail')c.classList.add('xcard');
-      }else if(/^.{0,3}Choose a song$/.test(t)){
+      }else if(/^.{0,3}Choose a sound$/.test(t)){
         top(el,t).classList.add('xsong');
       }
     });
@@ -2236,12 +2236,12 @@ html.tlon body{padding-bottom:210px !important}
       return '<div class="row'+(on?' sel':'')+'" data-id="'+l.id+'"><span class="nm">'+esc(nm[l.id])+'</span><div class="blk" style="left:'+(at/dur*100)+'%;width:'+((dur-at)/dur*100)+'%">'+at.toFixed(1)+'s</div></div>';
     }).join('');
     let aud;
-    if(!ad)aud='<div class="row aud"><span class="nm">&#9835; Audio</span><span class="hint">Pick a song with the Music button</span></div>';
+    if(!ad)aud='<div class="row aud"><span class="nm">&#128266; Audio</span><span class="hint">Pick a sound with the Sound button</span></div>';
     else{
       const w=ad/dur*100,lf=-mval()/dur*100;
-      aud='<div class="row aud" data-aud="1"><span class="nm">&#9835; Audio</span><div class="clipwrap"><div class="clip" style="left:'+lf+'%;width:'+w+'%"><canvas></canvas><i>from '+Math.round(mval())+'s</i></div></div></div>';
+      aud='<div class="row aud" data-aud="1"><span class="nm">&#128266; Audio</span><div class="clipwrap"><div class="clip" style="left:'+lf+'%;width:'+w+'%"><canvas></canvas><i>from '+Math.round(mval())+'s</i></div></div></div>';
     }
-    const sc=(bar.querySelector('.rows')||{}).scrollTop||0;bar.innerHTML='<div class="top"><b>Timeline</b><span>Drag a bar to set when it appears. Drag the audio to pick the part of the song.</span></div><div class="grid"><div class="ruler">'+ticks+'</div><div class="rows">'+rows+aud+'</div><div class="head" id="tlhead"></div></div>';
+    const sc=(bar.querySelector('.rows')||{}).scrollTop||0;bar.innerHTML='<div class="top"><b>Timeline</b><span>Drag a bar to set when it appears. Drag the audio to pick the part of the sound.</span></div><div class="grid"><div class="ruler">'+ticks+'</div><div class="rows">'+rows+aud+'</div><div class="head" id="tlhead"></div></div>';
     bar.classList.add('on');if(!was)relayout(true);
     drawWave();sig=signature();const rr=bar.querySelector('.rows');if(rr)rr.scrollTop=sc;
   }
