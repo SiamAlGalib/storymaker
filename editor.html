@@ -91,8 +91,8 @@ setTimeout(function(){document.documentElement.classList.remove('xwait')},1500);
 </script>
 <style>/*NOSHADE*/#sheet .back{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}</style>
 <!--FAV-->
-<link rel="icon" type="image/x-icon" href="favicon.ico?v=3" sizes="any">
-<link rel="shortcut icon" href="favicon.ico?v=3">
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=8" sizes="any">
+<link rel="shortcut icon" href="favicon.ico?v=8">
 <!--/FAV-->
 <style id="svg-logo-all">
 html body header a .logo-svg,html body nav a .logo-svg{height:44px;width:auto;display:block;color:#000}
@@ -2522,7 +2522,7 @@ html #rail button.on{color:#111}
 html #rail button.on b{background:#e9e9ed}
 html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
 #rlogo{flex:none;display:grid;place-items:center;margin:0 auto 8px}
-#rlogo img{width:40px;height:40px;border-radius:10px;object-fit:contain}
+#rlogo img{width:76px;height:auto;border-radius:0;object-fit:contain}
 @media (min-width:900px){
   html #rail{top:0;bottom:0;left:0 !important;right:auto !important;width:88px;max-height:none;align-items:center;border-width:0 1px 0 0;border-radius:0;z-index:45}
   html #top{left:88px}
@@ -2536,7 +2536,7 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
 <script id="side-toolbar-js">
 (function(){
   const rail=document.getElementById('rail');
-  rail.insertAdjacentHTML('afterbegin','<a id="rlogo" href="index.html"><img src="./favicon.png" alt="Storyora"></a>');
+  rail.insertAdjacentHTML('afterbegin','<a id="rlogo" href="index.html"><img src="./logo.svg?v=5" alt="Storyora"></a>');
   rail.querySelectorAll('button').forEach(b=>{
     if(b.textContent.includes('Card video'))b.querySelector('b').innerHTML='<svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3"/></svg>';
   });
