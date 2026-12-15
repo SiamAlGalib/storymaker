@@ -1751,5 +1751,48 @@ html body #tfilter .fchip.on small{
   setInterval(p,300);window.addEventListener('load',p);p();
 })();
 </script>
+<script id="footer-tpl-links">
+(function(){
+  var MAP={
+    'happy new year 2027':'happy-new-year-2027.json',
+    'happy birthday':'happy-birthday.json',
+    'eid mubarak':'eid-mubarak.json',
+    'our wedding':'wedding.json',
+    'graduation':'graduation.json',
+    'travel more':'travel-more-2.json',
+    'i love you':'i-love-you.json',
+    'best friends forever':'best-friends-forever.json',
+    'good memories':'good-memories.json',
+    'little angel':'little-angel.json',
+    'hello winter':'hello-winter.json',
+    'fashion':'fashion.json',
+    'good vibes':'good-vibes.json',
+    'nature':'nature.json'
+  };
+  function norm(t){return (t||'').replace(/\s+/g,' ').trim().toLowerCase()}
+  function tplLink(a){
+    if(!a||!a.closest)return null;
+    var col=a.closest('.fc-col'); if(!col)return null;
+    var h=col.querySelector('h4'); if(!h||norm(h.textContent)!=='templates')return null;
+    var file=MAP[norm(a.textContent)];
+    return file?'editor.html?t='+encodeURIComponent(file):null;
+  }
+  function setHrefs(){
+    document.querySelectorAll('footer .fc-col a').forEach(function(a){
+      var u=tplLink(a); if(u){a.setAttribute('href',u);a.removeAttribute('data-t')}
+    });
+  }
+  /* run before any older click handler so it cannot scroll instead */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('footer .fc-col a'); if(!a)return;
+    var u=tplLink(a); if(!u)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    location.href=u;
+  },true);
+  setHrefs();
+  window.addEventListener('load',setHrefs);
+  var n=0,t=setInterval(function(){setHrefs();if(++n>20)clearInterval(t)},500);
+})();
+</script>
 </body>
 </html>
