@@ -99,7 +99,7 @@ html body footer a .logo-svg{height:44px;width:auto;display:block;color:#fff}
 html body header a:has(.logo-svg),html body footer a:has(.logo-svg){display:inline-flex !important;align-items:center;gap:0 !important}
 @media (max-width:640px){html body header a .logo-svg{height:34px}}
 </style>
-</head>
+<script src="soft-emoji.js?v=1"></script></head>
 <body>
 <div id="top">
   <a class="ib" href="index.html" aria-label="Back to site">&#10005;</a>
@@ -109,10 +109,12 @@ html body header a:has(.logo-svg),html body footer a:has(.logo-svg){display:inli
 <div id="stage"><canvas id="cv" width="1080" height="1920"></canvas></div>
 <div id="rail">
   <button onclick="addText()"><b>Aa</b><span>Text</span></button>
-  <button onclick="$('many').click()"><b>&#128444;</b><span>Photos</span></button>
+  <button onclick="openMedia()"><b>&#128444;</b><span>Photos</span></button>
   <button onclick="openLayout()"><b>&#9638;</b><span>Layout</span></button>
   <button onclick="openStickers()"><b>&#9786;</b><span>Stickers</span></button>
   <button onclick="openBg()"><b>&#9680;</b><span>Background</span></button>
+  <button onclick="openLayers()"><b>&#9776;</b><span>Layers</span></button>
+  <button onclick="document.getElementById('tlbtn').click()"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg></b><span>Timeline</span></button>
   <button onclick="$('bgf').click()"><b>&#127748;</b><span>BG Photo</span></button>
   <button onclick="document.getElementById('song').click()"><b>&#128266;</b><span>Sound</span></button>
   <button onclick="openMine()"><b>&#128193;</b><span>Saved</span></button>
@@ -2756,5 +2758,5 @@ window.addEventListener('load',function(){
   Promise.resolve(start()).then(()=>{ready=true});
 })();
 </script>
-</body>
+<script src="more-emoji.js?v=1"></script><style id="polish2">html body #panel{padding:16px !important;border-radius:20px !important;border:1px solid rgba(255,255,255,.1) !important;box-shadow:0 18px 50px rgba(0,0,0,.35) !important}html body #panel .tb{display:flex !important;flex-wrap:wrap !important;gap:8px !important}html body #panel .tb>button:not(.wide):not(.red){border-radius:12px !important;background:#262830 !important;border:1px solid rgba(255,255,255,.1) !important}html body #panel .tb>button.red{order:99 !important;flex:0 0 100% !important;width:100% !important;height:auto !important;min-height:40px !important;padding:10px 14px !important;margin-top:6px !important;border-radius:12px !important;background:transparent !important;border:1px solid rgba(244,63,94,.45) !important;color:#fda4af !important;font-size:0 !important;line-height:0 !important}html body #panel .tb>button.red>*{display:none !important}html body #panel .tb>button.red::after{content:"\2715  Remove";font-size:13px !important;font-weight:700;line-height:1.2;letter-spacing:.2px}html body #panel .tb>button.red:hover{background:rgba(244,63,94,.14) !important}html body #panel label{color:#9ca3af !important;font-size:12px !important}html body #panel select{border-radius:10px !important}html body #panel input[type=range]{-webkit-appearance:none;appearance:none;height:4px !important;border-radius:999px;background:#3a3c45 !important;outline:none}html body #panel input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 4px rgba(0,0,0,.5)}html body #panel input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:0}html body #panel button.wide[onclick="underPhotos()"],html body #panel button.wide[onclick="toFront()"]{display:inline-block !important;vertical-align:top;width:calc(50% - 4px) !important;margin:10px 0 0 !important;padding:9px 8px !important;font-size:12px !important;border-radius:12px !important}html body #panel button.wide[onclick="underPhotos()"]{margin-right:8px !important}</style><link rel="stylesheet" href="dark-editor.css?v=15"><link rel="stylesheet" href="dark-editor.css?v=2"><script src="layers-tool.js?v=11"></script></body>
 </html>
