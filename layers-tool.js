@@ -140,3 +140,18 @@
     setPhoto(l,u.file);sel=l.id;draw();ui();toast('Photo placed');
   },true);
 })();
+/* mediaStrip */
+(function(){
+  var s=document.createElement('style');
+  s.textContent='@media(max-width:899px){'+
+  '#mediaPanel{top:auto!important;bottom:0!important;left:0!important;right:0!important;height:170px!important;box-shadow:0 -6px 20px rgba(0,0,0,.45)}'+
+  '#mediaPanel .mcard{padding:8px 12px!important}'+
+  '#mediaPanel .mgrid{display:flex!important;overflow-x:auto!important;overflow-y:hidden!important;gap:8px!important}'+
+  '#mediaPanel .mit{flex:0 0 84px!important}'+
+  '#mediaPanel .mth{height:68px!important}'+
+  '#mediaPanel .mempty{flex:1!important;padding:12px 0!important}'+
+  '#mediaPanel .mbar{padding-top:6px!important}'+
+  '#mediaPanel .mbar button{padding:8px!important}'+
+  '}';
+  document.head.appendChild(s);
+})();
