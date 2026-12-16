@@ -1802,7 +1802,7 @@ document.addEventListener('mousemove',e=>{
   const seen=new WeakSet();
   const io=new IntersectionObserver(list=>list.forEach(e=>{
     const v=e.target;
-    if(e.isIntersecting){
+    if(e.isIntersecting && !matchMedia('(max-width:768px)').matches){
       if(!v.getAttribute('src')) v.src=v.dataset.src;
       v.muted=true; v.play().catch(()=>{});
     } else v.pause();
