@@ -99,7 +99,7 @@ html body footer a .logo-svg{height:44px;width:auto;display:block;color:#fff}
 html body header a:has(.logo-svg),html body footer a:has(.logo-svg){display:inline-flex !important;align-items:center;gap:0 !important}
 @media (max-width:640px){html body header a .logo-svg{height:34px}}
 </style>
-<script src="soft-emoji.js?v=1"></script><style id="tl-nofloat">@media(min-width:900px){#tlbtn{display:none !important}}</style></head>
+<script src="soft-emoji.js?v=1"></script><style id="tl-nofloat">@media(min-width:900px){#tlbtn{display:none !important}}</style><style id="dk-top">@media(min-width:900px){html body #dk-hist{top:8px;left:104px;z-index:200}html body #dk-hist button{border:2px solid #111;color:#111;background:#fff;font-size:24px;font-weight:700}html body #dk-hist button:disabled{border-color:#9ca3af;color:#6b7280;background:#f3f4f6}}</style></head>
 <body>
 <div id="top">
   <a class="ib" href="index.html" aria-label="Back to site">&#10005;</a>
@@ -2930,6 +2930,42 @@ if(typeof window.openLayers!=='function'){
       el.classList.add(max<45?'tlb':'tlc');
     });
   },200);
+})();
+</script>
+<script id="dl-len-js">
+(()=>{
+  let pass=false;
+  addEventListener('click',e=>{
+    const btn=e.target.closest('button,a');
+    if(pass||!btn||btn.textContent.trim()!=='Download'||btn.closest('#panel,#dl-ask')) return;
+    if(typeof mode!=='undefined' && mode!=='video') return;
+    e.preventDefault();e.stopImmediatePropagation();
+    const box=document.createElement('div');box.id='dl-ask';
+    box.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center';
+    const b='padding:12px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;color:#111;font-size:15px;cursor:pointer';
+    box.innerHTML='<div style="background:#fff;color:#111;border-radius:20px;padding:22px;width:290px;box-shadow:0 20px 50px rgba(0,0,0,.3)">'
+      +'<h3 style="margin:0 0 14px;font-size:17px">How long should the video be?</h3>'
+      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
+      +[6,8,10,15].map(n=>'<button type="button" data-n="'+n+'" style="'+b+(n===dur?';background:#c5f53c;border-color:#c5f53c;font-weight:700':'')+'">'+n+' seconds</button>').join('')
+      +'</div><div style="display:flex;gap:8px;margin-top:10px"><input id="dl-custom" type="number" min="3" max="60" placeholder="Custom (3-60 sec)" style="flex:1;min-width:0;padding:12px;border:1px solid #d1d5db;border-radius:12px;font-size:15px;color:#111;background:#fff"><button type="button" data-n="0" data-go style="'+b+';background:#c5f53c;border-color:#c5f53c;font-weight:700">OK</button></div><button type="button" data-n="0" style="'+b+';width:100%;margin-top:10px">Cancel</button></div>';
+    box.onclick=ev=>{
+      const c=ev.target.closest('[data-n]');
+      if(c&&c.hasAttribute('data-go')){
+        const i=box.querySelector('#dl-custom'),v=Math.round(Number(i.value));
+        if(!(v>=3&&v<=60)){i.style.borderColor='#ef4444';i.focus();return}
+        c.dataset.n=v;
+      }
+      if(!c && ev.target!==box) return;
+      const n=c?Number(c.dataset.n):0;
+      box.remove();
+      if(!n) return;
+      if(n!==dur) setDur(n);
+      pass=true;
+      try{btn.click()}finally{pass=false}
+    };
+    document.body.appendChild(box);
+    box.querySelector('#dl-custom').onkeydown=ev=>{if(ev.key==='Enter')box.querySelector('[data-go]').click()};
+  },true);
 })();
 </script>
 </body>
