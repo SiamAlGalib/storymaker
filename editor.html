@@ -2968,5 +2968,54 @@ if(typeof window.openLayers!=='function'){
   },true);
 })();
 </script>
+<script id="sec-timer-js">
+(()=>{
+  let rec=0,play=0;
+  const start=MediaRecorder.prototype.start;
+  MediaRecorder.prototype.start=function(...a){
+    const out=start.apply(this,a);
+    rec=performance.now();
+    this.addEventListener('stop',()=>rec=0,{once:true});
+    return out;
+  };
+  const tag=document.createElement('div');tag.id='sec-timer';
+  tag.style.cssText='position:fixed;z-index:20;pointer-events:none;padding:5px 11px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font:700 13px system-ui,sans-serif;white-space:nowrap';
+  document.body.appendChild(tag);
+  setInterval(()=>{
+    const cv=document.getElementById('cv'),r=cv&&cv.getBoundingClientRect();
+    if(!r||!r.height||typeof dur==='undefined'||(typeof mode!=='undefined'&&mode!=='video')){tag.style.display='none';return}
+    const now=performance.now();
+    const playing=[...document.querySelectorAll('button')].some(b=>b.offsetParent!==null&&/^\W*stop$/i.test(b.textContent.trim()));
+    if(!playing) play=0; else if(!play) play=now;
+    if(rec){
+      const t=Math.min(dur,Math.floor((now-rec)/1000));
+      tag.textContent=t+'s';
+    }else{
+      const t=play?Math.floor((now-play)/1000)%(dur+1):0;
+      tag.textContent=t+'s';
+    }
+    tag.style.display='block';
+    tag.style.left=(r.left+10)+'px';
+    tag.style.top=(r.bottom-38)+'px';
+  },100);
+})();
+</script>
+<script id="no-stopwatch-js">
+(()=>{
+  function hide(){
+    document.querySelectorAll('button').forEach(b=>{
+      if(/^\d+s$/.test(b.textContent.trim()) && !b.closest('#panel,#dl-ask,.tlbar') && b.style.display!=='none')
+        b.style.setProperty('display','none','important');
+    });
+  }
+  new MutationObserver(hide).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['style','class']});
+  hide();
+})();
+</script>
+<style id="panel-side">
+@media(min-width:900px){
+ html:root body #panel#panel{position:fixed !important;left:96px !important;right:auto !important;top:72px !important;bottom:auto !important;margin:0 !important;transform:none !important;translate:none !important;width:340px !important;max-width:340px !important;max-height:calc(100vh - 84px) !important;overflow:auto !important}
+}
+</style>
 </body>
 </html>
