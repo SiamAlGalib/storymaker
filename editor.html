@@ -3067,5 +3067,22 @@ if(typeof window.openLayers!=='function'){
   paint();
 })();
 </script>
+<script id="no-mode-menu-js">
+(()=>{
+  function hide(){
+    document.querySelectorAll('button,select,summary,a').forEach(el=>{
+      if(el.style.visibility==='hidden' || el.closest('#panel,#dl-ask,.tlbar')) return;
+      const t=(el.tagName==='SELECT'?(el.options[el.selectedIndex]||{}).text||'':el.textContent).trim();
+      if(!/^video\s*[\u25BE\u25BC\u2304]?$/i.test(t)) return;
+      const r=el.getBoundingClientRect();
+      if(!r.height || r.top>70) return;
+      el.style.setProperty('visibility','hidden','important');
+      el.style.setProperty('pointer-events','none','important');
+    });
+  }
+  new MutationObserver(hide).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});
+  hide();
+})();
+</script>
 </body>
 </html>
