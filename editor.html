@@ -99,7 +99,7 @@ html body footer a .logo-svg{height:44px;width:auto;display:block;color:#fff}
 html body header a:has(.logo-svg),html body footer a:has(.logo-svg){display:inline-flex !important;align-items:center;gap:0 !important}
 @media (max-width:640px){html body header a .logo-svg{height:34px}}
 </style>
-<script src="soft-emoji.js?v=1"></script></head>
+<script src="soft-emoji.js?v=1"></script><style id="tl-nofloat">@media(min-width:900px){#tlbtn{display:none !important}}</style><style id="tl-white">.tlw,.tlw *{color:#111 !important}</style></head>
 <body>
 <div id="top">
   <a class="ib" href="index.html" aria-label="Back to site">&#10005;</a>
@@ -2758,5 +2758,103 @@ window.addEventListener('load',function(){
   Promise.resolve(start()).then(()=>{ready=true});
 })();
 </script>
-<script src="more-emoji.js?v=1"></script><style id="polish2">html body #panel{padding:16px !important;border-radius:20px !important;border:1px solid rgba(255,255,255,.1) !important;box-shadow:0 18px 50px rgba(0,0,0,.35) !important}html body #panel .tb{display:flex !important;flex-wrap:wrap !important;gap:8px !important}html body #panel .tb>button:not(.wide):not(.red){border-radius:12px !important;background:#262830 !important;border:1px solid rgba(255,255,255,.1) !important}html body #panel .tb>button.red{order:99 !important;flex:0 0 100% !important;width:100% !important;height:auto !important;min-height:40px !important;padding:10px 14px !important;margin-top:6px !important;border-radius:12px !important;background:transparent !important;border:1px solid rgba(244,63,94,.45) !important;color:#fda4af !important;font-size:0 !important;line-height:0 !important}html body #panel .tb>button.red>*{display:none !important}html body #panel .tb>button.red::after{content:"\2715  Remove";font-size:13px !important;font-weight:700;line-height:1.2;letter-spacing:.2px}html body #panel .tb>button.red:hover{background:rgba(244,63,94,.14) !important}html body #panel label{color:#9ca3af !important;font-size:12px !important}html body #panel select{border-radius:10px !important}html body #panel input[type=range]{-webkit-appearance:none;appearance:none;height:4px !important;border-radius:999px;background:#3a3c45 !important;outline:none}html body #panel input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 4px rgba(0,0,0,.5)}html body #panel input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:0}html body #panel button.wide[onclick="underPhotos()"],html body #panel button.wide[onclick="toFront()"]{display:inline-block !important;vertical-align:top;width:calc(50% - 4px) !important;margin:10px 0 0 !important;padding:9px 8px !important;font-size:12px !important;border-radius:12px !important}html body #panel button.wide[onclick="underPhotos()"]{margin-right:8px !important}</style><link rel="stylesheet" href="dark-editor.css?v=15"><link rel="stylesheet" href="dark-editor.css?v=2"><script src="layers-tool.js?v=12"></script></body>
+<script src="more-emoji.js?v=1"></script><style id="polish2">html body #panel{padding:16px !important;border-radius:20px !important;border:1px solid rgba(255,255,255,.1) !important;box-shadow:0 18px 50px rgba(0,0,0,.35) !important}html body #panel .tb{display:flex !important;flex-wrap:wrap !important;gap:8px !important}html body #panel .tb>button:not(.wide):not(.red){border-radius:12px !important;background:#262830 !important;border:1px solid rgba(255,255,255,.1) !important}html body #panel .tb>button.red{order:99 !important;flex:0 0 100% !important;width:100% !important;height:auto !important;min-height:40px !important;padding:10px 14px !important;margin-top:6px !important;border-radius:12px !important;background:transparent !important;border:1px solid rgba(244,63,94,.45) !important;color:#fda4af !important;font-size:0 !important;line-height:0 !important}html body #panel .tb>button.red>*{display:none !important}html body #panel .tb>button.red::after{content:"\2715  Remove";font-size:13px !important;font-weight:700;line-height:1.2;letter-spacing:.2px}html body #panel .tb>button.red:hover{background:rgba(244,63,94,.14) !important}html body #panel label{color:#9ca3af !important;font-size:12px !important}html body #panel select{border-radius:10px !important}html body #panel input[type=range]{-webkit-appearance:none;appearance:none;height:4px !important;border-radius:999px;background:#3a3c45 !important;outline:none}html body #panel input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 4px rgba(0,0,0,.5)}html body #panel input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:0}html body #panel button.wide[onclick="underPhotos()"],html body #panel button.wide[onclick="toFront()"]{display:inline-block !important;vertical-align:top;width:calc(50% - 4px) !important;margin:10px 0 0 !important;padding:9px 8px !important;font-size:12px !important;border-radius:12px !important}html body #panel button.wide[onclick="underPhotos()"]{margin-right:8px !important}</style><link rel="stylesheet" href="dark-editor.css?v=15"><link rel="stylesheet" href="dark-editor.css?v=2"><script src="layers-tool.js?v=12"></script><style id="tl-fit-css">
+html.tlfit #stage{overflow:hidden !important}
+html.tlfit #stage>*{min-height:0}
+html.tlfit #cv{width:auto !important;height:auto !important;max-width:100% !important;max-height:100% !important}
+</style>
+<script id="tl-fit-js">
+(()=>{
+  let last=0;
+  function fit(){
+    const st=document.getElementById('stage'), rows=document.querySelector('.rows');
+    let bar=rows;
+    while(bar && !bar.querySelector(':scope > .top')) bar=bar.parentElement;
+    let gap=0;
+    if(innerWidth>=900 && bar){
+      const r=bar.getBoundingClientRect();
+      if(r.height>0 && r.top<innerHeight && getComputedStyle(bar).visibility!=='hidden'){
+        let top=r.top;
+        document.querySelectorAll('button').forEach(b=>{
+          const q=b.getBoundingClientRect();
+          if(/hide timeline/i.test(b.textContent) && q.height && q.top<top && q.top>innerHeight/3) top=q.top;
+        });
+        gap=Math.round(innerHeight-top+6);
+      }
+    }
+    if(gap===last) return;
+    last=gap;
+    document.documentElement.classList.toggle('tlfit',gap>0);
+    if(gap) st.style.setProperty('bottom',gap+'px','important');
+    else st.style.removeProperty('bottom');
+    dispatchEvent(new Event('resize'));
+  }
+  setInterval(fit,250);
+})();
+</script>
+<script id="tl-blue-js">
+(()=>{
+  let widened=false;
+  function run(){
+    if(innerWidth<900) return;
+    let bar=document.querySelector('.rows');
+    while(bar && !bar.querySelector(':scope > .top')) bar=bar.parentElement;
+    if(!bar) return;
+    bar.style.setProperty('left','88px','important');
+    bar.style.setProperty('right','0','important');
+    bar.style.setProperty('width','auto','important');
+    document.querySelectorAll('button').forEach(b=>{
+      if(/^\W*(hide|show) timeline/i.test(b.textContent.trim())) b.style.setProperty('display','none','important');
+    });
+    [bar,...bar.querySelectorAll('*')].forEach(el=>{
+      const m=getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+      if(!m || m[3]==='0') return;
+      const [r,g,b]=m.map(Number), max=Math.max(r,g,b), min=Math.min(r,g,b);
+      if(max-min>60 || max>130) return;
+      el.style.setProperty('background-color',max<45?'#000000':'#ffffff','important'); if(max>=45) el.classList.add('tlw'); bar.style.colorScheme='dark';
+    });
+    if(!widened && bar.offsetHeight){widened=true;dispatchEvent(new Event('resize'));}
+  }
+  setInterval(run,200);
+})();
+</script>
+<script id="tl-scroll-js">
+setInterval(()=>{
+  const r=document.querySelector('.rows');
+  if(innerWidth<900 || !r || !r.offsetHeight) return;
+  const h=Math.max(70,Math.floor(innerHeight-r.getBoundingClientRect().top-6))+'px';
+  const set=(k,v)=>r.style.setProperty(k,v,'important');
+  set('box-sizing','border-box');
+  set('max-height',h);
+  set('overflow-y','auto');
+  set('padding-bottom','40px');
+},200);
+</script>
+<style id="tl-x-css">
+html.tlclosed .tlbar{display:none !important}
+.tl-x{margin-left:12px;flex:none;padding:4px 12px;border:1px solid #555;border-radius:999px;background:#222;color:#fff;font-size:12px;cursor:pointer}
+</style>
+<script id="tl-x-js">
+(()=>{
+  const root=document.documentElement;
+  setInterval(()=>{
+    let bar=document.querySelector('.rows');
+    while(bar && !bar.querySelector(':scope > .top')) bar=bar.parentElement;
+    if(!bar) return;
+    bar.classList.add('tlbar');
+    const top=bar.querySelector(':scope > .top');
+    if(top.querySelector('.tl-x')) return;
+    const b=document.createElement('button');
+    b.type='button';b.className='tl-x';b.textContent='\u2715 Close';
+    b.onclick=e=>{e.stopPropagation();root.classList.add('tlclosed')};
+    top.appendChild(b);
+  },200);
+  addEventListener('click',e=>{
+    if(!root.classList.contains('tlclosed') || !e.target.closest('button[onclick*="tlbtn"]')) return;
+    root.classList.remove('tlclosed');
+    e.preventDefault();e.stopImmediatePropagation();
+  },true);
+})();
+</script>
+</body>
 </html>
