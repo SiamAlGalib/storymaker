@@ -1517,7 +1517,7 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
   items.forEach(function(it,i){
     h+='<a class="tg-card" style="background:'+it[2]+'" href="editor.html?t='+it[1]+'.json">';
     h+='<span class="tg-emoji">'+it[3]+'</span>';
-    h+='<video muted loop autoplay playsinline preload="metadata" src="templates/'+it[1]+'.mp4" onerror="this.remove()"></video>';
+    h+='<video muted loop playsinline preload="none" poster="templates/thumbs/'+it[1]+'.webp" data-src="templates/previews/'+it[1]+'.mp4" onerror="this.remove()"></video>';
     h+='<span class="tg-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>';
     h+='<span class="tg-info"><b>'+it[0]+'</b><i>Use template &rarr;</i></span></a>';
   });
@@ -1819,6 +1819,23 @@ document.addEventListener('mousemove',e=>{
   const r=a.getBoundingClientRect(), x=r.right-n(c.right)-e.clientX, y=r.bottom-n(c.bottom)-e.clientY;
   a.classList.toggle('use-on',x>=0&&x<=w&&y>=0&&y<=h);
 });
+</script>
+<script>
+(()=>{
+  const seen=new WeakSet();
+  const io=new IntersectionObserver(list=>list.forEach(e=>{
+    const v=e.target;
+    if(e.isIntersecting){
+      if(!v.getAttribute('src')) v.src=v.dataset.src;
+      v.muted=true; v.play().catch(()=>{});
+    } else v.pause();
+  }),{threshold:0.25});
+  const scan=()=>document.querySelectorAll('video[data-src]').forEach(v=>{
+    if(!seen.has(v)){seen.add(v);io.observe(v);}
+  });
+  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+  scan();
+})();
 </script>
 </body>
 </html>
