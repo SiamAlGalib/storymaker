@@ -139,7 +139,7 @@ main > section:first-child{display:grid !important}
   background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 55%,transparent 100%)}
 .tname{color:#fff;font-weight:700;font-size:19px;line-height:1.15;letter-spacing:-.01em;text-shadow:0 1px 6px rgba(0,0,0,.35)}
 .tuse{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;height:38px;border-radius:10px;
-  background:#fff;color:#0f172a;font-size:13px;font-weight:600;transition:background .2s,color .2s}
+  background:#fff;color:#0f172a;font-size:13px;font-weight:600;transition:none !important}
 .tcard:hover .tuse{background:#4f46e5;color:#fff}
 @media (max-width:640px){.temoji{width:84px;height:84px;font-size:44px;margin-top:-44px}.tname{font-size:15px}.tuse{height:34px;font-size:12px;margin-top:8px}.tfoot{padding:56px 10px 10px}}
 </style>
@@ -182,7 +182,7 @@ main h1 .text-indigo-600{color:#6366f1 !important}
 
 /* also trending: soft glass chips */
 #trList button{border-radius:14px !important;background:rgba(255,255,255,.06) !important;border:1px solid rgba(255,255,255,.08) !important;transition:background .2s,transform .2s}
-#trList button:hover{background:rgba(255,255,255,.12) !important;transform:translateY(-1px)}
+#trList button:hover{background:rgba(255,255,255,.3) !important;-webkit-backdrop-filter:blur(8px) !important;backdrop-filter:blur(8px) !important;transform:translateY(-1px)}
 #trList button > span:first-child{border-radius:8px !important}
 </style>
 <style id="head-soft">
@@ -203,7 +203,7 @@ main h1 .text-indigo-600{color:#6366f1 !important}
 </style>
 <style id="nofacts-fix">#hero{padding-bottom:24px !important}</style>
 <style id="idea-css">
-.idtab{color:#64748b;transition:background .2s,color .2s}
+.idtab{color:#64748b;transition:none !important}
 .idtab.on{background:#fff;color:#1e293b;box-shadow:0 1px 3px rgba(15,23,42,.12)}
 </style>
 <style id="mobile-v2">
@@ -742,7 +742,7 @@ html body #templates a[href^="editor.html"]::after{content:"Use template \2192";
   display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;
   font-size:12px;font-weight:600;line-height:1;color:#fff;background:rgba(255,255,255,.14);
   border:1.5px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  transition:background .2s,color .2s}
+  transition:none !important}
 html body #templates a[href^="editor.html"]:hover::after{background:#fff;color:#0f172a}
 
 @media (max-width:640px){
@@ -1804,6 +1804,23 @@ html body #tfilter .fchip.on small{
   window.addEventListener('load',boost);
   var n=0,t=setInterval(function(){boost();if(++n>24)clearInterval(t)},500);
 })();
+</script>
+<style id="use-hover">
+html body #templates a[href^="editor.html"]::after, html body .tuse{background:rgba(255,255,255,.3) !important;-webkit-backdrop-filter:blur(8px) !important;backdrop-filter:blur(8px) !important;color:#fff !important;border:1px solid rgba(255,255,255,.55) !important;transition:none !important}
+html body #templates a[href^="editor.html"].use-on::after, html body .tuse:hover{background:#fff !important;color:#111 !important;border-color:#fff !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html body #templates .tg-info i{display:none !important}
+</style>
+<script id="use-hover-js">
+document.addEventListener('mousemove',e=>{
+  const a=e.target.closest('#templates a[href^="editor.html"]');
+  document.querySelectorAll('a.use-on').forEach(x=>{if(x!==a)x.classList.remove('use-on')});
+  if(!a) return;
+  const c=getComputedStyle(a,'::after'), n=v=>parseFloat(v)||0, border=c.boxSizing==='border-box';
+  const w=n(c.width)+(border?0:n(c.paddingLeft)+n(c.paddingRight)+2);
+  const h=n(c.height)+(border?0:n(c.paddingTop)+n(c.paddingBottom)+2);
+  const r=a.getBoundingClientRect(), x=r.right-n(c.right)-e.clientX, y=r.bottom-n(c.bottom)-e.clientY;
+  a.classList.toggle('use-on',x>=0&&x<=w&&y>=0&&y<=h);
+});
 </script>
 </body>
 </html>
