@@ -1799,17 +1799,33 @@ document.addEventListener('mousemove',e=>{
 </script>
 <script>
 (()=>{
-  const seen=new WeakSet();
-  const io=new IntersectionObserver(list=>list.forEach(e=>{
-    const v=e.target;
-    if(e.isIntersecting && !matchMedia('(max-width:768px)').matches){
-      if(!v.getAttribute('src')) v.src=v.dataset.src;
-      v.muted=true; v.play().catch(()=>{});
-    } else v.pause();
-  }),{threshold:0.25});
+  const seen=new WeakSet(), vis=new Set();
+  const phone=matchMedia('(max-width:768px)');
+  let scrolling=false, timer;
+  const dist=v=>{const r=v.getBoundingClientRect();return Math.hypot(r.left+r.width/2-innerWidth/2, r.top+r.height/2-innerHeight/2);};
+  function update(){
+    let best=null;
+    if(phone.matches && !scrolling) best=[...vis].sort((a,b)=>dist(a)-dist(b))[0];
+    document.querySelectorAll('video[data-src]').forEach(v=>{
+      const on=vis.has(v) && (!phone.matches || v===best);
+      if(on){
+        if(!v.getAttribute('src')) v.src=v.dataset.src;
+        v.muted=true; if(v.paused) v.play().catch(()=>{});
+      } else if(!v.paused) v.pause();
+    });
+  }
+  const io=new IntersectionObserver(list=>{
+    list.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));
+    update();
+  },{threshold:0.5});
   const scan=()=>document.querySelectorAll('video[data-src]').forEach(v=>{
     if(!seen.has(v)){seen.add(v);io.observe(v);}
   });
+  addEventListener('scroll',()=>{
+    if(!scrolling){scrolling=true; if(phone.matches) update();}
+    clearTimeout(timer);
+    timer=setTimeout(()=>{scrolling=false;update();},200);
+  },{passive:true});
   new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
   scan();
 })();
