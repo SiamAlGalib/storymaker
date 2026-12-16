@@ -2856,5 +2856,32 @@ html.tlclosed .tlbar{display:none !important}
   },true);
 })();
 </script>
-<script src="fluent-emoji.js?v=1"></script></body>
+<script src="fluent-emoji.js?v=1"></script><script id="layers-fix-js">
+if(typeof window.openLayers!=='function'){
+  window.openLayers=function(){
+    const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+    const b='padding:6px 10px;border:0;border-radius:8px;background:#2a2b33;color:#fff;cursor:pointer';
+    let photo=0;
+    const rows=st.layers.map(l=>{
+      const name=l.type==='photo'?'Photo '+(++photo):l.type==='text'?esc(String(l.text||'Text').slice(0,18)):'Sticker '+esc(l.emoji||'');
+      if(l.hidden) return '';
+      return '<div style="display:flex;gap:6px;margin-bottom:6px">'
+        +'<button style="'+b+';flex:1;text-align:left'+(l.id===sel?';background:#3d5a99':'')+'" onclick="layerAct('+l.id+',0)">'+name+'</button>'
+        +'<button title="Bring forward" style="'+b+'" onclick="layerAct('+l.id+',1)">&#8593;</button>'
+        +'<button title="Send back" style="'+b+'" onclick="layerAct('+l.id+',-1)">&#8595;</button>'
+        +'<button title="Delete" style="'+b+'" onclick="layerAct('+l.id+',9)">&#10005;</button></div>';
+    }).reverse().join('');
+    openSheet('<h3>Layers</h3>'+(rows||'<p class="muted">No layers yet.</p>'));
+  };
+  window.layerAct=function(id,a){
+    const i=st.layers.findIndex(l=>l.id===id);
+    if(i<0) return;
+    if(a===9){st.layers.splice(i,1);if(sel===id)sel=null}
+    else if(a===0) sel=id;
+    else{const j=i+a;if(j>=0&&j<st.layers.length)[st.layers[i],st.layers[j]]=[st.layers[j],st.layers[i]]}
+    draw();ui();openLayers();
+  };
+}
+</script>
+</body>
 </html>
