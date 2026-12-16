@@ -1333,21 +1333,17 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
 (async function(){
   const grid=document.getElementById('grid'); if(!grid) return;
   const base=f=>f.replace(/\.json$/,'');
-  async function preview(w,img,f){
-    for(const ext of ['mp4','webm']){
-      const u='templates/'+encodeURIComponent(base(f))+'.'+ext;
-      const ok=await fetch(u,{method:'HEAD'}).then(r=>r.ok).catch(()=>false);
-      if(!ok)continue;
-      const v=document.createElement('video');
-      v.src=u;v.poster=img.src;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');
-      v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
-      img.after(v);v.play().catch(()=>{});return;
-    }
+  function preview(w,img,f){
+    const v=document.createElement('video');
+    v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';v.setAttribute('playsinline','');
+    v.poster=img.src;v.dataset.src='templates/previews/'+encodeURIComponent(base(f))+'.mp4';
+    v.onerror=()=>v.remove();
+    v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
+    img.after(v);
   }
   const SPOTS={"happy-birthday.json":"Happy Birthday","happy-new-year-2027.json":"Happy New Year 2027","good-vibes.json":"Good Vibes","i-love-you.json":"I Love You","wedding.json": "Our Wedding", "hello-winter.json": "Hello Winter", "little-angel.json": "Little Angel", "past-memories-2.json": "Travel More", "travel-more-2.json": "My Journey", "best-friends-forever.json": "Best Friends Forever", "eid-mubarak.json": "Eid Mubarak", "fashion.json": "Fashion", "good-memories.json": "Good Memories", "graduation.json": "Graduation", "nature.json": "Nature"};
   const get=f=>fetch('templates/'+encodeURIComponent(f),{}).then(r=>r.json());
-  const list=await get('index.json').catch(()=>[]);
-  const items=(await Promise.all(list.map(async f=>[f,await get(f).catch(()=>null)]))).filter(x=>x[1]);
+  const items=Object.entries(await get('meta.json').catch(()=>({})));
   for(let i=0;i<50&&grid.querySelectorAll('.tcard').length<6;i++) await new Promise(r=>setTimeout(r,100));
   const cards=[...grid.querySelectorAll('.tcard')];
   const find=k=>k[0]==='#'?cards[+k.slice(1)-1]:cards.find(c=>c.querySelector('.tname')?.textContent.trim()===k);
@@ -1391,7 +1387,7 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
     if(!isNY()||box.querySelector('video'))return;
     const v=document.createElement('video');
     v.muted=v.loop=v.autoplay=v.playsInline=true;
-    v.src='templates/happy-new-year-2027.mp4';
+    v.src='templates/previews/happy-new-year-2027.mp4';
     v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:5';
     box.appendChild(v);
     v.play().catch(()=>{});
@@ -1414,7 +1410,7 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
     if(!icon||icon.querySelector('video'))return;
     const v=document.createElement('video');
     v.muted=v.loop=v.autoplay=v.playsInline=true;
-    v.src='templates/wedding.mp4';
+    v.src='templates/previews/wedding.mp4';
     v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
     icon.style.position='relative';
     icon.style.overflow='hidden';
@@ -1441,7 +1437,7 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
     if(!icon||icon.querySelector('video'))return;
     const v=document.createElement('video');
     v.muted=v.loop=v.autoplay=v.playsInline=true;
-    v.src='templates/happy-birthday.mp4';
+    v.src='templates/previews/happy-birthday.mp4';
     v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
     icon.style.position='relative';
     icon.style.overflow='hidden';
@@ -1468,7 +1464,7 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
     if(!icon||icon.querySelector('video'))return;
     const v=document.createElement('video');
     v.muted=v.loop=v.autoplay=v.playsInline=true;
-    v.src='templates/travel-more-2.mp4';
+    v.src='templates/previews/travel-more-2.mp4';
     v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
     icon.style.position='relative';
     icon.style.overflow='hidden';
