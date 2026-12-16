@@ -3017,5 +3017,55 @@ if(typeof window.openLayers!=='function'){
  html:root body #panel#panel{position:fixed !important;left:96px !important;right:auto !important;top:72px !important;bottom:auto !important;margin:0 !important;transform:none !important;translate:none !important;width:340px !important;max-width:340px !important;max-height:calc(100vh - 84px) !important;overflow:auto !important}
 }
 </style>
+<script id="panel-move-js">
+(()=>{
+  function move(){
+    if(innerWidth<900) return;
+    document.querySelectorAll('h3').forEach(h=>{
+      if(!h.offsetParent && !h.getClientRects().length) return;
+      if(h.closest('#dl-ask,.tlbar')) return;
+      let box=h.parentElement;
+      while(box && box!==document.body){
+        const c=getComputedStyle(box).backgroundColor;
+        if(c!=='transparent' && c!=='rgba(0, 0, 0, 0)') break;
+        box=box.parentElement;
+      }
+      if(!box || box===document.body) return;
+      const r=box.getBoundingClientRect();
+      if(r.width>700 || (Math.abs(r.left-96)<2 && Math.abs(r.top-72)<2)) return;
+      const set=(k,v)=>box.style.setProperty(k,v,'important');
+      set('position','fixed');set('left','96px');set('top','72px');
+      set('right','auto');set('bottom','auto');set('margin','0');
+      set('transform','none');set('translate','none');set('animation','none');
+      set('width','340px');set('max-width','340px');set('box-sizing','border-box');
+      set('max-height','calc(100vh - 84px)');set('overflow','auto');set('z-index','9999');
+    });
+  }
+  new MutationObserver(move).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});
+  setInterval(move,200);
+})();
+</script>
+<style id="tl-noflash-css">@media(min-width:900px){.tlbar,.tlbar *{transition:none !important}}</style>
+<script id="tl-noflash-js">
+(()=>{
+  function paint(){
+    if(innerWidth<900) return;
+    let bar=document.querySelector('.rows');
+    while(bar && !bar.querySelector(':scope > .top')) bar=bar.parentElement;
+    if(!bar) return;
+    if(!bar.classList.contains('tlbar')) bar.classList.add('tlbar');
+    [bar,...bar.querySelectorAll('*')].forEach(el=>{
+      if(el.matches('.tlb,.tlc,.tl-x')) return;
+      const m=getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+      if(!m || m[3]==='0') return;
+      const c=m.slice(0,3).map(Number), max=Math.max(...c);
+      if(max-Math.min(...c)>60 || max>130) return;
+      el.classList.add(max<45?'tlb':'tlc');
+    });
+  }
+  new MutationObserver(paint).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
+  paint();
+})();
+</script>
 </body>
 </html>
