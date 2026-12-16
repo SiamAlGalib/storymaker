@@ -99,7 +99,7 @@ html body footer a .logo-svg{height:44px;width:auto;display:block;color:#fff}
 html body header a:has(.logo-svg),html body footer a:has(.logo-svg){display:inline-flex !important;align-items:center;gap:0 !important}
 @media (max-width:640px){html body header a .logo-svg{height:34px}}
 </style>
-<script src="soft-emoji.js?v=1"></script><style id="tl-nofloat">@media(min-width:900px){#tlbtn{display:none !important}}</style><style id="tl-white">.tlw,.tlw *{color:#111 !important}</style></head>
+<script src="soft-emoji.js?v=1"></script><style id="tl-nofloat">@media(min-width:900px){#tlbtn{display:none !important}}</style></head>
 <body>
 <div id="top">
   <a class="ib" href="index.html" aria-label="Back to site">&#10005;</a>
@@ -2806,13 +2806,6 @@ html.tlfit #cv{width:auto !important;height:auto !important;max-width:100% !impo
     document.querySelectorAll('button').forEach(b=>{
       if(/^\W*(hide|show) timeline/i.test(b.textContent.trim())) b.style.setProperty('display','none','important');
     });
-    [bar,...bar.querySelectorAll('*')].forEach(el=>{
-      const m=getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
-      if(!m || m[3]==='0') return;
-      const [r,g,b]=m.map(Number), max=Math.max(r,g,b), min=Math.min(r,g,b);
-      if(max-min>60 || max>130) return;
-      el.style.setProperty('background-color',max<45?'#000000':'#ffffff','important'); if(max>=45) el.classList.add('tlw'); bar.style.colorScheme='dark';
-    });
     if(!widened && bar.offsetHeight){widened=true;dispatchEvent(new Event('resize'));}
   }
   setInterval(run,200);
@@ -2882,6 +2875,62 @@ if(typeof window.openLayers!=='function'){
     draw();ui();openLayers();
   };
 }
+</script>
+<style id="desk-look-css">
+@media(min-width:900px){
+ html body .tlbar, html body .tlbar .tlb{background:#fff !important;color-scheme:light}
+ html body .tlbar{border-top:1px solid #e5e7eb !important}
+ html body .tlbar *{color:#4b5563 !important}
+ html body .tlbar .tlc{background:#ff9e97 !important;border-color:#f4716a !important}
+ html body .tlbar .tlc, html body .tlbar .tlc *{color:#7f1d1d !important}
+ html body .tlbar .tl-x{background:#f3f4f6 !important;border-color:#e5e7eb !important;color:#111 !important}
+ #dk-hist{position:fixed;top:66px;left:104px;z-index:60;display:flex;gap:8px}
+ #dk-hist button{width:40px;height:40px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;color:#111;font-size:20px;cursor:pointer}
+ #dk-hist button:disabled{color:#c4c7cc;cursor:default}
+}
+@media(max-width:899px){#dk-hist{display:none}}
+</style>
+<script id="desk-look-js">
+(()=>{
+  let past=[],next=[],cur=null,down=false;
+  const snap=()=>({j:JSON.stringify(st),i:Object.assign({},imgs)});
+  const box=document.createElement('div');box.id='dk-hist';
+  box.innerHTML='<button type="button" title="Undo">&#8630;</button><button type="button" title="Redo">&#8631;</button>';
+  document.body.appendChild(box);
+  const [u,r]=box.children;
+  function record(){
+    if(!cur||down) return;
+    const n=snap();
+    if(n.j===cur.j) return;
+    past.push(cur);if(past.length>40)past.shift();
+    cur=n;next=[];
+  }
+  function load(x){cur=x;st=JSON.parse(x.j);imgs=Object.assign({},x.i);sel=null;draw();ui()}
+  u.onclick=()=>{record();if(past.length){next.push(cur);load(past.pop())}};
+  r.onclick=()=>{record();if(next.length){past.push(cur);load(next.pop())}};
+  addEventListener('pointerdown',e=>{if(box.contains(e.target))return;if(!cur)cur=snap();down=true},true);
+  addEventListener('keydown',()=>{if(!cur)cur=snap()},true);
+  ['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>down=false,true));
+  setInterval(()=>{
+    record();
+    u.disabled=!past.length;r.disabled=!next.length;
+    if(innerWidth<900) return;
+    document.querySelectorAll('button').forEach(b=>{
+      if(b.textContent.trim()!=='Download' || b.closest('#panel')) return;
+      [['background','#c5f53c'],['color','#111'],['border-color','#c5f53c']].forEach(([k,v])=>b.style.setProperty(k,v,'important'));
+    });
+    const bar=document.querySelector('.tlbar');
+    if(!bar) return;
+    [bar,...bar.querySelectorAll('*')].forEach(el=>{
+      if(el.matches('.tlb,.tlc,.tl-x')) return;
+      const m=getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+      if(!m || m[3]==='0') return;
+      const c=m.slice(0,3).map(Number), max=Math.max(...c);
+      if(max-Math.min(...c)>60 || max>130) return;
+      el.classList.add(max<45?'tlb':'tlc');
+    });
+  },200);
+})();
 </script>
 </body>
 </html>
