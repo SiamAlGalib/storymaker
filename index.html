@@ -1519,7 +1519,7 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
   });
   h+='</div></div>';
   box.innerHTML=h;
-  box.querySelectorAll('video').forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});});
+  
 })();
 </script>
 
@@ -1814,5 +1814,11 @@ document.addEventListener('mousemove',e=>{
   scan();
 })();
 </script>
+<style id="smooth-scroll">
+@media (max-width:768px){
+  .tcard{content-visibility:auto;contain-intrinsic-size:auto 300px}
+  html body .tuse,html body #templates a[href^="editor.html"]::after{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+}
+</style>
 </body>
 </html>
