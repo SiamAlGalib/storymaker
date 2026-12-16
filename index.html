@@ -1780,25 +1780,6 @@ html body #tfilter .fchip.on small{
   var n=0,t=setInterval(function(){setHrefs();if(++n>20)clearInterval(t)},500);
 })();
 </script>
-<script id="trend-eager">
-(function(){
-  function boost(){
-    var grid=document.querySelector('#hero .tg-grid'); if(!grid)return;
-    grid.querySelectorAll('img').forEach(function(i){
-      i.loading='eager'; i.decoding='async'; i.removeAttribute('loading'); i.setAttribute('fetchpriority','high');
-    });
-    grid.querySelectorAll('video').forEach(function(v){
-      v.preload='auto'; v.muted=true; v.setAttribute('playsinline','');
-      v.removeAttribute('loading');
-      if(v.readyState<2 && v.networkState!==2){ try{v.load()}catch(e){} }
-      var p=v.play(); if(p&&p.catch)p.catch(function(){});
-    });
-  }
-  boost();
-  window.addEventListener('load',boost);
-  var n=0,t=setInterval(function(){boost();if(++n>24)clearInterval(t)},500);
-})();
-</script>
 <style id="use-hover">
 html body #templates a[href^="editor.html"]::after, html body .tuse{background:rgba(255,255,255,.3) !important;-webkit-backdrop-filter:blur(8px) !important;backdrop-filter:blur(8px) !important;color:#fff !important;border:1px solid rgba(255,255,255,.55) !important;transition:none !important}
 html body #templates a[href^="editor.html"].use-on::after, html body .tuse:hover{background:#fff !important;color:#111 !important;border-color:#fff !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
