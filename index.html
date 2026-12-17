@@ -1805,7 +1805,7 @@ document.addEventListener('mousemove',e=>{
   const dist=v=>{const r=v.getBoundingClientRect();return Math.hypot(r.left+r.width/2-innerWidth/2, r.top+r.height/2-innerHeight/2);};
   function update(){
     let best=[];
-    if(phone.matches && !scrolling) best=[...vis].sort((a,b)=>dist(a)-dist(b)).slice(0,2);
+    if(phone.matches) best=[...vis];
     document.querySelectorAll('video[data-src]').forEach(v=>{
       const on=vis.has(v) && (!phone.matches || best.includes(v));
       if(on){
