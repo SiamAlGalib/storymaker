@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>TempletCart – Create Interactive Story Videos from Templates</title>
+<title>Templatewing – Create Interactive Story Videos from Templates</title>
 <meta name="description" content="Make vertical story videos in seconds. Pick a template, add your text and photo, and export for Instagram, Facebook, WhatsApp, TikTok and Snapchat.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -767,7 +767,7 @@ html body header a:has(.logo-svg),html body footer a:has(.logo-svg){display:inli
 <body>
 <header class="sticky z-50 bg-black border-b border-white/10" style="top:env(safe-area-inset-top,0px)">
   <div class="max-w-[1500px] mx-auto px-5 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-    <a href="#top" class="flex items-center gap-3 shrink-0"><img src="./logo.svg?v=11" alt="Storyora" class="logo-svg"></a>
+    <a href="#top" class="flex items-center gap-3 shrink-0"><img src="./logo.svg?v=12" alt="Templatewing" class="logo-svg"></a>
     
     <div id="socials" class="order-last w-full xl:order-none xl:w-auto flex flex-wrap items-center justify-center gap-2.5"></div>
     <a href="#templates" class="hjoin">Create</a>
@@ -808,7 +808,7 @@ html body header a:has(.logo-svg),html body footer a:has(.logo-svg){display:inli
   <div>
     <div class="fc-grid">
       <div class="fc-brandcol">
-        <a href="#top" aria-label="Storyora home"><img src="./logo-white.svg?v=3" alt="Storyora" style="height:44px;width:auto;display:block"></a>
+        <a href="#top" aria-label="Templatewing home"><img src="./logo-white.svg?v=12" alt="Templatewing" style="height:44px;width:auto;display:block"></a>
         <p class="fc-desc">Create story videos from templates. Your photos stay in your browser, with no sign-up needed.</p>
         <div id="ideaFoot" class="fc-btns"><button type="button" data-idea="suggest">Suggest an idea</button><button type="button" data-idea="submit">Submit your template</button></div>
       </div>
@@ -817,7 +817,7 @@ html body header a:has(.logo-svg),html body footer a:has(.logo-svg){display:inli
       <div class="fc-col"><h4>Company</h4><ul><li><a href="#top">About</a></li><li><a href="#top">Contact</a></li></ul></div>
       <div class="fc-col"><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></div>
     </div>
-    <p class="fc-copy">Copyright © 2026 TempletCart. All rights reserved.</p>
+    <p class="fc-copy">Copyright © 2026 Templatewing. All rights reserved.</p>
   </div>
 </footer>
 
@@ -936,7 +936,7 @@ const T=[
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent = 'Please enter a valid email address.'; err.classList.remove('hidden'); $('cmEmail').focus(); return; }
     if(msg.length < 3){ err.textContent = 'Please write a message.'; err.classList.remove('hidden'); $('cmMsg').focus(); return; }
     err.classList.add('hidden');
-    const subject = 'TempletCart message from ' + email;
+    const subject = 'Templatewing message from ' + email;
     const body = msg + '\n\n---\nReply to: ' + email;
     window.location.href = 'mailto:' + OWNER_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     $('cmFormWrap').classList.add('hidden'); $('cmDone').classList.remove('hidden');
@@ -949,7 +949,7 @@ const T=[
   <div class="relative w-full max-w-[480px] max-h-[92vh] overflow-y-auto rounded-2xl bg-white p-6 sm:p-7 shadow-2xl">
     <button id="idClose" type="button" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded-full grid place-items-center text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition text-[22px] leading-none">&times;</button>
     <div id="idWrap">
-      <h3 id="idTitle" class="text-[22px] font-bold tracking-tight text-slate-800">Help shape TempletCart</h3>
+      <h3 id="idTitle" class="text-[22px] font-bold tracking-tight text-slate-800">Help shape Templatewing</h3>
       <div class="mt-4 flex p-1 rounded-xl bg-slate-100 text-[14px] font-semibold">
         <button type="button" data-tab="suggest" class="idtab flex-1 py-2 rounded-lg">Suggest an idea</button>
         <button type="button" data-tab="submit" class="idtab flex-1 py-2 rounded-lg">Submit a template</button>
@@ -1043,7 +1043,7 @@ const T=[
     const em = $('sgEmail').value.trim(), msg = $('sgMsg').value.trim();
     if(!okMail(em)) return fail($('idSuggest'), 'Please enter a valid email address.', $('sgEmail'));
     if(msg.length < 3) return fail($('idSuggest'), 'Please write your suggestion.', $('sgMsg'));
-    send('TempletCart suggestion: ' + $('sgType').value, msg + '\n\n---\nReply to: ' + em);
+    send('Templatewing suggestion: ' + $('sgType').value, msg + '\n\n---\nReply to: ' + em);
     $('idSuggest').reset();
   });
 
@@ -1154,8 +1154,8 @@ const T=[
 <style id="plain-card-bg">.art[style*="gradient"]{background:#1f2937!important}</style>
 
 <dialog id="about-popup" style="margin:auto;max-width:420px;width:calc(100% - 32px);border:0;border-radius:16px;padding:24px;background:#fff;color:#1e293b">
-  <h2 style="font-size:22px;font-weight:800;margin-bottom:10px">About TempletCart</h2>
-  <p style="margin-bottom:10px">TempletCart helps you make vertical story designs from ready-made templates.</p>
+  <h2 style="font-size:22px;font-weight:800;margin-bottom:10px">About Templatewing</h2>
+  <p style="margin-bottom:10px">Templatewing helps you make vertical story designs from ready-made templates.</p>
   <p style="margin-bottom:16px">Pick a template, add your own photos and words, and make it yours.</p>
   <p style="margin-bottom:16px;font-size:13px"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
   <form method="dialog"><button style="width:100%;height:40px;border:0;border-radius:10px;background:#0f172a;color:#fff;font-weight:600">Close</button></form>

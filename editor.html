@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TempletCart Editor</title>
+<title>Templatewing Editor</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#0c0c0f;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif}
@@ -117,7 +117,7 @@ html.tc-loading body{visibility:hidden !important}
 html.tc-loading::after{content:'';position:fixed;top:50%;left:50%;width:36px;height:36px;margin:-18px;border:4px solid #e5e7eb;border-top-color:#111;border-radius:50%;animation:tcspin .8s linear infinite}
 @keyframes tcspin{to{transform:rotate(360deg)}}
 </style>
-<style id="logo-top">@media(min-width:900px){img[src*="logo.svg"]{position:fixed !important;top:8px !important;left:50% !important;transform:translateX(-50%);width:140px !important;height:40px !important;max-width:none !important;object-fit:contain;z-index:200}}</style><style id="logo-color">@media(min-width:900px){img[src*="logo.svg"]{object-position:-9999px 0 !important;background:linear-gradient(90deg,#7c3aed,#ec4899,#f97316) !important;-webkit-mask:url(logo.svg) center/contain no-repeat;mask:url(logo.svg) center/contain no-repeat}}</style><style id="rail-black">@media(min-width:900px){:has(> button[onclick*="openStickers"]) > button, :has(> button[onclick*="openStickers"]) > button *{color:#000 !important;opacity:1 !important}:has(> button[onclick*="openStickers"]) > button svg{stroke:#000 !important;stroke-width:2 !important}}</style><style id="rail-space">@media(min-width:900px){:has(> button[onclick*="openStickers"]){padding-top:60px !important;box-sizing:border-box}}</style><link rel="icon" type="image/svg+xml" href="favicon-t.svg"></head>
+<style id="logo-top">@media(min-width:900px){img[src*="logo.svg?v=12"]{position:fixed !important;top:8px !important;left:50% !important;transform:translateX(-50%);width:140px !important;height:40px !important;max-width:none !important;object-fit:contain;z-index:200}}</style><style id="logo-color">@media(min-width:900px){img[src*="logo.svg?v=12"]{object-position:-9999px 0 !important;background:linear-gradient(90deg,#7c3aed,#ec4899,#f97316) !important;-webkit-mask:url(logo.svg?v=12) center/contain no-repeat;mask:url(logo.svg?v=12) center/contain no-repeat}}</style><style id="rail-black">@media(min-width:900px){:has(> button[onclick*="openStickers"]) > button, :has(> button[onclick*="openStickers"]) > button *{color:#000 !important;opacity:1 !important}:has(> button[onclick*="openStickers"]) > button svg{stroke:#000 !important;stroke-width:2 !important}}</style><style id="rail-space">@media(min-width:900px){:has(> button[onclick*="openStickers"]){padding-top:60px !important;box-sizing:border-box}}</style><link rel="icon" type="image/svg+xml" href="favicon-t.svg"></head>
 <body>
 <div id="top">
   <a class="ib" href="index.html" aria-label="Back to site">&#10005;</a>
@@ -1380,7 +1380,7 @@ function saveTpl(){
   sel=null;const hold=imgs,hbg=st.bgImg;if(!keep){imgs={};st.bgImg=undefined}draw(true);
   const t=document.createElement('canvas');t.width=270;t.height=480;t.getContext('2d').drawImage(cv,0,0,270,480);
   const thumb=t.toDataURL('image/jpeg',.8);imgs=hold;st.bgImg=hbg;draw();ui();
-  const tpl={app:'TempletCart',v:2,type:mode||'image',dur,id:'t'+Date.now(),name,cat,w:W,h:H,bg:st.bg,bgImg:keep?st.bgImg:undefined,bgFrame:keep?st.bgFrame:undefined,layers,thumb};
+  const tpl={app:'Templatewing',v:2,type:mode||'image',dur,id:'t'+Date.now(),name,cat,w:W,h:H,bg:st.bg,bgImg:keep?st.bgImg:undefined,bgFrame:keep?st.bgFrame:undefined,layers,thumb};
   const L=lib();L.unshift(tpl);
   let ok=true;try{localStorage.setItem('sm_templates',JSON.stringify(L))}catch(e){ok=false}
   dl(name.replace(/[^\w-]+/g,'-')+'.json',new Blob([JSON.stringify(tpl)],{type:'application/json'}));
@@ -1403,7 +1403,7 @@ function openMine(){
 }
 $('jsonIn').onchange=e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
-  f.text().then(t=>loadTpl(JSON.parse(t))).catch(()=>alert('That file is not a TempletCart template.'));
+  f.text().then(t=>loadTpl(JSON.parse(t))).catch(()=>alert('That file is not a Templatewing template.'));
 };
 
 function doodle(l){
@@ -2531,7 +2531,7 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
 <script id="side-toolbar-js">
 (function(){
   const rail=document.getElementById('rail');
-  rail.insertAdjacentHTML('afterbegin','<a id="rlogo" href="index.html"><img src="./logo.svg?v=6" alt="TempletCart"></a>');
+  rail.insertAdjacentHTML('afterbegin','<a id="rlogo" href="index.html"><img src="./logo.svg?v=12" alt="Templatewing"></a>');
   rail.querySelectorAll('button').forEach(b=>{
     if(b.textContent.includes('Card video'))b.querySelector('b').innerHTML='<svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3"/></svg>';
   });

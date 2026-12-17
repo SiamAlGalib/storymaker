@@ -1,6 +1,6 @@
-# Storyora: project guide for AI assistants
+# Templatewing: project guide for AI assistants
 
-Storyora makes vertical (1080 × 1920) story videos and images from templates. It is a static site (plain HTML, CSS and JavaScript, no build step), formerly named StoryMaker.
+Templatewing makes vertical (1080 × 1920) story videos and images from templates. It is a static site (plain HTML, CSS and JavaScript, no build step), formerly named StoryMaker.
 
 - Repo: `SiamAlGalib/storymaker`, branch `main`
 - Hosting: GitHub Pages. Every push to `main` deploys through `.github/workflows/static.yml`
