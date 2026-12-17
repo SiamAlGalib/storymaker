@@ -1811,7 +1811,10 @@ document.addEventListener('mousemove',e=>{
       if(on){
         if(!v.getAttribute('src')) v.src=v.dataset.src;
         v.muted=true; if(v.paused) v.play().catch(()=>{});
-      } else if(!v.paused) v.pause();
+      } else {
+        if(!v.paused) v.pause();
+        if(!vis.has(v) && v.getAttribute('src')){v.removeAttribute('src');v.load();}
+      }
     });
   }
   const io=new IntersectionObserver(list=>{
