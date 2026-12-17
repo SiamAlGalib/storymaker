@@ -20,7 +20,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .badge{transition:.2s}.badge:hover{box-shadow:0 4px 12px rgba(15,23,42,.1);transform:translateY(-1px)}
 .art{aspect-ratio:9/16;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .sel{outline:2px solid #6366f1;outline-offset:2px}
-#pv{transition:background .4s}
 </style>
 <style id="mobile-fix">
 @media (max-width: 640px){
@@ -60,10 +59,6 @@ main,
 footer > div{max-width:1440px !important;width:100%;margin-left:auto;margin-right:auto}
 main{padding-left:32px !important;padding-right:32px !important}
 footer > div{padding-left:32px !important;padding-right:32px !important}
-
-/* header: keep everything on one row, no clipped badges */
-#q{display:none !important}
-@media (min-width:1700px){#q{display:block !important;width:200px !important}}
 header > div{flex-wrap:nowrap !important;gap:16px !important}
 #socials{flex-wrap:nowrap !important;gap:8px !important}
 #socials a{padding:6px 10px !important}
@@ -74,7 +69,6 @@ header > div{flex-wrap:nowrap !important;gap:16px !important}
   main h1{font-size:56px !important;line-height:1.08 !important}
   main > section:first-child p{font-size:18px !important}
   main > section:first-child .btn{padding:14px 28px !important;font-size:15px !important}
-  main > section:first-child #pv{max-height:460px !important}
 }
 
 /* template grid: slightly tighter gap so cards fill the row */
@@ -86,40 +80,20 @@ header > div{flex-wrap:nowrap !important;gap:16px !important}
 main h1{font-size:clamp(34px,4.2vw,52px) !important;line-height:1.08 !important}
 main > section:first-child{display:grid !important}
 @media (min-width:1024px){main > section:first-child{grid-template-columns:1fr 1.15fr !important;gap:64px !important}}
-#side button{border-radius:6px !important;border:1px solid rgba(15,23,42,.12);min-height:0}
-#side button:hover{transform:none !important;border-color:#0f172a}
-@media (max-width:639px){#side button{width:52px;flex:none}}
-#cols button{width:22px !important;height:22px !important}
-#cols button.sel{outline:2px solid #0f172a !important;outline-offset:2px}
 </style>
 <style id="swap-fix">
 #hero > .trbox{display:grid;grid-template-columns:auto 1fr;gap:20px 24px;padding:24px !important;align-self:center}
-#hero > .trbox #trCard{width:150px;margin:0}
-#hero > .trbox #trList{display:block}
 #hero > .trbox > div:last-child{grid-column:1/-1;display:block !important}
 #hero > .trbox h2{font-size:30px !important}
-@media (max-width:520px){#hero > .trbox{grid-template-columns:1fr}#hero > .trbox #trCard{margin:0 auto}}
+@media (max-width:520px){#hero > .trbox{grid-template-columns:1fr}}
 #editorSec{padding-top:8px;padding-bottom:40px}
 </style>
 <style id="short-fix">
 #hero > .trbox{padding:16px 18px !important;gap:12px 18px !important}
-#hero > .trbox #trCard{width:104px !important;padding-top:10px !important;padding-bottom:10px !important}
-#hero > .trbox #trCard > div:first-child{font-size:13px !important}
-#hero > .trbox #trCard > div:last-child{font-size:30px !important}
 #hero > .trbox h2{font-size:26px !important;margin-top:8px !important}
 #hero > .trbox p{display:none !important}
-#hero > .trbox #trUse,#hero > .trbox a[href="#templates"]{height:38px !important;font-size:13px !important;padding:0 14px !important}
+#hero > .trbox a[href="#templates"]{height:38px !important;font-size:13px !important;padding:0 14px !important}
 #hero > .trbox > div:nth-child(2) > div:last-child{margin-top:12px !important}
-
-/* "Also trending" becomes one compact row */
-#hero > .trbox > div:last-child > div:first-child{margin-bottom:8px !important}
-#trList{display:flex !important;gap:8px !important}
-#trList > *{margin:0 !important}
-#trList button{width:auto !important;flex:1 1 0 !important;min-width:0;padding:5px 8px !important;gap:8px !important}
-#trList button > span:first-child{width:24px !important}
-#trList button > span:nth-child(2){font-size:12px !important;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#trList button > span:last-child{display:none !important}
-@media (max-width:520px){#hero > .trbox #trCard{width:96px !important}#trList{flex-wrap:wrap !important}#trList button{flex:1 1 45% !important}}
 </style>
 <style id="card-fix">
 #grid{gap:22px 18px !important}
@@ -129,10 +103,6 @@ main > section:first-child{display:grid !important}
 .tcard:hover,.tcard:focus-visible{transform:translateY(-5px);box-shadow:0 2px 4px rgba(15,23,42,.10),0 22px 34px -14px rgba(15,23,42,.45);outline:none}
 .tart{position:relative;aspect-ratio:9/16;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .tart::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.28),transparent 58%)}
-.temoji{position:relative;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;font-size:62px;line-height:1;
-  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  margin-top:-60px;transition:transform .3s ease}
-.tcard:hover .temoji{transform:scale(1.08)}
 .tplay{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
   background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .tfoot{position:absolute;left:0;right:0;bottom:0;padding:72px 14px 14px;
@@ -141,7 +111,7 @@ main > section:first-child{display:grid !important}
 .tuse{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;height:38px;border-radius:10px;
   background:#fff;color:#0f172a;font-size:13px;font-weight:600;transition:none !important}
 .tcard:hover .tuse{background:#4f46e5;color:#fff}
-@media (max-width:640px){.temoji{width:84px;height:84px;font-size:44px;margin-top:-44px}.tname{font-size:15px}.tuse{height:34px;font-size:12px;margin-top:8px}.tfoot{padding:56px 10px 10px}}
+@media (max-width:640px){.tname{font-size:15px}.tuse{height:34px;font-size:12px;margin-top:8px}.tfoot{padding:56px 10px 10px}}
 </style>
 <style id="social-soft-css">
 #socials a.soc{padding:7px 14px 7px 8px !important;border-radius:14px !important;
@@ -169,21 +139,7 @@ main h1 .text-indigo-600{color:#6366f1 !important}
   box-shadow:0 18px 40px -22px rgba(30,42,68,.65) !important}
 #hero > .trbox span.inline-flex{background:#fde7a3 !important;color:#7a5200 !important;border-radius:999px !important;font-weight:700 !important;padding:5px 12px !important}
 #hero > .trbox h2{font-weight:700 !important;letter-spacing:-.01em !important}
-
-/* preview card: soft corners, frosted emoji circle */
-#trCard{border-radius:18px !important;box-shadow:0 10px 24px -10px rgba(0,0,0,.55) !important;border:1px solid rgba(255,255,255,.12)}
-#trCard > div:last-child{width:62px;height:62px;border-radius:50%;display:grid !important;place-items:center;font-size:32px !important;
-  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);margin-bottom:34px}
-
-/* buttons inside the panel */
-#hero > .trbox #trUse{border-radius:999px !important;background:#fff !important;color:#1e293b !important;font-weight:600 !important}
-#hero > .trbox #trUse:hover{background:#fde7a3 !important}
 #hero > .trbox a[href="#templates"]{border-radius:999px !important;border-color:rgba(255,255,255,.2) !important;font-weight:600 !important}
-
-/* also trending: soft glass chips */
-#trList button{border-radius:14px !important;background:rgba(255,255,255,.06) !important;border:1px solid rgba(255,255,255,.08) !important;transition:background .2s,transform .2s}
-#trList button:hover{background:rgba(255,255,255,.3) !important;-webkit-backdrop-filter:blur(8px) !important;backdrop-filter:blur(8px) !important;transform:translateY(-1px)}
-#trList button > span:first-child{border-radius:8px !important}
 </style>
 <style id="head-soft">
 #templates > div:first-child{margin-bottom:22px !important;align-items:center !important}
@@ -234,17 +190,10 @@ main h1 .text-indigo-600{color:#6366f1 !important}
 
   /* trending panel: centred, full-width buttons, chips scroll sideways */
   #hero > .trbox{grid-template-columns:1fr !important;text-align:center;padding:20px 16px !important;border-radius:22px !important;gap:14px !important}
-  #hero > .trbox #trCard{width:110px !important;margin:0 auto !important}
   #hero > .trbox h2{font-size:25px !important}
   #hero > .trbox > div:nth-child(2) > div:last-child{display:flex !important;gap:10px !important;justify-content:center}
-  #hero > .trbox #trUse{flex:1 1 auto}
-  #hero > .trbox #trUse,#hero > .trbox a[href="#templates"]{height:44px !important;font-size:14px !important}
+  #hero > .trbox a[href="#templates"]{height:44px !important;font-size:14px !important}
   #hero > .trbox > div:last-child{text-align:left}
-  #trList{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto;gap:10px !important;padding-bottom:4px;
-          scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
-  #trList::-webkit-scrollbar{display:none}
-  #trList button{flex:0 0 150px !important;scroll-snap-align:start;padding:8px 10px !important}
-  #trList button > span:nth-child(2){font-size:13px !important}
 
   /* templates heading + grid */
   #templates > div:first-child{flex-wrap:wrap;gap:12px}
@@ -286,11 +235,9 @@ main h1 .text-indigo-600{color:#6366f1 !important}
   /* 1st: trending template of the month */
   #hero > .trbox{order:-1 !important;display:grid !important;grid-template-columns:minmax(0,1fr) !important;
     padding:18px 16px !important;gap:12px !important;text-align:center}
-  #hero > .trbox #trCard{width:104px !important;margin:0 auto !important}
   #hero > .trbox h2{font-size:24px !important;overflow-wrap:anywhere;line-height:1.15}
   #hero > .trbox > div:nth-child(2){min-width:0}
   #hero > .trbox > div:nth-child(2) > div:last-child{display:flex !important;gap:10px !important;justify-content:center;flex-wrap:wrap;margin-top:12px !important}
-  #hero > .trbox #trUse{flex:1 1 140px !important}
   #hero > .trbox a[href="#templates"]{flex:1 1 100px !important;justify-content:center}
   /* the "Also trending" row is not needed: the template grid comes right after */
   #hero > .trbox > div:last-child{display:none !important}
@@ -346,8 +293,7 @@ main h1 .text-indigo-600{color:#6366f1 !important}
 </style>
 
     
-    <style id="noflash-fix">#hero:not([data-swapped])>:last-child{visibility:hidden}#trending{display:none !important}header nav a[href="#top"]{display:none !important}</style>
-<style id="noflash-fix2">#trCard{background:#0f172a !important}#trCard>div{visibility:hidden !important}#trList button>span:first-child{font-size:0 !important;background:#1e293b !important}</style>
+    <style id="noflash-fix">#hero:not([data-swapped])>:last-child{visibility:hidden}header nav a[href="#top"]{display:none !important}</style>
 <style id="footer-clear">
 footer#about,footer#about *{box-sizing:border-box}
 footer#about{background:#0f0f0f !important;border-top:0 !important;margin-top:64px !important;color:#fff}
@@ -384,17 +330,10 @@ section#hero > .trbox{background:#fff !important;border:1.5px solid #cbd5e1 !imp
 section#hero > .trbox span.inline-flex{background:#eef2ff !important;color:#4338ca !important;border-radius:8px !important;
   font-size:11px !important;font-weight:700 !important;letter-spacing:.09em !important;padding:6px 11px !important}
 section#hero > .trbox h2{color:#0f172a !important;font-weight:800 !important;letter-spacing:-.025em !important}
-section#hero > .trbox #trUse{background:#0f172a !important;color:#fff !important;border-radius:12px !important;font-weight:600 !important;transition:background .2s,transform .2s}
-section#hero > .trbox #trUse:hover{background:#4f46e5 !important;transform:translateY(-1px)}
 section#hero > .trbox a[href="#templates"]{background:transparent !important;border:0 !important;color:#4f46e5 !important;font-weight:600 !important;padding:0 8px !important;text-decoration:none !important}
 section#hero > .trbox a[href="#templates"]::after{content:"\00a0\2192";transition:transform .2s}
 section#hero > .trbox a[href="#templates"]:hover{background:transparent !important;color:#3730a3 !important}
 section#hero > .trbox > div:last-child{border-top:1.5px solid #cbd5e1;padding-top:16px}
-section#hero > .trbox > div:last-child > div:first-child{color:#64748b !important;font-size:11px !important;letter-spacing:.1em !important}
-section#hero #trList button{background:#f1f5f9 !important;border:1.5px solid #cbd5e1 !important;border-radius:14px !important;color:#0f172a !important}
-section#hero #trList button:hover{background:#fff !important;border-color:#818cf8 !important;box-shadow:0 8px 20px -12px rgba(79,70,229,.45);transform:translateY(-1px)}
-section#hero #trList button > span:nth-child(2){color:#0f172a !important;font-weight:600 !important}
-section#hero #trCard{border:0 !important;border-radius:16px !important;box-shadow:0 18px 30px -16px rgba(15,23,42,.5) !important}
 </style>
 <style id="hero-color">
 section#hero{position:relative;isolation:isolate}
@@ -420,24 +359,16 @@ section#hero > div:first-child a + a:hover{background:#fff !important;border-col
 <style id="trend-lines">
 section#hero > .trbox{border:1.5px solid #b6c2d1 !important;box-shadow:0 2px 4px rgba(15,23,42,.06),0 16px 34px -12px rgba(15,23,42,.24) !important}
 section#hero > .trbox > div:last-child{border-top:1.5px solid #b6c2d1 !important}
-section#hero #trList button{background:#fff !important;border:1.5px solid #b6c2d1 !important}
-section#hero #trList button:hover{border-color:#818cf8 !important;background:#fff !important}
 </style>
 <style id="trend-grid">
 section#hero > .trbox{display:block !important;padding:18px !important;gap:0 !important}
 section#hero > .trbox > .tg.tg{display:block !important;border:0 !important;padding:0 !important;margin:0 !important;text-align:left !important}
-.tg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.tg-badge{display:inline-flex;align-items:center;background:#eef2ff;color:#4338ca;border-radius:8px;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:6px 11px}
-.tg-all{color:#4f46e5;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
-.tg-all:hover{color:#3730a3}
 .tg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .tg-card{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#0f172a;text-decoration:none;
   box-shadow:0 10px 22px -14px rgba(15,23,42,.55);transition:transform .25s,box-shadow .25s}
 .tg-card:hover{transform:translateY(-5px);box-shadow:0 18px 30px -14px rgba(79,70,229,.55)}
 .tg-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tg-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.8));pointer-events:none}
-.tg-stars{position:absolute;top:8px;left:8px;z-index:2;display:inline-flex;align-items:center;padding:3px 7px;border-radius:999px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fbbf24;font-size:11px;letter-spacing:1px;line-height:1}
-.tg-emoji{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;padding-bottom:40px}
 .tg-info{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;color:#fff}
 .tg-info b{display:block;font-size:13px;line-height:1.2;font-weight:700}
 .tg-info i{display:block;font-style:normal;font-size:11px;opacity:.85;margin-top:4px}
@@ -549,10 +480,6 @@ html body section#hero > div:first-child p{
 html body section#hero > div:first-child a{
   font-family:'Poppins',Inter,sans-serif !important;font-weight:600 !important;
   font-size:14.5px !important;letter-spacing:.005em}
-
-/* trending panel text */
-html body .tg-badge{font-family:'Poppins',Inter,sans-serif;font-weight:700 !important;letter-spacing:.1em !important;font-size:11px !important;color:#d6247f !important;background:#fff0f7 !important}
-html body .tg-all{font-family:'Poppins',Inter,sans-serif;font-weight:600 !important;font-size:14px !important;color:#6d4cf0 !important}
 html body .tg-info b{font-family:'Poppins',Inter,sans-serif;font-weight:600 !important;letter-spacing:-.01em}
 
 /* Our Templates heading */
@@ -637,13 +564,11 @@ html body .hsearch{max-width:none !important;height:72px !important;margin-top:3
 html body section#hero > .trbox{order:0 !important;background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;
   border-radius:0 !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 html body section#hero > .trbox > .tg{display:block !important}
-html body .tg-head{display:none !important}
 html body .tg-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important}
 html body .tg-card:nth-child(n+3){display:none !important}
 html body .tg-card{aspect-ratio:1/1 !important;border-radius:20px !important;border:0 !important;box-shadow:none !important}
 html body .tg-card:hover{transform:none !important;box-shadow:none !important}
 html body .tg-card::after{height:70% !important}
-html body .tg-stars,html body .tg-emoji{display:none !important}
 html body .tg-info{left:20px !important;right:20px !important;bottom:20px !important}
 html body .tg-info::before{content:"\2197  Trending";display:block;font-size:13px;font-weight:600;opacity:.9;margin-bottom:6px}
 html body .tg-info b{font-size:24px !important;font-weight:800 !important;line-height:1.1 !important;letter-spacing:-.02em;margin-bottom:10px !important}
@@ -687,22 +612,6 @@ html body #hero .tg-grid{display:flex !important;gap:12px !important;overflow-x:
   scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 html body #hero .tg-grid::-webkit-scrollbar{display:none}
 html body #hero .tg-card,html body #hero .tg-card:nth-child(n+3){display:block !important;flex:0 0 calc(50% - 6px) !important;scroll-snap-align:start}
-
-/* glass arrow buttons */
-.tg-arrow{position:absolute;top:50%;z-index:6;width:44px;height:44px;margin-top:-22px;border-radius:50%;
-  display:grid;place-items:center;cursor:pointer;color:#fff;
-  background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.85);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  transition:background .2s,color .2s,transform .2s}
-.tg-arrow:hover{background:#fff;color:#0f172a;transform:scale(1.06)}
-.tg-arrow.prev{left:12px}
-.tg-arrow.next{right:12px}
-.tg-arrow svg{width:20px;height:20px}
-
-@media (max-width:640px){
-  .tg-arrow{width:36px;height:36px;margin-top:-18px}
-  .tg-arrow.prev{left:8px}.tg-arrow.next{right:8px}
-}
 </style>
 
 <style id="trend-drag-css">
@@ -711,7 +620,7 @@ html body #hero .tg-grid.dragging{cursor:grabbing;user-select:none;-webkit-user-
 html body #hero .tg-grid.dragging .tg-card{pointer-events:none}
 html body #hero .tg-card,html body #hero .tg-card video{-webkit-user-drag:none;user-select:none}
 </style>
-<style id="no-arrows">.tg-arrow{display:none !important}</style>
+
 <style id="bottom-bar">
 /* ===== Trending cards: name left, glass pill right ===== */
 html body #hero .tg-card::after{height:45% !important}
@@ -767,11 +676,6 @@ html body #hero .tg-card.active .tg-info{opacity:1}
 </style>
 <style id="tall-cards">html body #hero .tg-card,html body #hero .tg-card:nth-child(n+3){aspect-ratio:4/5 !important}</style>
 
-
-
-
-
-
 <style id="hostinger-white-search">
 html body section#hero #hero-search{
   position:relative;display:flex !important;align-items:center !important;gap:10px !important;
@@ -816,15 +720,8 @@ html body section#hero #hero-search #hgo:hover{background:#334155 !important;tra
 }
 </style>
 
-
-
-
-
-
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 
 <style id="svg-logo">
 html body header a[href="#top"]{display:inline-flex !important;align-items:center;gap:0 !important}
@@ -871,7 +768,6 @@ html body header a:has(.logo-svg),html body footer a:has(.logo-svg){display:inli
 <header class="sticky z-50 bg-black border-b border-white/10" style="top:env(safe-area-inset-top,0px)">
   <div class="max-w-[1500px] mx-auto px-5 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
     <a href="#top" class="flex items-center gap-3 shrink-0"><img src="./logo.svg?v=11" alt="Storyora" class="logo-svg"></a>
-    <input id="q" type="search" placeholder="Search templates..." class="hidden 2xl:block w-[220px] h-11 rounded-full bg-[#141414] border border-white/10 px-5 text-[14px] text-white placeholder-slate-400 focus:outline-none focus:border-violet-500">
     
     <div id="socials" class="order-last w-full xl:order-none xl:w-auto flex flex-wrap items-center justify-center gap-2.5"></div>
     <a href="#templates" class="hjoin">Create</a>
@@ -879,7 +775,7 @@ html body header a:has(.logo-svg),html body footer a:has(.logo-svg){display:inli
 </header>
 
 <main id="top" class="max-w-[1100px] mx-auto px-4">
-  <section id="hero" class="grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-16 items-center pt-10 lg:pt-14 pb-10">
+  <section id="hero" data-swapped="1" class="grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-16 items-center pt-10 lg:pt-14 pb-10">
   <div>
     <h1 class="font-extrabold tracking-tight text-slate-900">Create interactive <span class="text-indigo-600">story videos</span> in seconds</h1>
     <p class="mt-5 text-slate-600 text-[17px] leading-relaxed max-w-[460px]">Pick a template, change the words, add your photo. You get a vertical video ready for Instagram, WhatsApp, TikTok and more.</p>
@@ -892,53 +788,10 @@ html body header a:has(.logo-svg),html body footer a:has(.logo-svg){display:inli
     </div>
     </div>
 
-  <div class="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-    <div class="flex items-center justify-between h-11 px-4 border-b border-slate-200 bg-slate-50 text-[13px]">
-      <span class="font-semibold text-slate-800">Untitled story</span>
-      <span class="text-slate-500">9:16 · Story</span>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-[92px_auto_1fr]">
-      <div class="p-3 border-b sm:border-b-0 sm:border-r border-slate-200">
-        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Templates</div>
-        <div id="side" class="flex sm:grid sm:grid-cols-2 gap-2 overflow-x-auto sm:overflow-visible"></div>
-      </div>
-      <div class="p-5 grid place-items-center bg-slate-100">
-        <div id="pv" class="relative overflow-hidden rounded-md shadow-md flex flex-col items-center justify-between text-center py-5" style="width:210px;aspect-ratio:9/16;max-height:none">
-          <div class="w-full"><div id="pvSmall" class="hidden"></div><div id="pvTitle" class="text-[24px] leading-tight font-extrabold text-white px-3 break-words"></div></div>
-          <div id="pvArt" class="text-[56px] leading-none"></div>
-          <div class="absolute inset-0 m-auto w-10 h-10 rounded-full bg-black/50 grid place-items-center"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></div>
-        </div>
-      </div>
-      <div class="p-4 border-t sm:border-t-0 sm:border-l border-slate-200 flex flex-col gap-4 text-[13px]">
-        <div><label class="block text-[12px] font-medium text-slate-500 mb-1.5" for="txt">Text</label>
-          <textarea id="txt" rows="3" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-[14px] text-slate-900 resize-none focus:outline-none focus:border-slate-900"></textarea></div>
-        <div><label class="block text-[12px] font-medium text-slate-500 mb-1.5" for="font">Font</label>
-          <select id="font" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-[14px]"><option>Poppins</option><option>Inter</option><option>Georgia</option><option>Courier New</option></select></div>
-        <div><span class="block text-[12px] font-medium text-slate-500 mb-1.5">Colour</span><div id="cols" class="flex gap-2.5"></div></div>
-        <button id="gen" class="mt-auto h-11 rounded-md bg-slate-900 text-white text-[14px] font-semibold hover:bg-indigo-700 transition">Generate video</button>
-      </div>
-    </div>
-  </div>
+  <div class="rounded-2xl bg-slate-900 text-white p-6 lg:p-8 grid lg:grid-cols-[auto_1fr_300px] gap-6 lg:gap-10 items-center trbox"></div>
 </section>
 
-  <section id="trending" class="pt-2 pb-8">
-  <div class="rounded-2xl bg-slate-900 text-white p-6 lg:p-8 grid lg:grid-cols-[auto_1fr_300px] gap-6 lg:gap-10 items-center">
-    <div id="trCard" class="relative shrink-0 mx-auto lg:mx-0 w-[150px] aspect-[9/16] rounded-lg overflow-hidden shadow-xl ring-1 ring-white/10 flex flex-col items-center justify-between text-center py-4"></div>
-    <div>
-      <span class="inline-flex items-center gap-1.5 rounded-md bg-amber-400 text-slate-900 text-[12px] font-bold uppercase tracking-wider px-2.5 py-1">&#8599; Trending &middot; <span id="trMonth"></span></span>
-      <h2 id="trTitle" class="mt-3 text-[30px] lg:text-[38px] font-extrabold leading-tight tracking-tight"></h2>
-      <div class="mt-5 flex flex-wrap gap-3">
-        <button id="trUse" class="h-11 px-5 rounded-lg bg-white text-slate-900 text-[14px] font-semibold hover:bg-amber-300 transition">Use this template &rarr;</button>
-        <a href="#templates" class="h-11 px-5 inline-flex items-center rounded-lg border border-white/25 text-[14px] font-semibold hover:bg-white/10 transition">Browse all</a>
-      </div>
-    </div>
-    <div class="hidden lg:block">
-      <div class="text-[12px] font-semibold uppercase tracking-wider text-slate-400 mb-3">Also trending</div>
-      <div id="trList" class="space-y-2"></div>
-    </div>
-  </div>
-</section>
-<section id="templates" class="pt-6">
+  <section id="templates" class="pt-6">
     <div class="flex items-center justify-between mb-4">
       <div class="flex items-start gap-2">
         <svg class="mt-1" width="20" height="20" viewBox="0 0 24 24" fill="#7c3aed"><path d="M10 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg>
@@ -959,7 +812,7 @@ html body header a:has(.logo-svg),html body footer a:has(.logo-svg){display:inli
         <p class="fc-desc">Create story videos from templates. Your photos stay in your browser, with no sign-up needed.</p>
         <div id="ideaFoot" class="fc-btns"><button type="button" data-idea="suggest">Suggest an idea</button><button type="button" data-idea="submit">Submit your template</button></div>
       </div>
-      <div class="fc-col"><h4>Templates</h4><ul><li><a href="#templates" data-t="0">Happy New Year 2027</a></li><li><a href="#templates" data-t="2">Happy Birthday</a></li><li><a href="#templates" data-t="3">Eid Mubarak</a></li><li><a href="#templates" data-t="6">Our Wedding</a></li><li><a href="#templates" data-t="7">Graduation</a></li><li><a href="#templates" data-t="8">Travel More</a></li></ul></div>
+      <div class="fc-col"><h4>Templates</h4><ul><li><a href="editor.html?t=happy-new-year-2027.json">Happy New Year 2027</a></li><li><a href="editor.html?t=happy-birthday.json">Happy Birthday</a></li><li><a href="editor.html?t=eid-mubarak.json">Eid Mubarak</a></li><li><a href="editor.html?t=wedding.json">Our Wedding</a></li><li><a href="editor.html?t=graduation.json">Graduation</a></li><li><a href="editor.html?t=travel-more-2.json">Travel More</a></li></ul></div>
       <div class="fc-col"><h4>Platforms</h4><ul><li><a href="#top">Instagram Stories</a></li><li><a href="#top">Facebook Stories</a></li><li><a href="#top">WhatsApp Status</a></li><li><a href="#top">TikTok Stories</a></li><li><a href="#top">Snapchat Stories</a></li></ul></div>
       <div class="fc-col"><h4>Company</h4><ul><li><a href="#top">About</a></li><li><a href="#top">Contact</a></li></ul></div>
       <div class="fc-col"><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></div>
@@ -988,93 +841,15 @@ const T=[
  ["Good Vibes","linear-gradient(135deg,#7c3aed,#06b6d4)","🎧","#fff","Good Vibes"],
  ["Nature","linear-gradient(135deg,#38bdf8,#15803d)","🏔️","#fff","Nature"]
 ];
-const S=[["Instagram Stories","#E4405F","M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zm5 5a4 4 0 100 8 4 4 0 000-8zm5.5-2a1 1 0 100 2 1 1 0 000-2z"],
-["Facebook Stories","#1877F2","M14 8h3V4h-3a4 4 0 00-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"],
-["WhatsApp Status","#25D366","M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3zm4.5 12c-.2.6-1.2 1.1-1.7 1.1-.4 0-1 .2-3.2-.7-2.6-1.1-4.2-3.7-4.4-3.9-.1-.2-1-1.3-1-2.5s.6-1.800.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.900c.1.200.1.400 0 .5l-.4.600c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2 1.300 2.300 1.400.3.100.4.100.6-.1l.8-.9c.2-.2.4-.2.600-.1l1.800.9c.3.100.5.200.5.300.1.200.1.700-.1 1.100z"],
-["TikTok Stories","#000","M15 3h-3v12.500a2.500 2.500 0 11-2.500-2.500c.3 0 .6.100.8.100V10a5.500 5.500 0 105.700 5.500V9a7 7 0 004 1.300V7.300A4 4 0 0115 3z"],
-["Snapchat Stories","#FFFC00","M12 3c2.500 0 4.200 1.800 4.200 4.200v2c.4.200 1 .3 1.300.4.500.200.500.700 0 1l-1 .5c.5 1.300 1.500 2.300 2.700 2.800.4.200.4.600-.1.800-.6.300-1.200.400-1.700.5-.2.400-.1 1-.9 1-.6 0-1.200-.3-2-.1-.8.200-1.200 1.300-2.500 1.300s-1.700-1.100-2.500-1.300c-.8-.2-1.400.1-2 .1-.8 0-.7-.6-.9-1-.5-.1-1.100-.2-1.700-.5-.5-.2-.5-.6-.1-.8 1.200-.5 2.200-1.500 2.700-2.800l-1-.5c-.5-.3-.5-.8 0-1 .3-.1.900-.2 1.300-.4v-2C7.800 4.800 9.500 3 12 3z"]];
-document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.split(' ');const fg=c==="#FFFC00"?"#000":"#fff";return `<a href="#top" class="badge flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5"><svg width="30" height="30" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="${c}"/><g transform="translate(4 4) scale(.67)"><path d="${d}" fill="${fg}"/></g></svg><span class="leading-none"><span class="block text-[13px] font-semibold text-slate-900">${a}</span><span class="block text-[11px] text-slate-500 mt-0.5">${b}</span></span></a>`}).join('');
-
-const $=id=>document.getElementById(id);
-const toast=m=>{const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity=0,2200)};
-let cur=0,color="#ffffff";
-
-$('grid').innerHTML=T.map((t,i)=>`<div class="card rounded-xl bg-white overflow-hidden border border-slate-100" data-i="${i}">
- <div class="art" style="background:${t[1]}"><span class="absolute top-2 right-2 w-5 h-5 rounded-full bg-black/55 grid place-items-center"><svg width="8" height="8" viewBox="0 0 12 12"><path d="M3 1.500v9l7.500-4.500z" fill="#fff"/></svg></span>
- <div class="text-[52px] leading-none drop-shadow">${t[2]}</div><div class="mt-3 px-3 text-[20px] font-extrabold leading-tight" style="color:${t[3]}">${t[0]}</div></div>
- <div class="p-2"><button class="btn w-full rounded-md py-1.5 text-[10px] font-semibold use">Use Template →</button></div></div>`).join('');
-
-$('side').innerHTML=T.slice(0,8).map((t,i)=>`<button data-s="${i}" class="aspect-[3/4] rounded grid place-items-center text-[14px] hover:scale-105 transition" style="background:${t[1]}">${t[2]}</button>`).join('');
-const palette=["#ffffff","#fcd34d","#f87171","#7c3aed","#38bdf8"];
-$('cols').innerHTML=palette.map((c,i)=>`<button data-c="${c}" class="w-3.5 h-3.5 rounded-full border border-slate-200 ${i?'':'sel'}" style="background:${c}"></button>`).join('');
-
-function render(){
- const t=T[cur];
- $('pv').style.background=t[1];
- $('pvArt').textContent=t[2];
- $('pvSmall').textContent="";
- const v=$('txt').value;
- const el=$('pvTitle');el.textContent=v;el.style.color=color;el.style.fontFamily=$('font').value+",Inter,sans-serif";
- document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('sel',+b.dataset.s===cur));
-}
-function pick(i,fromGrid){cur=i;$('txt').value=T[i][4];color=T[i][3];render();
- if(fromGrid){document.querySelector('header').scrollIntoView({behavior:'smooth'});window.scrollTo({top:0,behavior:'smooth'});toast(`Loaded “${T[i][0]}” into the editor`)}}
-
-$('grid').addEventListener('click',e=>{const c=e.target.closest('[data-i]');if(c)pick(+c.dataset.i,true)});
-$('side').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)pick(+b.dataset.s,false)});
-$('cols').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;color=b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('sel',x===b));render()});
-$('txt').addEventListener('input',render);
-$('font').addEventListener('change',render);
-$('gen').addEventListener('click',()=>toast('Generating your story video…'));
-pick(0,false);
-document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('sel',x.dataset.c===color));
 </script>
-<script>
-document.getElementById('q').addEventListener('input',e=>{
-  const q=e.target.value.trim().toLowerCase();
-  document.querySelectorAll('#grid [data-i]').forEach(c=>{c.style.display=c.textContent.toLowerCase().includes(q)?'':'none'});
-  if(q) document.getElementById('templates').scrollIntoView({behavior:'smooth'});
-});
-document.querySelectorAll('[data-t]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();pick(+a.dataset.t,true)}));
-</script>
-<script>/*social-dark*/
-document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.split(' ');const fg=c==="#FFFC00"?"#000":"#fff";return `<a href="#top" title="${n}" class="flex items-center gap-2 rounded-lg border border-white/10 bg-[#141414] hover:bg-[#1f1f1f] hover:border-white/25 transition px-2.5 py-1.5"><svg class="rounded-md ring-1 ring-white/20" width="26" height="26" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="${c}"/><g transform="translate(4 4) scale(.67)"><path d="${d}" fill="${fg}"/></g></svg><span class="leading-none"><span class="block text-[12px] font-semibold text-white">${a}</span><span class="block text-[10px] text-slate-400 mt-0.5">${b}</span></span></a>`}).join('');
-</script>
-<script id="trending-js">
-(function(){
-  const $=id=>document.getElementById(id);
-  const feat=0, others=[2,6,8];
-  const t=T[feat];
-  $('trMonth').textContent=new Date().toLocaleString('en',{month:'long',year:'numeric'});
-  $('trTitle').textContent=t[0];
-  $('trCard').style.background=t[1];
-  $('trCard').innerHTML='<div class="text-[17px] font-extrabold px-2 leading-tight" style="color:'+t[3]+'">'+t[4]+'</div><div class="text-[44px] leading-none">'+t[2]+'</div>';
-  $('trUse').onclick=()=>pick(feat,true);
-  $('trList').innerHTML=others.map(i=>'<button data-tr="'+i+'" class="w-full flex items-center gap-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 p-2 text-left transition"><span class="w-9 aspect-[9/14] rounded flex items-center justify-center text-[16px]" style="background:'+T[i][1]+'">'+T[i][2]+'</span><span class="flex-1 text-[14px] font-medium">'+T[i][0]+'</span><span class="text-[12px] text-slate-400">Use &rarr;</span></button>').join('');
-  $('trList').addEventListener('click',e=>{const b=e.target.closest('[data-tr]');if(b)pick(+b.dataset.tr,true)});
-})();
-</script>
-<script id="swap-js">
-(function(){
-  const hero=document.getElementById('hero'),tr=document.querySelector('#trending > div');
-  if(!hero||!tr||hero.dataset.swapped)return;
-  const edit=hero.lastElementChild,sec=document.getElementById('trending');
-  hero.dataset.swapped=1;
-  tr.classList.add('trbox');
-  hero.replaceChild(tr,edit);   /* trending banner takes the editor's place */
-  sec.remove();                 /* editor section deleted */
-  window.pick=function(i){toast('Selected \u201c'+T[i][0]+'\u201d');};
-})();
-</script>
+
 <script id="card-js">
 (function(){
   const g=document.getElementById('grid');
   g.innerHTML=T.map((t,i)=>`<div class="tcard" data-i="${i}" role="button" tabindex="0" aria-label="Use template ${t[0]}">
     <div class="tart" style="background:${t[1]}">
-      <div class="temoji">${t[2]}</div>
       <div class="tfoot"><div class="tname">${t[0]}</div><div class="tuse">Use template <span>&rarr;</span></div></div>
     </div></div>`).join('');
-  g.addEventListener('keydown',e=>{const c=e.target.closest('[data-i]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+c.dataset.i,true)}});
 })();
 </script>
 <script id="social-soft">
@@ -1375,112 +1150,9 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
   if(box.children.length)(document.getElementById('tfilter')||grid).before(box);
 })();
 </script>
-<style id="hide-temoji">.temoji{display:none!important}</style>
+
 <style id="plain-card-bg">.art[style*="gradient"]{background:#1f2937!important}</style>
-<script id="trending-video">
-(function(){
-  const box=document.getElementById('trCard'),title=document.getElementById('trTitle'),use=document.getElementById('trUse');
-  if(!box||!title)return;
-  const isNY=()=>title.textContent.trim()==='Happy New Year 2027';
-  const open=e=>{if(!isNY())return;e.preventDefault();e.stopImmediatePropagation();location.href='editor.html?t=happy-new-year-2027.json'};
-  function add(){
-    if(!isNY()||box.querySelector('video'))return;
-    const v=document.createElement('video');
-    v.muted=v.loop=v.autoplay=v.playsInline=true;
-    v.src='templates/previews/happy-new-year-2027.mp4';
-    v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:5';
-    box.appendChild(v);
-    v.play().catch(()=>{});
-  }
-  box.addEventListener('click',open,true);
-  if(use)use.addEventListener('click',open,true);
-  new MutationObserver(add).observe(box,{childList:true});
-  new MutationObserver(add).observe(title,{childList:true,characterData:true,subtree:true});
-  add();
-})();
-</script>
-<style id="trcard-fix">#trCard:has(video){background:#0f172a!important;border:0!important;outline:0!important;isolation:isolate}#trCard video{border-radius:inherit}</style>
-<script id="wedding-chip">
-(function(){
-  const list=document.getElementById('trList');
-  if(!list)return;
-  const find=()=>[...list.children].find(c=>c.textContent.includes('Our Wedding'));
-  function add(){
-    const chip=find(), icon=chip&&chip.firstElementChild;
-    if(!icon||icon.querySelector('video'))return;
-    const v=document.createElement('video');
-    v.muted=v.loop=v.autoplay=v.playsInline=true;
-    v.src='templates/previews/wedding.mp4';
-    v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
-    icon.style.position='relative';
-    icon.style.overflow='hidden';
-    icon.appendChild(v);
-    v.play().catch(()=>{});
-  }
-  list.addEventListener('click',e=>{
-    const chip=find();
-    if(!chip||!chip.contains(e.target))return;
-    e.preventDefault();e.stopImmediatePropagation();
-    location.href='editor.html?t=wedding.json';
-  },true);
-  new MutationObserver(add).observe(list,{childList:true,subtree:true});
-  add();
-})();
-</script>
-<script id="birthday-chip">
-(function(){
-  const list=document.getElementById('trList');
-  if(!list)return;
-  const find=()=>[...list.children].find(c=>c.textContent.includes('Happy Birthday'));
-  function add(){
-    const chip=find(), icon=chip&&chip.firstElementChild;
-    if(!icon||icon.querySelector('video'))return;
-    const v=document.createElement('video');
-    v.muted=v.loop=v.autoplay=v.playsInline=true;
-    v.src='templates/previews/happy-birthday.mp4';
-    v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
-    icon.style.position='relative';
-    icon.style.overflow='hidden';
-    icon.appendChild(v);
-    v.play().catch(()=>{});
-  }
-  list.addEventListener('click',e=>{
-    const chip=find();
-    if(!chip||!chip.contains(e.target))return;
-    e.preventDefault();e.stopImmediatePropagation();
-    location.href='editor.html?t=happy-birthday.json';
-  },true);
-  new MutationObserver(add).observe(list,{childList:true,subtree:true});
-  add();
-})();
-</script>
-<script id="travel-chip">
-(function(){
-  const list=document.getElementById('trList');
-  if(!list)return;
-  const find=()=>[...list.children].find(c=>c.textContent.includes('Travel More'));
-  function add(){
-    const chip=find(), icon=chip&&chip.firstElementChild;
-    if(!icon||icon.querySelector('video'))return;
-    const v=document.createElement('video');
-    v.muted=v.loop=v.autoplay=v.playsInline=true;
-    v.src='templates/previews/travel-more-2.mp4';
-    v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
-    icon.style.position='relative';
-    icon.style.overflow='hidden';
-    icon.appendChild(v);
-    v.play().catch(()=>{});
-  }
-  list.addEventListener('click',e=>{
-    const chip=find();
-    if(!chip||!chip.contains(e.target))return;
-    e.preventDefault();e.stopImmediatePropagation();
-    location.href='editor.html?t=travel-more-2.json';
-  },true);
-  new MutationObserver(add).observe(list,{childList:true,subtree:true});
-  add();
-})();
-</script>
+
 <dialog id="about-popup" style="margin:auto;max-width:420px;width:calc(100% - 32px);border:0;border-radius:16px;padding:24px;background:#fff;color:#1e293b">
   <h2 style="font-size:22px;font-weight:800;margin-bottom:10px">About TempletCart</h2>
   <p style="margin-bottom:10px">TempletCart helps you make vertical story designs from ready-made templates.</p>
@@ -1491,11 +1163,6 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
 <script id="about-menu">
 (function(){
   const text=el=>el.textContent.trim().toLowerCase();
-  document.querySelectorAll('a,button').forEach(el=>{
-    if(text(el)!=='my videos')return;
-    const li=el.closest('li');
-    (li||el).remove();
-  });
   document.addEventListener('click',e=>{
     const el=e.target.closest('a,button');
     if(!el||text(el)!=='about')return;
@@ -1508,13 +1175,10 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
 (function(){
   var box=document.querySelector('#hero > .trbox'); if(!box) return;
   var items=[["Happy New Year 2027","happy-new-year-2027","linear-gradient(135deg,#1e1b4b,#7c2d12)","🎆"],["Little Angel","little-angel","linear-gradient(135deg,#fde68a,#fdba74)","👼"],["Travel More","travel-more-2","linear-gradient(135deg,#0ea5e9,#1e3a8a)","✈️"],["Past Memories","past-memories-2","linear-gradient(135deg,#171a14,#44403c)","📸"]];
-  var month=new Date().toLocaleString('en',{month:'long',year:'numeric'});
-  var h='<div class="tg"><div class="tg-head"><span class="tg-badge">&#8599; Trending &middot; '+month+'</span><a class="tg-all" href="#templates">Browse all &rarr;</a></div><div class="tg-grid">';
+  var h='<div class="tg"><div class="tg-grid">';
   items.forEach(function(it,i){
     h+='<a class="tg-card" style="background:'+it[2]+'" href="editor.html?t='+it[1]+'.json">';
-    h+='<span class="tg-emoji">'+it[3]+'</span>';
     h+='<video muted loop playsinline preload="none" poster="templates/thumbs/'+it[1]+'.webp" data-src="templates/previews/'+it[1]+'.mp4" onerror="this.remove()"></video>';
-    h+='<span class="tg-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>';
     h+='<span class="tg-info"><b>'+it[0]+'</b><i>Use template &rarr;</i></span></a>';
   });
   h+='</div></div>';
@@ -1543,14 +1207,6 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
 (function(){
   var tg=document.querySelector('#hero .tg'), track=tg&&tg.querySelector('.tg-grid');
   if(!track)return;
-  var svg=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'};
-  var prev=document.createElement('button'),next=document.createElement('button');
-  prev.type=next.type='button';
-  prev.className='tg-arrow prev';next.className='tg-arrow next';
-  prev.setAttribute('aria-label','Previous templates');next.setAttribute('aria-label','Next templates');
-  prev.innerHTML=svg('M15 5l-7 7 7 7');next.innerHTML=svg('M9 5l7 7-7 7');
-  
-
   function step(){var c=track.querySelector('.tg-card');return c?c.getBoundingClientRect().width+12:300}
   function go(dir){
     var end=track.scrollLeft+track.clientWidth>=track.scrollWidth-6;
@@ -1558,9 +1214,6 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
     if(dir<0&&track.scrollLeft<=6){track.scrollTo({left:track.scrollWidth,behavior:'smooth'});return}
     track.scrollBy({left:dir*step(),behavior:'smooth'});
   }
-  next.addEventListener('click',function(){go(1);reset()});
-  prev.addEventListener('click',function(){go(-1);reset()});
-
   var timer;
   function reset(){clearInterval(timer);
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -1677,8 +1330,6 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
 })();
 </script>
 
-
-
 <style id="white-search-v2">
 #hero-search::before{content:"" !important;flex:none;width:22px;height:22px;position:relative;z-index:1;
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg>") center/contain no-repeat !important}
@@ -1686,7 +1337,6 @@ document.getElementById('socials').innerHTML=S.map(([n,c,d])=>{const[a,b]=n.spli
 #hero-search .hcat{display:none !important}
 #hero-search #hgo svg{display:none !important}
 #hero-search #hgo::after{content:"Search"}
-.bb{display:none !important}
 </style>
 <script id="white-search-v2-js">
 (function(){
@@ -1729,57 +1379,7 @@ html body #tfilter .fchip.on,
 html body #tfilter .fchip.on small{
   color:#fff !important;-webkit-text-fill-color:#fff !important}
 </style>
-<script id="black-search-js">
-(function(){
-  function p(){var i=document.getElementById('hsearch');if(!i)return;
-    i.style.setProperty('color','#000','important');
-    i.style.setProperty('-webkit-text-fill-color','#000','important');}
-  setInterval(p,300);window.addEventListener('load',p);p();
-})();
-</script>
-<script id="footer-tpl-links">
-(function(){
-  var MAP={
-    'happy new year 2027':'happy-new-year-2027.json',
-    'happy birthday':'happy-birthday.json',
-    'eid mubarak':'eid-mubarak.json',
-    'our wedding':'wedding.json',
-    'graduation':'graduation.json',
-    'travel more':'travel-more-2.json',
-    'i love you':'i-love-you.json',
-    'best friends forever':'best-friends-forever.json',
-    'good memories':'good-memories.json',
-    'little angel':'little-angel.json',
-    'hello winter':'hello-winter.json',
-    'fashion':'fashion.json',
-    'good vibes':'good-vibes.json',
-    'nature':'nature.json'
-  };
-  function norm(t){return (t||'').replace(/\s+/g,' ').trim().toLowerCase()}
-  function tplLink(a){
-    if(!a||!a.closest)return null;
-    var col=a.closest('.fc-col'); if(!col)return null;
-    var h=col.querySelector('h4'); if(!h||norm(h.textContent)!=='templates')return null;
-    var file=MAP[norm(a.textContent)];
-    return file?'editor.html?t='+encodeURIComponent(file):null;
-  }
-  function setHrefs(){
-    document.querySelectorAll('footer .fc-col a').forEach(function(a){
-      var u=tplLink(a); if(u){a.setAttribute('href',u);a.removeAttribute('data-t')}
-    });
-  }
-  /* run before any older click handler so it cannot scroll instead */
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('footer .fc-col a'); if(!a)return;
-    var u=tplLink(a); if(!u)return;
-    e.preventDefault();e.stopImmediatePropagation();
-    location.href=u;
-  },true);
-  setHrefs();
-  window.addEventListener('load',setHrefs);
-  var n=0,t=setInterval(function(){setHrefs();if(++n>20)clearInterval(t)},500);
-})();
-</script>
+
 <style id="use-hover">
 html body #templates a[href^="editor.html"]::after, html body .tuse{background:rgba(255,255,255,.3) !important;-webkit-backdrop-filter:blur(8px) !important;backdrop-filter:blur(8px) !important;color:#fff !important;border:1px solid rgba(255,255,255,.55) !important;transition:none !important}
 html body #templates a[href^="editor.html"].use-on::after, html body .tuse:hover{background:#fff !important;color:#111 !important;border-color:#fff !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
