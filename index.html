@@ -1836,5 +1836,14 @@ document.addEventListener('mousemove',e=>{
   html body .tuse,html body #templates a[href^="editor.html"]::after{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 }
 </style>
+<style id="name-fix">
+@media (max-width:768px){
+  html body #templates a[href^="editor.html"] .tname,
+  html body #grid .tcard .tname{left:10px !important;right:10px !important;bottom:50px !important;text-align:left !important;max-width:none !important}
+  html body #templates a[href^="editor.html"]::after,
+  html body #grid .tcard .tuse{left:10px !important;right:10px !important;width:auto !important;text-align:center !important;justify-content:center !important}
+  html body #grid .tcard :has(> .tname){flex-direction:column !important;align-items:stretch !important}
+}
+</style>
 </body>
 </html>
