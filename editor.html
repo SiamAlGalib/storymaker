@@ -2531,7 +2531,7 @@ html #rail span{display:block;font-size:11px;opacity:1;white-space:nowrap}
 <script id="side-toolbar-js">
 (function(){
   const rail=document.getElementById('rail');
-  rail.insertAdjacentHTML('afterbegin','<a id="rlogo" href="index.html"><img src="./logo.svg?v=12" alt="Templatewing"></a>');
+  
   rail.querySelectorAll('button').forEach(b=>{
     if(b.textContent.includes('Card video'))b.querySelector('b').innerHTML='<svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3"/></svg>';
   });
@@ -3110,11 +3110,12 @@ if(typeof window.openLayers!=='function'){
 })();
 </script>
 <style id="home-back-css">
-#home-back{position:fixed;top:8px;left:24px;z-index:200;width:40px;height:40px;box-sizing:border-box;border:2px solid #000;border-radius:12px;background:#fff;color:#000;display:flex;align-items:center;justify-content:center}
-#home-back:hover{background:#000;color:#fff}
+#home-back{position:fixed;top:8px;left:24px;z-index:200;width:44px;height:44px;box-sizing:border-box;border:0;background:transparent;display:flex;align-items:center;justify-content:center}
+#home-back img{width:44px;height:44px;display:block}
+#home-back:hover{opacity:.7}
 @media(max-width:899px){#home-back{display:none}}
 </style>
-<a id="home-back" href="index.html" title="Back to home" aria-label="Back to home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+<a id="home-back" href="index.html" title="Back to home" aria-label="Back to home"><img src="./wing.svg" alt="TemplateWing"></a>
 <script id="home-back-js">
 document.getElementById('home-back').addEventListener('click',e=>{
   const undo=document.querySelector('#dk-hist button');
