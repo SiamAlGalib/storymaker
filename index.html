@@ -1807,7 +1807,7 @@ document.addEventListener('mousemove',e=>{
     let best=[];
     if(phone.matches && !scrolling) best=[...vis].sort((a,b)=>dist(a)-dist(b)).slice(0,2);
     document.querySelectorAll('video[data-src]').forEach(v=>{
-      const on=vis.has(v) && (!phone.matches || best.includes(v));
+      const on=vis.has(v) && true;
       if(on){
         if(!v.getAttribute('src')) v.src=v.dataset.src;
         v.muted=true; if(v.paused) v.play().catch(()=>{});
@@ -1817,7 +1817,7 @@ document.addEventListener('mousemove',e=>{
   const io=new IntersectionObserver(list=>{
     list.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));
     update();
-  },{threshold:0.5});
+  },{threshold:0.1});
   const scan=()=>document.querySelectorAll('video[data-src]').forEach(v=>{
     if(!seen.has(v)){seen.add(v);io.observe(v);}
   });
